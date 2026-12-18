@@ -2,3 +2,5 @@
 * text=auto eol=lf
 *.pdf binary
 *.zip binary
+# The published cutoff table uses CRLF in its SHA256SUMS entry.
+effective-proximity-special-3-smooth/data/window-cutoffs-2026-10-19.csv -text whitespace=cr-at-eol

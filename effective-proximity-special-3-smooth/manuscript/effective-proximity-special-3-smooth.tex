@@ -1,0 +1,1063 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{float}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Effective proximity bounds for special 3-smooth representations},
+  pdfauthor={Anthony Garcia-Labiad}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Rstar}{R^*}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+
+\title{Effective proximity bounds for special 3-smooth representations}
+\author{Anthony Garcia-Labiad\\[2pt]\small\texttt{garlab.co.uk}}
+\date{Preprint, version 1 \(\cdot\) 9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the largest relative proximity to a power of two among special
+3-smooth representations of a fixed level. A terminal-distance reduction
+makes the maximum finite and attained. We prove an effective subquadratic
+upper bound for its binary logarithm, with an explicit modulus for the
+little-o estimate. The proof counts distinct finite 3-adic valuations of
+sums of powers of two uniformly in their coefficient heights. Integer
+determinants in short exponent boxes and ties of minimal 2-adic valuations
+give a recursion in the number of terms. We apply this recursion to overlapping blocks
+of consecutive distances from powers of two. The resulting bound is
+$O(k^2\log\log\log k/\log\log k)$ at level $k$.
+In the opposite direction, a computer-assisted construction gives
+$\log_2\Rstar(k)\ge2.192962k-15.14$ for every $k\ge1$, using a single
+rational potential at nine block lengths. A linear upper bound remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{special 3-smooth representation of level $k$} is an expression
+\begin{equation}\label{eq:representation}
+ d=\sum_{i=0}^k3^{k-i}2^{a_i},\qquad 0\le a_0<a_1<\cdots<a_k.
+\end{equation}
+Each power of $3$ from $3^0$ to $3^k$ occurs once, and its attached
+power of $2$ decreases strictly as the power of $3$ increases.
+We consider $k\ge1$; level zero consists of powers of two.
+For a level-$k$ value $d$, define the exponent of the next power of two,
+the distance to that power, and the proximity ratio by
+\begin{equation}\label{eq:ratio}
+ \beta(d)=\ceil{\log_2d},\qquad
+ \delta(d)=2^{\beta(d)}-d,\qquad
+ R(d)=\frac{2^{\beta(d)}}{\delta(d)}.
+\end{equation}
+Multiplication by a power of two preserves $R(d)$, so we may normalize
+by $a_0=0$. Then $d>1$ is odd, $\delta(d)>0$, and $R(d)>2$.
+When $d$ is fixed, we write $\beta=\beta(d)$ and $\delta=\delta(d)$.
+Write $\Rstar(k)$ for the maximum of
+$R(d)$ over level-$k$ representations. Proposition~\ref{prop:finite}
+proves that this maximum is finite and attained.
+
+The difference $2^\beta-d$ is a signed sum of $k+2$ units in
+$\mathbb Z[1/6]$. Its relative size $1/R(d)$ measures the cancellation
+between the power of two and the $k+1$ positive summands.
+As the level grows, so does the number of terms. A fixed-dimensional
+Subspace Theorem estimate therefore gives no uniform bound here
+without further control of its dependence on the dimension.
+The elementary product estimate~\eqref{eq:quadratic} gives
+$\log_2\Rstar(k)=O(k^2)$. Our first theorem improves this bound
+effectively. The same extremum determines the last power of two
+below which a level-$k$ value occurs within a prescribed distance
+(Corollary~\ref{cor:window}).
+
+There is also a Collatz interpretation. Write $f_0(x)=x/2$ and
+$f_1(x)=(3x+1)/2$. Take the binary word of length $\beta$ with ones
+at positions $a_1+1,\ldots,a_k+1$, numbered from one. Composing its
+affine branches in time order, starting at $1$, gives
+\[
+ \frac{3^k+\sum_{i=1}^k3^{k-i}2^{a_i}}{2^\beta}
+ =\frac d{2^\beta}=1-\frac1{R(d)}.
+\]
+The initial value supplies the term $3^k$ ($a_0=0$). Thus
+$1/\Rstar(k)$ is the least gap between these endpoints and $1$.
+For $d=7=3+2^2$, the prescribed branch word $001$ gives
+$1\mapsto1/2\mapsto1/4\mapsto7/8$.
+
+Put $H=\log_2 3$. All logarithms without a subscript below are natural.
+Our main estimate has completely specified constants.
+
+\begin{theorem}\label{thm:upper}
+Define integers
+\[
+ n_2=2,\qquad n_r=(r-1)n_{r-1}+1\quad(r\ge3),
+ \qquad D_m=mn_{m-1}+1.
+\]
+For every $k\ge1$ and $m\ge4$,
+\begin{equation}\label{eq:main-upper}
+ \log_2\Rstar(k)\le\frac{H}{2m}k^2+
+                  2^{4m^2}k^{2-1/D_m}.
+\end{equation}
+In particular, with $T_m=D_m(4m^2+m)$,
+\begin{equation}\label{eq:onset}
+ k\ge2^{T_m}\quad\Longrightarrow\quad
+ \log_2\Rstar(k)<\frac{2}{m}k^2.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:rate}
+ \log_2\Rstar(k)
+ =O\!\left(k^2\frac{\log\log\log k}{\log\log k}\right)
+ =o(k^2)
+\end{equation}
+effectively as $k\to\infty$.
+\end{theorem}
+
+For a positive rational $\varepsilon$, choose
+$m=\max(4,\ceil{2/\varepsilon})$ and compute the integer $T_m$ by the
+displayed recurrence. Then $k\ge2^{T_m}$ implies
+$\log_2\Rstar(k)<\varepsilon k^2$.
+The first threshold exponents are
+\[
+ T_4=1428,\qquad T_5=8505,\qquad T_6=58650.
+\]
+These large thresholds certify effectivity; they are not estimates of
+where subquadratic behaviour first becomes numerically visible.
+
+The opposite direction comes from a controlled distance chain.
+
+\begin{theorem}[Computer-assisted lower bound]\label{thm:lower}
+For every $k\ge1$,
+\begin{equation}\label{eq:lower}
+ \log_2\Rstar(k)\ge 2.192962\,k-15.14.
+\end{equation}
+In particular $\liminf_{k\to\infty}k^{-1}\log_2\Rstar(k)\ge2.192962$.
+The construction and finite certificate are specified in
+Section~\ref{sec:lower}; their verification is independent of the
+upper bound.
+\end{theorem}
+
+\subsection{Prior work and the scope of the estimates}
+
+The level convention in~\eqref{eq:representation} is Vollmar's
+\emph{special of level $k$} in OEIS A213539~\cite{Vollmar}.
+Stokes~\cite[pp.~15--16]{Stokes} counts summands and calls the same
+representation $(k+1)$-special. For the earlier study of $3$-smooth
+representations see Blecksmith, McCallum and Selfridge~\cite{BMS}.
+Primitive representations allow gaps between the powers of $3$.
+Counting primitive partitions, as in Avidon~\cite{Avidon}, and requiring
+distinct smooth summands in a short multiplicative interval, as in
+van Doorn and Everts~\cite{vanDoornEverts}, impose different conditions
+from the fixed-level proximity problem considered here.
+
+Related Diophantine estimates concern the prime-power part of an integer
+with a fixed number of nonzero digits. Bugeaud~\cite[Theorems~1.1 and~1.2]{Bugeaud}
+distinguishes an ineffective general fixed-digit estimate from an effective
+three-digit estimate. Drmota and Spiegelhofer~\cite[Lemmas~3.3--3.5 and~4.1]{DS}
+give related Subspace-Theorem and digit-run machinery. Such results motivate
+an ineffective route to subquadratic proximity estimates, but no Subspace
+Theorem is used in the proof below.
+In particular, their Lemma~4.1 bounds the longest binary run in $M3^K$
+by $\eta K+o(K)$ for fixed $0<\eta\le1$, uniformly for $1\le M<2^{\eta K}$. This is a size
+bound for a digit run, with an ineffective remainder. It does not state
+the coefficient-height-independent count of distinct valuation values
+used below. Bugeaud's results likewise bound an $S$-part with fixed digit
+coefficients, rather than the number of valuations with arbitrary
+integer coefficients.
+
+The valuation estimate needed here counts the number of distinct finite
+values of $v_3(F)$ as the exponents in $F$ vary over bounded intervals.
+It allows arbitrary integer coefficients, with constants independent of
+their heights. It does not bound the largest valuation: for example,
+$F=3^A-2+2^x$ has valuation $A$ at $x=1$ for arbitrarily large $A$.
+Section~\ref{sec:valuations} proves the required count by elementary
+determinants and an induction starting with two terms.
+Section~\ref{sec:transfer} applies that count to the distance chain, and
+Section~\ref{sec:effective} makes the dependence on the number of terms
+explicit. The comparisons above concern the stated hypotheses and
+conclusions; we make no priority claim for the underlying elementary
+reductions.
+
+\section{Distance chains and finite attainment}\label{sec:chains}
+
+For a normalized representation put $e_j=a_k-a_{k-j}$, so that
+\[
+ 0=e_0<e_1<\cdots<e_k,\qquad
+ d=\sum_{j=0}^k3^j2^{e_k-e_j}=2^{e_k}E,
+ \qquad E=\sum_{j=0}^k3^j2^{-e_j}.
+\]
+Let $o=\ceil{\log_2 E}\ge1$. Since $d=2^{e_k}E$, we have $\beta(d)=e_k+o$.
+At every truncation use this same value of $o$, and define
+\begin{equation}\label{eq:distances}
+ \Delta_i=\sum_{j=0}^i3^j2^{e_i-e_j},\qquad
+ \delta_i=2^{e_i+o}-\Delta_i,\qquad
+ g_i=e_i-e_{i-1}\quad(i\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:chain}
+The distances $\delta_i$ are positive odd integers and satisfy
+\begin{equation}\label{eq:chain}
+ \delta_0=2^o-1,\qquad
+ \delta_i=2^{g_i}\delta_{i-1}-3^i\quad(1\le i\le k),
+ \qquad\delta_k=\delta(d).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:product}
+ R(d)=\frac{2^o}{2^o-1}\prod_{i=1}^k
+                     \left(1+\frac{3^i}{\delta_i}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The truncation sums obey $\Delta_i=2^{g_i}\Delta_{i-1}+3^i$,
+which proves the recurrence. Each $\Delta_i$ is odd. Also
+$\Delta_i2^{-e_i}\le E<2^o$, so $\delta_i>0$.
+The strict inequality holds because the full normalized value $d>1$
+is odd and cannot be a power of two. Finally,
+$1+3^i/\delta_i=2^{g_i}\delta_{i-1}/\delta_i$;
+multiplying these identities proves~\eqref{eq:product}.
+\end{proof}
+
+In particular,
+\begin{equation}\label{eq:quadratic}
+ \log_2 R(d)\le1+\sum_{i=1}^k\log_2(1+3^i)
+ =\frac H2k(k+1)+O(1).
+\end{equation}
+The improvement over this quadratic estimate will use compatibility
+between consecutive distances.
+
+\begin{proposition}\label{prop:finite}
+Every normalized level-$k$ representation with $\delta_k>3^k$ can be
+replaced by one with larger $R$. The maximum $\Rstar(k)$ is attained
+among the finitely many odd terminal distances $1\le\delta_k\le3^k$.
+For a maximizing chain, $\delta_i\le3^k$ and $g_i\le2k$.
+\end{proposition}
+\begin{proof}
+Write $\delta=\delta_k>3^k$. If $g_k\ge2$, decrease $g_k$ by one.
+The target exponent becomes $\beta-1$, the new distance is
+$(\delta-3^k)/2>0$, and the ratio increases.
+If $g_k=1$ and an earlier gap is at least two, let $j<k$ be its last
+such index. Replace $(g_j,g_{j+1})$ by $(g_j-1,g_{j+1}+1)$.
+Only $e_j$ decreases, by one. The target is unchanged and its distance
+decreases by $3^j2^{k-j}<3^k$.
+Finally, if all gaps are one, then $o\ge2$: already
+$1+3/2>2$ in the sum defining $E$. Replace $(o,g_1)$ by $(o-1,2)$.
+The target is unchanged and its distance decreases by $2^k<3^k$.
+All new distances are positive and the ratios increase from a value
+greater than two, so the targets are still the next powers of two.
+Each operation decreases the positive integer pair $(\beta,\delta)$
+lexicographically. Iteration therefore ends with $\delta\le3^k$.
+
+Apply the forced descent of Lagarias~\cite[Corollary~2.1a]{Lagarias}
+to $x_i=-\delta_i$. Subtracting $3^i$ gives $-(\delta_i+3^i)$,
+whose odd part is $-\delta_{i-1}$. Thus the backward steps are forced:
+\begin{equation}\label{eq:backward}
+ g_i=v_2(\delta_i+3^i),\qquad
+ \delta_{i-1}=\frac{\delta_i+3^i}{2^{g_i}}.
+\end{equation}
+A terminal distance closes to a representation precisely when
+$\delta_0+1=2^o$ and the reconstructed target is the next power of two.
+In the reduced range the latter condition is automatic. Indeed, every
+normalized representation has
+\[
+ d\ge\sum_{j=0}^k3^j2^{k-j}
+   =3^{k+1}-2^{k+1}\ge\frac{3^{k+1}+1}{2}>3^k\ge\delta,
+\]
+so $d<2^{e_k+o}=d+\delta<2d$. Hence the reconstructed exponent is
+$\beta(d)$. The reduced range is finite,
+contains a representation at least as good as any given representation,
+and has a maximum. Finally, backward induction in~\eqref{eq:backward}
+gives $\delta_i\le3^k$ and $2^{g_i}\le2\cdot3^k<2^{2k+1}$, hence $g_i\le2k$.
+\end{proof}
+
+The reduction is an exact finite search using $O(k3^k)$ integer
+arithmetic operations. Outside the reduced range one must check the
+next-power condition separately. For example $k=1$, $\delta=9$ closes
+with $g_1=2$ and $\delta_0=3$, but reconstructs $d=7$ below the target
+$16$, rather than below its next power $8$.
+
+\begin{corollary}\label{cor:window}
+Let $w_k=(3^{k+1}+1)/2$, and let $L_k$ be the least integer such that
+no level-$k$ representation lies in $(2^L-w_k,2^L]$ for any $L\ge L_k$.
+Then
+\begin{equation}\label{eq:window}
+ L_k=\ceil{\log_2\Rstar(k)+\log_2w_k}.
+\end{equation}
+In particular Theorem~\ref{thm:upper} gives an effective subquadratic
+bound for $L_k$.
+\end{corollary}
+\begin{proof}
+For an odd normalized representation with distance $\delta<w_k$,
+its multiple $2^td$ occupies the window at exponent $\beta+t$ exactly
+when $2^t\delta<w_k$. The last such exponent is
+$\beta+\ceil{\log_2(w_k/\delta)}-1$.
+The smallest level-$k$ value is $d_{\min}=3^{k+1}-2^{k+1}$,
+attained at $a_i=i$. Since $d_{\min}\ge w_k$, any representation
+in a window exceeds its distance to the target power of two.
+That target is therefore its next power. Maximizing over normalized values
+and taking one more than the last occupied exponent proves the
+identity, since a maximizer of $R$ has $\delta\le3^k<w_k$.
+\end{proof}
+
+The width $w_k$ expresses the threshold $2^L-d<3^{k+1}/2$ as a
+half-open window with integer endpoints. More generally, the same proof
+gives the cutoff $\ceil{\log_2(\Rstar(k)w)}$ for every width
+$3^k<w\le 3^{k+1}-2^{k+1}$.
+
+For a witness in the window at $L_k-1$, choose a maximizer
+$d=2^\beta-\delta$ and put
+$s=\ceil{\log_2(w_k/\delta)}\ge1$.
+Then $2^{s-1}d$ is a level-$k$ representation in the window at
+$L_k-1=\beta+s-1$, because
+\[
+ 2^{s-1}\delta<w_k\le2^s\delta.
+\]
+The weak inequality on the right includes the case when the next
+multiple lies exactly at the excluded left endpoint.
+For example, $k=1$ has $d=7$, $w_1=5$ and $L_1=6$:
+$28\in(27,32]$ occupies the last window.
+
+\subsection{Finite window cutoffs}
+For a recorded maximizer $R^*(k)=2^\beta/\delta$, the preceding
+corollary computes the cutoff entirely with integers:
+\[
+ L_k=\beta+\min\{s\in\mathbb Z:2^s\delta\ge w_k\},
+ \qquad w_k=(3^{k+1}+1)/2.
+\]
+Table~\ref{tab:cutoffs} gives the resulting values through level $26$.
+Integer classification of the terminal distances gives the maxima through
+$k=21$. A branch-and-bound tree with integer upper bounds gives the
+remaining five rows. For example $(\beta,\delta)=(113,427629853)$ gives $L_{25}=125$.
+
+For each row, backward descent reconstructs the exponent gaps and hence
+the defining sum. Scaling the witness by a power of two verifies the
+last occupied window and the first excluded multiple with integer
+arithmetic. Direct exhaustion of odd terminal distances independently
+reproduces the maxima through $k=12$. Appendix~\ref{app:reproduce}
+identifies the data and algorithms for all $26$ rows.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$k$ & $\beta$ & $\delta$ & $\log_2\Rstar$ & $L_k$ &
+$k$ & $\beta$ & $\delta$ & $\log_2\Rstar$ & $L_k$\\
+\midrule
+1&3&1&3.000&6 & 14&57&87175&40.588&64\\
+2&5&1&5.000&9 & 15&61&94669&44.469&69\\
+3&9&1&9.000&15 & 16&68&1076927&47.962&74\\
+4&16&47&10.445&18 & 17&75&8706493&51.946&80\\
+5&17&13&13.300&22 & 18&77&4042327&55.053&85\\
+6&23&103&16.313&27 & 19&78&1096229&57.936&89\\
+7&24&17&19.913&32 & 20&85&4777585&62.812&96\\
+8&25&7&22.193&36 & 21&87&523837&68.001&102\\
+9&29&31&24.046&39 & 22&103&2949122023&71.542&107\\
+10&39&343&30.578&48 & 23&108&228725909&80.231&118\\
+11&49&174085&31.591&50 & 24&119&186001125151&81.563&121\\
+12&48&17039&33.943&54 & 25&113&427629853&84.328&125\\
+13&52&62699&36.064&58 & 26&124&21015738731&89.709&132\\
+\bottomrule
+\end{tabular}
+\caption{Maximal proximities $\Rstar(k)=2^\beta/\delta$ and cutoffs $L_k$
+from which all subsequent windows are empty. The integers specify each maximum exactly.
+Logarithms are rounded to three decimal places.}\label{tab:cutoffs}
+\end{table}
+
+\section{A uniform count of valuation levels}\label{sec:valuations}
+
+We count only finite valuations, excluding zeros of a form. Coefficients
+may be zero, provided the form is not identically zero as a formal sum.
+For $N\ge1$ an integer, put
+\begin{equation}\label{eq:K-base}
+ K_1(N)=1,\qquad K_2(N)=3+\floor{\log_3N}.
+\end{equation}
+For $r\ge3$ define, using the $n_r$ of Theorem~\ref{thm:upper},
+\begin{align}
+ \alpha_r&=1-1/n_r,\qquad u_r=\ceil{N^{\alpha_r}},
+       \qquad b_r=1+\ceil{\log_3(r!)},\notag\\
+ K_r(N)&=(r-1)u_r+b_r+
+       \binom r2(1+\floor{N/u_r})^{r-1}K_{r-1}(u_r).
+       \label{eq:K-recursion}
+\end{align}
+
+\begin{theorem}\label{thm:valuation}
+For arbitrary integers $a_0,\ldots,a_{r-1}$, not all zero, the number
+of distinct finite values of
+\[
+ v_3\!\left(a_0+\sum_{j=1}^{r-1}a_j2^{x_j}\right),
+ \qquad x_j\in\{0,\ldots,N\},
+\]
+is at most $K_r(N)$. The same bound holds for translated integer
+exponent intervals of width at most $N$, with one exponent fixed.
+For $r\ge2$,
+\begin{equation}\label{eq:K-power}
+ K_r(N)\le C_rN^{1-1/n_r},\qquad C_r\le2^{4r^2},
+\end{equation}
+where
+\begin{equation}\label{eq:C-recursion}
+ C_2=4,\qquad
+ C_r=r^2+2r-2+\binom r2\,2^{r-1}C_{r-1}\quad(r\ge3).
+\end{equation}
+All constants are independent of the sizes of the coefficients.
+\end{theorem}
+
+\subsection{The two-term base}
+
+\begin{proof}[Proof of the counting assertion for $r\le2$]
+One nonzero term has a constant 3-adic valuation. For two terms,
+divide out the common power of $3$ in the coefficients. If their
+valuations differ, the valuation of the sum is constant. Otherwise
+both are 3-adic units. For distinct $x,y\in\{0,\ldots,N\}$,
+\[
+ v_3(2^x-2^y)\le 1+\floor{\log_3N}=:V.
+\]
+Indeed the valuation is zero when $x-y$ is odd; when $x-y$ is even
+it is $1+v_3(x-y)$, by the elementary lifting identity for $4^h-1$.
+The identity follows by factoring $z^3-1$ when $z\equiv1\pmod3$
+and then separating the part of $h$ coprime to $3$.
+If two exponents gave valuations greater than $V$, subtracting the
+two sums would contradict this bound. Thus there are at most $V+1$
+values from $0$ to $V$ and one further finite value. This is $K_2(N)$.
+The argument also permits a zero sum at one exponent; it contributes
+no finite value. Finally $3+\log_3N\le4\sqrt N$ for $N\ge1$,
+as follows by differentiating the difference or integrating its
+positive derivative from $N=1$.
+\end{proof}
+
+\subsection{Short boxes and a dimension reduction}
+
+\begin{proof}[Proof of the counting recursion]
+Divide all coefficients by their common power of $3$; this translates
+the valuation set and leaves its size unchanged. Some coefficient
+is now a 3-adic unit. Partition the $r-1$ varying exponents into boxes
+by $\floor{x_j/u_r}$. There are at most $(1+\floor{N/u_r})^{r-1}$ boxes.
+Absorbing the fixed powers of two into the coefficients, the form
+in a box becomes
+\[
+ F=A_0+\sum_{j=1}^{r-1}A_j2^{y_j},\qquad 0\le y_j\le u_r,
+ \qquad y_0=0.
+\]
+The coefficients still include a 3-adic unit. Put $\Lambda=(r-1)u_r+b_r$.
+There are at most $\Lambda$ nonnegative valuations below $\Lambda$ across all boxes.
+Call a point high if $v_3(F)\ge \Lambda$, including $F=0$ for this rank argument.
+
+Fix a box and form a matrix $U$ from any $r$ of its high row vectors
+$(1,2^{y_1},\ldots,2^{y_{r-1}})$. Replacing a column whose coefficient in
+$F$ is a 3-adic unit by the $F$ column multiplies its determinant by that unit.
+The resulting integer determinant is divisible by $3^\Lambda$, so $\det U$ is
+divisible by $3^\Lambda$. On the other hand
+\[
+ |\det U|\le r!\,2^{(r-1)u_r}<3^{(r-1)u_r+b_r}=3^\Lambda.
+\]
+Hence $\det U=0$. The high rows lie in a proper rational hyperplane;
+after clearing denominators, write its nonzero relation as
+\begin{equation}\label{eq:box-relation}
+ \sum_{j=0}^{r-1}\eta_j2^{y_j}=0.
+\end{equation}
+If there are no high rows there is nothing to count.
+
+At each high point the smallest finite value among
+$v_2(\eta_j)+y_j$ is attained at least twice. Partition the high points
+according to a tied pair (assigning points with several pairs to any
+one of them). There are at most $\binom r2$ groups. In a group for
+indices $p,q$ the difference $y_q-y_p=v_2(\eta_p)-v_2(\eta_q)$ is fixed.
+Merge the corresponding terms in the original form $F$, not in
+the relation~\eqref{eq:box-relation}. If the pair includes index zero,
+one exponent is fixed and is absorbed into the constant coefficient.
+Otherwise the coefficient becomes $A_p+A_q2^{y_q-y_p}$.
+Clear any denominator by a power of two; this does not change a
+3-adic valuation. The resulting form has at most $r-1$ terms and
+exponent intervals of width at most $u_r$, with a fixed constant term.
+A cancelled coefficient can be kept as a zero coefficient, including at
+index zero. If every coefficient vanishes, the group contributes no finite valuations.
+Every other group contributes at most $K_{r-1}(u_r)$ by induction.
+Adding the low valuations proves~\eqref{eq:K-recursion}.
+
+Translating exponent intervals merely absorbs fixed powers of two
+into coefficients. Rational coefficients with power-of-two denominators
+can be made integral by a common power of two. This also proves the
+translated-interval assertion used in the induction.
+\end{proof}
+
+\subsection{Constants uniform in the number of terms}
+
+\begin{proof}[Proof of \eqref{eq:K-power}]
+The case $r=2$ was proved above. For $r\ge3$ write
+$\alpha=1-1/n_r$ and $\alpha'=1-1/n_{r-1}$. The recurrence for $n_r$
+is equivalent to
+\begin{equation}\label{eq:exponent-balance}
+ (r-1)(1-\alpha)+\alpha\alpha'=\alpha.
+\end{equation}
+We have $N^\alpha\le u_r\le2N^\alpha$, $u_r\le N$,
+$b_r\le r^2$ and $1+\floor{N/u_r}\le2N/u_r$.
+The low part of~\eqref{eq:K-recursion} is at most
+$(r^2+2r-2)N^\alpha$. Its remaining part is at most
+\[
+ \binom r2 2^{r-1} C_{r-1}N^{r-1}u_r^{\alpha'-(r-1)}
+ \le\binom r2 2^{r-1} C_{r-1}N^\alpha,
+\]
+by~\eqref{eq:exponent-balance}. This proves the stated recurrence
+bound. To bound its coefficients, use induction, $r^2\le2^{2r}$,
+and
+\[
+ \binom r2 2^{r-1}2^{4(r-1)^2}
+ \le2^{4r^2-5r+2}\le2^{4r^2-1}\quad(r\ge3).
+\]
+Also $r^2+2r-2\le2^{4r^2-1}$. Their sum is at most $2^{4r^2}$,
+and $C_2=4$ starts the induction.
+\end{proof}
+
+\section{From valuation counts to proximity}\label{sec:transfer}
+
+Take a maximizing chain from Proposition~\ref{prop:finite} and put
+\begin{equation}\label{eq:gains}
+ q_i=\max\left(0,\log_2\frac{3^i}{\delta_i}\right)\ (i\ge1),
+ \qquad q_i=0\ (i\le0).
+\end{equation}
+The product formula gives
+\begin{equation}\label{eq:gain-bound}
+ 0\le q_i\le iH,\qquad
+ \log_2\Rstar(k)\le1+k+\sum_{i=1}^kq_i.
+\end{equation}
+If no gain is positive this already gives the required upper bounds.
+Otherwise let $h_0$ be the first positive index. Since
+$\delta_{h_0}<3^{h_0}$, the integer $\nu=v_3(\delta_{h_0})$ satisfies $\nu<h_0$. The recurrence then implies
+\begin{equation}\label{eq:fixed-v3}
+ v_3(\delta_i)=\nu\qquad(i\ge h_0).
+\end{equation}
+
+Fix $m\ge4$ and positive integers $w,\ell$ with $\ell\le k$. Set
+\begin{align}
+ Q&=\left(1+\floor{2k/w}\right)^{m-1},
+ &M&=\ceil{k/\ell},&N&=(m-2)w,\notag\\
+ c_m&=\binom m2,&d_m&=\floor{\log_2(m!)}+1,
+ &E_m&=(m-1)H\ell+c_mw+d_m.
+ \label{eq:bin-parameters}
+\end{align}
+For these parameters define
+\begin{equation}\label{eq:J}
+ J_1(N)=1,\qquad
+ J_r(N)=\max\left(K_r(N),\binom r2J_{r-1}(N)\right).
+\end{equation}
+
+\begin{proposition}\label{prop:transfer}
+For every choice of these parameters,
+\begin{align}
+ \log_2\Rstar(k)\le{}&1+k+\frac{H}{2m}k(k+1)+\frac{kE_m}{m}\notag\\
+ &+kH\left(QM J_{m-1}(N)+\frac32(m-1)\right).
+ \label{eq:transfer}
+\end{align}
+The formula remains valid when $m>k$.
+\end{proposition}
+
+\subsection{The local product}
+
+For $i\ge h_0+m-1$ define
+\begin{align*}
+ S_{0,i}&=0,&S_{j,i}&=\sum_{a=0}^{j-1}g_{i-a}\quad(1\le j\le m-1),\\
+ X_{j,i}&=3^{i-j}2^{S_{j,i}}\quad(0\le j\le m-2),
+ &T_i&=\sum_{a=0}^{m-1}q_{i-a}.
+\end{align*}
+Iterating the chain yields the sum form
+\begin{equation}\label{eq:sum-form}
+ \mathcal S_i=\sum_{j=0}^{m-2}X_{j,i}+\delta_i
+            =2^{S_{m-1,i}}\delta_{i-m+1}.
+\end{equation}
+Write $|x|_p=p^{-v_p(x)}$ and $|x|_\infty=|x|$.
+At infinity and at three take the coordinate forms on the vector
+$(X_{0,i},\ldots,X_{m-2,i},\delta_i)$; at two replace the first
+coordinate by $\mathcal S_i$ and retain the others. Each power
+coordinate has product of its three absolute values equal to one.
+Since $X_{0,i}=3^i$ is odd and every distance is odd, the product
+of all these local factors is exactly
+\begin{equation}\label{eq:local-product}
+ P_i=\delta_i2^{-S_{m-1,i}}3^{-\nu}
+     \le2^{iH-T_i}\qquad(T_i>0).
+\end{equation}
+For the inequality put $t=i-m+1$ and telescope:
+\[
+ \delta_i2^{-S_{m-1,i}}
+ =\frac{\delta_t}{\prod_{a=t+1}^i(1+3^a/\delta_a)}
+ \le\delta_t2^{-\sum_{a=t+1}^iq_a}.
+\]
+If $q_t>0$, then $\delta_t=3^t2^{-q_t}\le3^i2^{-q_t}$.
+If $q_t=0$ and some $q_j>0$ in the window, backward induction from
+$\delta_j<3^j$ gives $\delta_t<3^j\le3^i$.
+As $\nu\ge0$, both cases prove~\eqref{eq:local-product}.
+
+Call an index \emph{bad} if $T_i>iH+E_m$. Then $P_i<2^{-E_m}$.
+Partition the level indices into intervals of length at most $\ell$
+and the $m-1$ gaps into width-$w$ bins using their integer quotients
+by $w$. Since $g_i\le2k$, there are at most $QM$ bins. Within a bin,
+\begin{equation}\label{eq:spans}
+ \spanop(iH)<H\ell,\qquad \spanop(S_j)\le jw,
+\end{equation}
+where $\spanop$ denotes maximum minus minimum over the rows in question.
+
+\subsection{A determinant estimate that survives merging}
+
+Suppose that proportional power coordinates have been merged on a
+group of bad indices in one bin. Let
+$I\subseteq\{0,\ldots,m-2\}$ be the retained indices, with $0\in I$
+and $r=|I|$. Assume the sum form is still
+\begin{equation}\label{eq:merged-sum}
+ \mathcal S_i=\sum_{j\in I}\gamma_jX_{j,i}+\delta_i,
+\end{equation}
+where the $\gamma_j$ are fixed rational 2-adic units on the group.
+Initially $I$ contains all indices and $\gamma_j=1$.
+
+\begin{lemma}\label{lem:determinant}
+Every square matrix $U$ formed from $r+1$ rows
+$((X_{j,i})_{j\in I},\delta_i)$ of this group has determinant zero.
+\end{lemma}
+\begin{proof}
+Badness and~\eqref{eq:local-product} give
+$\delta_i<2^{S_{m-1,i}+\nu H-E_m}$.
+At infinity, expand the determinant and bound each power column by
+$3^{i_{\max}-j}2^{S_{j,\max}}$, and the distance column by this last
+inequality with $S_{m-1,\max}$. At three factor
+$3^{i_{\min}-j}$ from each power column and $3^\nu$ from the distance
+column. The remaining determinant is 3-adically integral.
+
+At two replace the $X_0$ column by~\eqref{eq:merged-sum}.
+This multiplies $\det U$ by the unit $\gamma_0$, leaving its 2-adic
+absolute value unchanged. Factor $2^{S_{m-1,\min}}$ from the sum
+column and $2^{S_{j,\min}}$ from each other retained power column.
+The remaining determinant is 2-adically integral. Combining the
+three estimates cancels the fixed powers of three and gives
+\begin{align}
+ |\det U|_\infty|\det U|_2|\det U|_3
+ &<(r+1)!\,2^{r\spanop(iH)+
+       \sum_{j\in I\setminus\{0\}}\spanop(S_j)
+       +\spanop(S_{m-1})-E_m}\notag\\
+ &\le m!\,2^{(m-1)H\ell+\binom m2w-E_m}<1.
+ \label{eq:det-bound}
+\end{align}
+Here $r\le m-1$ and
+$\sum_{j=1}^{m-2}j+(m-1)=\binom m2$.
+A nonzero integer determinant satisfies $|\det U|_\infty|\det U|_2|\det U|_3\ge1$, since
+after removing its factors of two and three the remaining positive
+integer is at least one. Thus $\det U=0$.
+\end{proof}
+
+\subsection{Exceptional indices and the merging induction}
+
+\begin{lemma}\label{lem:bad-count}
+Each original bin contains at most $J_{m-1}(N)$ bad indices.
+\end{lemma}
+\begin{proof}
+We prove the bound $J_r(N)$ for a group with $r$ retained power
+coordinates satisfying~\eqref{eq:merged-sum}. The determinant lemma
+gives a nonzero rational relation on all its rows. Clearing denominators,
+write it with integer coefficients as
+\begin{equation}\label{eq:transfer-relation}
+ \sum_{j\in I}\lambda_jX_{j,i}+\lambda_\delta\delta_i=0.
+\end{equation}
+If $\lambda_\delta\ne0$, let $j_*=\max I$. Taking valuations after factoring
+$3^{i-j_*}$ gives
+\begin{equation}\label{eq:one-index}
+ i-j_*+v_3\!\left(\sum_{j\in I}\lambda_j3^{j_*-j}2^{S_{j,i}}\right)
+       =v_3(\lambda_\delta)+\nu.
+\end{equation}
+The expression inside the valuation is nonzero. Its exponents vary
+over translated intervals of width at most $(m-2)w=N$, and the
+exponent $S_0$ is fixed. By Theorem~\ref{thm:valuation} it takes at
+most $K_r(N)$ distinct finite valuations. Each value determines one
+index $i$ in~\eqref{eq:one-index}.
+
+If $\lambda_\delta=0$, a minimal finite 2-adic valuation in the relation must be
+tied. Partition the group according to a tied pair $p<q$ of retained
+indices. There are at most $\binom r2$ groups, and on each one
+\[
+ S_{q,i}-S_{p,i}=v_2(\lambda_p)-v_2(\lambda_q)=:\sigma_{pq}>0.
+\]
+The strict positivity follows from the positive gaps. Hence
+$X_{q,i}/X_{p,i}=3^{p-q}2^{\sigma_{pq}}$ is fixed.
+Delete $q$, merging it into $p$. This preserves index zero and
+changes the coefficient on $X_p$ in the sum form to
+\begin{equation}\label{eq:unit-merge}
+ \gamma_p+\gamma_q3^{p-q}2^{\sigma_{pq}}.
+\end{equation}
+The first summand is a 2-adic unit and the second is divisible by
+two, so the new coefficient is again a unit. The sum form remains
+exactly $\mathcal S_i$. The deleted column $X_q$, with $q>0$, was a coordinate at all
+three places and had product $|X_q|_\infty |X_q|_2 |X_q|_3=1$.
+Thus deleting it leaves exactly the original $P_i$.
+Large real coefficients in~\eqref{eq:unit-merge} cause no loss:
+the forms at infinity in the determinant argument are coordinates.
+Induction applies to each of the merged groups.
+
+For the base $r=1$ the two columns are $(3^i,\delta_i)$.
+Rows from different indices cannot be proportional, since
+$v_3(\delta_i/3^i)=\nu-i$ differs. The determinant lemma therefore
+allows at most one row. The two alternatives above prove exactly
+the recursion~\eqref{eq:J}, and hence the assertion.
+\end{proof}
+
+\subsection{Summing the overlapping windows}
+
+\begin{proof}[Proof of Proposition~\ref{prop:transfer}]
+Define $T_i=\sum_{a=0}^{m-1}q_{i-a}$ for all $1\le i\le k$.
+An exact rearrangement gives
+\begin{align*}
+ \sum_{i=1}^kT_i
+ &=m\sum_{i=1}^kq_i-
+       \sum_{a=0}^{m-2}(m-1-a)q_{k-a}\\
+ &\ge m\sum_{i=1}^kq_i-\frac{m(m-1)}2kH.
+\end{align*}
+There are at most $m-1$ initial indices starting at $h_0$ for
+which the determinant argument does not apply, and at most
+$QM J_{m-1}(N)$ later bad indices. Charge $mkH$ to each of these
+exceptions, and use $T_i\le iH+E_m$ for the others. Before $h_0$
+the windows have zero gain. Therefore
+\[
+ \sum_{i=1}^kT_i\le\frac H2k(k+1)+kE_m+
+       mkH\bigl(m-1+QM J_{m-1}(N)\bigr).
+\]
+Combine the two estimates and~\eqref{eq:gain-bound}. The initial
+and endpoint charges contribute $(m-1)kH$ and $(m-1)kH/2$,
+respectively, proving~\eqref{eq:transfer}. When $m>k$, the same
+formulas hold with the convention $q_i=0$ for $i\le0$; the charges
+only overcount the existing exceptions.
+\end{proof}
+
+For exact arithmetic, the bound can also be written
+$\Rstar(k)^{2m}\le2^A3^B$ with integers
+\begin{align}
+ A&=2m(1+k)+2k(c_mw+d_m),\notag\\
+ B&=k(k+1)+2k(m-1)\ell+2mkQM J_{m-1}(N)
+                       +3m(m-1)k.
+ \label{eq:integer-bound}
+\end{align}
+
+\section{Effective constants and the little-o modulus}\label{sec:effective}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+The recursion~\eqref{eq:J} and Theorem~\ref{thm:valuation} imply
+\begin{equation}\label{eq:J-power}
+ J_r(N)\le C_rN^{1-1/n_r}\qquad(r\ge3).
+\end{equation}
+Indeed $J_2=K_2$, and for $r=3$ the other branch is at most
+$3K_2(N)\le12\sqrt N\le C_3N^{4/5}$, with $C_3=61$.
+For larger $r$, the exponents increase and
+$C_r\ge\binom r2C_{r-1}$, proving the induction.
+
+Write $n=n_{m-1}$, $D_m=mn+1$ and $\eta=1-1/D_m$.
+In Proposition~\ref{prop:transfer} choose
+\[
+ w=\ell=\ceil{k^\eta}.
+\]
+Then $1\le w\le k$, $k^\eta\le w\le2k^\eta$, and
+\[
+ Q\le(4k/w)^{m-1},\qquad M\le2k/w,
+ \qquad N^{1-1/n}\le(m-2)w^{1-1/n}.
+\]
+Using $H<2$, the bad-index contribution in~\eqref{eq:transfer}
+is at most
+\begin{align*}
+ kH QM J_{m-1}(N)
+ &\le4^m C_{m-1}(m-2)\frac{k^{m+1}}{w^{m-1+1/n}}\\
+ &\le4^m C_{m-1}(m-2)k^{2-1/D_m}.
+\end{align*}
+The last exponent follows from $\eta=m/(m+1/n)$.
+After removing the leading term $Hk^2/(2m)$ and the bad-index
+contribution just bounded, the remaining terms of~\eqref{eq:transfer}
+sum to at most $(5m+3)k^{2-1/D_m}$.
+For clarity, $1+k+Hk/(2m)\le3k$, while
+\[
+ \frac{kE_m}{m}
+ \le (m+3)k^{1+\eta}+mk,
+ \qquad \frac32(m-1)kH\le3(m-1)k
+\]
+uses $H<2$, $d_m\le m^2$, $c_m/m=(m-1)/2$ and $w\le2k^\eta$.
+Together these give $(5m+3)k^{1+\eta}$ as asserted.
+Finally
+\[
+ 4^m C_{m-1}(m-2)\le2^{4m^2-5m+4}\le2^{4m^2-1},
+ \qquad 5m+3\le2^{4m^2-1}
+\]
+for $m\ge4$. This proves~\eqref{eq:main-upper}.
+
+If $k\ge2^{D_m(4m^2+m)}$, the error divided by $k^2$ is at most
+$2^{-m}\le1/m$. Since $H/2<1$, we obtain~\eqref{eq:onset}.
+Solving the recurrence for $n_r$ gives
+\[
+ n_r=(r-1)!\left(2+\sum_{j=2}^{r-1}\frac1{j!}\right),
+\]
+so $\log T_m\sim m\log m$. Choose the largest $m\ge4$ for which
+$T_m\le\floor{\log_2 k}$. As $k\to\infty$ this choice satisfies
+$m\sim\log\log k/\log\log\log k$. Substitution into
+\eqref{eq:onset} proves~\eqref{eq:rate}, with the explicit integer
+threshold already giving the little-o modulus.
+\end{proof}
+
+\section{Controlled lower constructions}\label{sec:lower}
+
+We now prove the reduction of Theorem~\ref{thm:lower} to its finite
+certificate and specify how that certificate is checked.
+This section does not enter the proof of Theorem~\ref{thm:upper}.
+
+\subsection{Admissible controls and rewards}
+
+Start with $o=1$ and $\delta_0=1$. Before step $j$, put
+$u=\delta_{j-1}/3^{j-1}$ and write
+\[
+ \log_2(3/u)=z+x,\qquad z\in\mathbb Z,\quad 0\le x<1.
+\]
+Choose a control $\tau$ for which the integer gap
+$g_j=z+1+\tau$ is positive. The next scaled distance is
+\begin{equation}\label{eq:controlled-step}
+ u'=\frac{\delta_j}{3^j}=2^{1+\tau-x}-1>0,
+\end{equation}
+and its gain and next fractional coordinate are
+\begin{equation}\label{eq:reward}
+ \phi_\tau(x)=-\log_2(1-2^{x-1-\tau})=\log_2(1+1/u'),
+ \qquad x'=\{H+x+\phi_\tau(x)\}.
+\end{equation}
+Use the following states and allowed controls:
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+State & Range of $u$ & Controls \\
+\midrule
+0 & $0<u\le3$ & $0,1,2$ \\
+1 & $3<u\le6$ & $1,2$ \\
+2 & $6<u\le12$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In these states $z\ge0$, $z=-1$, and $z=-2$, respectively,
+so every allowed gap is positive. Controls zero and one return to
+state zero. Control two gives $3<u'\le7$ and goes to state one
+if $x\ge\theta=\log_2(8/7)$, otherwise to state two.
+The unused part $7<u\le12$ of state two provides a convenient
+uniform envelope and creates no inadmissible gap.
+
+The initial point is state zero with $x=\{H\}$.
+Every allowed word gives positive odd distances, increasing integer
+exponents and a normalized representation. Since $o=1$, positivity
+of the final distance gives $E<2$, whereas the constant term and
+the remaining positive terms give $E>1$. Thus the target $2^{e_k+1}$
+is its next power of two. The product identity becomes
+\begin{equation}\label{eq:reward-product}
+ \log_2R=1+\sum_{j=1}^k\phi_{\tau_j}(x_{j-1}).
+\end{equation}
+Always choosing control zero stays in state zero and gives
+$\phi_0(x)\ge1$. The first reward is strictly greater than one,
+so already $\log_2\Rstar(k)>k+1$ without computation.
+
+\subsection{A finite potential inequality}
+
+Divide $[0,1)$ into $G$ equal half-open cells, and let $\Psi$ be a real
+potential constant on each state and cell. For a state-cell pair and
+an allowed control, choose a lower bound for the reward throughout
+the cell and a finite set of destination state-cells containing every
+possible image. Form the reward lower bound plus the minimum of $\Psi$
+over that set, then maximize over allowed controls. Denote this
+finite operator by $\mathcal T$.
+
+The operator is monotone and additively homogeneous:
+$\mathcal T(\Psi+a)=\mathcal T \Psi+a$ for constants $a$.
+It is a lower approximation to the exact dynamic-programming
+operator at every point. By induction the same is true of all
+iterates. Conservative destination sets may include unattainable
+states; this only lowers the estimate.
+
+\begin{proposition}\label{prop:potential}
+Suppose $\rho\ge0$, $h\ge1$ and a bounded potential $\Psi$ satisfy
+\begin{equation}\label{eq:potential-cert}
+ \mathcal T^h\Psi\ge \Psi+h\rho
+\end{equation}
+at every state-cell pair. Then for all $k\ge1$,
+\begin{equation}\label{eq:potential-bound}
+ \log_2\Rstar(k)\ge \rho k-\rho(h-1)-\osc(\Psi)+1,
+ \qquad\osc(\Psi)=\max \Psi-\min \Psi.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By monotonicity and additive homogeneity,
+$\mathcal T^{qh}\Psi\ge \Psi+qh\rho$ for every $q\ge0$.
+Thus starting at the initial point there is an admissible path of
+$qh$ steps whose reward plus terminal potential is at least its
+initial potential plus $qh\rho$. Its reward is at least
+$qh\rho-\osc(\Psi)$. Choose $q=\floor{k/h}$ and extend through the
+remaining steps by any allowed controls, whose rewards are positive.
+Then $qh\ge k-(h-1)$, and~\eqref{eq:reward-product} gives the result.
+\end{proof}
+
+\subsection{The saved certificate and outward arithmetic}
+
+For the certificate used here, $G=2^{21}$ and $\Psi$ has three arrays
+of $G$ signed 32-bit integers divided by $4096$.
+The exact oscillation is
+\[
+ \osc(\Psi)=\frac{48763}{2048}.
+\]
+The verifier takes this potential as input. Appendix~\ref{app:reproduce}
+identifies the archive containing the potential and verifier.
+
+For completeness we describe the enclosure rules defining the
+finite operator. The reward $\phi_\tau$ is increasing, so an outward
+lower enclosure at the left endpoint is valid on a whole cell.
+The lift $F_\tau(x)=H+x+\phi_\tau(x)$ is increasing; outward endpoint
+enclosures give a closed circular arc containing its image modulo
+one. Every intersected destination cell is included in the minimum.
+At the singular endpoint $x=1$ for control zero, the full circle
+is used. For control two, a cell crossing an enclosure of $\theta$
+uses both destination states one and two. The other controls use
+state zero.
+
+The endpoint enclosures are computed with Arb at 200-bit precision.
+Conversion to binary64 uses outward guards of $10^{-12}$ for
+rewards and $10^{-11}$ for circular endpoints. The verifier includes
+the roundoff from conversion, addition and modular reduction in
+these guards; they apply to the supported power-of-two grids
+$G\le2^{30}$. The derivative bounds $F_1'\le2$ and $F_2'\le4/3$
+keep their circular image lists short. Control zero uses range
+minimum queries for its possibly longer arcs.
+
+The potential entries are exactly representable in binary64.
+Each arithmetic addition used in iterating the finite operator is
+rounded downward with \texttt{nextafter}; the final subtractions
+and division by $h$ are also rounded downward. Minima, maxima and
+array lookups introduce no rounding error. The resulting number is a
+rigorous lower bound for the residual:
+\[
+ \underline \rho_h\le\min_{s,j}
+             \frac{(\mathcal T^h\Psi)(s,j)-\Psi(s,j)}h.
+\]
+The downward rounded iterations need
+not themselves be additively homogeneous: they enclose the real
+operator $\mathcal T$, to which Proposition~\ref{prop:potential}
+applies. Table~\ref{tab:lower} rounds each certified slope down to six decimal places.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$h$ & $\rho_h$ & $h$ & $\rho_h$ & $h$ & $\rho_h$ \\
+\midrule
+1 & 2.112323 & 8  & 2.182994 & 64  & 2.191847 \\
+2 & 2.143283 & 16 & 2.187830 & 128 & 2.192446 \\
+4 & 2.172620 & 32 & 2.189110 & 256 & 2.192962 \\
+\bottomrule
+\end{tabular}
+\caption{Certified lower bounds $\mathcal T^h \Psi\ge \Psi+h \rho_h$ for the
+same potential on all $3\cdot 2^{21}$ state-cells.}
+\label{tab:lower}
+\end{table}
+
+To retain the gains at every level, write
+$k=256q+\sum_{j=0}^7\varepsilon_j2^j$ with $\varepsilon_j\in\{0,1\}$.
+Set $\rho=\rho_{256}$. Monotonicity and additive homogeneity allow the
+inequalities in Table~\ref{tab:lower} to be composed on the same $\Psi$.
+Since each $\rho_{2^j}\le \rho$, this gives
+\[
+ \mathcal T^k\Psi\ge \Psi+\rho k-\sum_{j=0}^7\varepsilon_j2^j(\rho-\rho_{2^j})
+              \ge \Psi+\rho k-0.683893 .
+\]
+At the starting point $(0,\{H\})$, the cell number is
+$\floor{G\log_2 3}-G=1226755$ (numbering from zero).
+The saved numerator there is $3439$ and the maximum over all state-cell pairs is
+$66737$. Thus the terminal potential can exceed the initial one by at
+most $(66737-3439)/4096=31649/2048$.
+By~\eqref{eq:reward-product},
+\[
+ \log_2\Rstar(k)\ge \rho k+1-\frac{31649}{2048}-0.683893
+                  \ge \rho k-15.14 .
+\]
+This proves Theorem~\ref{thm:lower} for all $k\ge1$.
+
+\section{Further questions}\label{sec:questions}
+
+The gap between the linear lower bound and the effective subquadratic
+upper bound remains large. The central question is whether
+\[
+ \log_2\Rstar(k)=O(k).
+\]
+In Table~\ref{tab:cutoffs}, $k^{-1}\log_2\Rstar(k)$ is $2.829$ at
+$k=12$ and ranges from $3.373$ to $3.488$ at $k=23,\ldots,26$,
+to three decimal places. These finite values motivate the linear question.
+The main bottleneck in the present proof is the growth
+$n_r\asymp(r-1)!$, and hence $\log T_m\sim m\log m$.
+A stronger count of distinct valuation levels, or a way to exploit
+additional compatibility between adjacent windows, could improve
+the rate. The determinant and merging steps isolate the features
+such an improvement would need to preserve: coefficient-height
+uniformity, retention of the odd power coordinate, and a sum form
+with a 2-adic unit coefficient on that coordinate.
+
+\appendix
+\section{Certificate and finite computations}\label{app:reproduce}
+
+The supplementary archive (\href{https://doi.org/10.5281/zenodo.24989049}%
+{doi:10.5281/zenodo.24989049}) contains the rational potential used in
+Theorem~\ref{thm:lower} and its verifier. For each of the nine block lengths
+in Table~\ref{tab:lower}, the verifier checks the residual on all
+$3\cdot 2^{21}$ state-cells. Combining these bounds with the potential at
+the initial cell gives~\eqref{eq:lower}.
+
+For Table~\ref{tab:cutoffs}, the archive contains the exact pairs
+$(\beta,\delta)$, the search programs and their logs. The cutoff checker
+reconstructs all 26 witnesses, verifies the integer ceilings, and independently
+recomputes the maxima through level~12. The archive README gives the
+certificate checksum and instructions for reproducing both computations.
+
+\section*{Acknowledgements}
+The author used OpenAI Codex and Anthropic's Claude Opus~5 in this work.
+Codex assisted with combining the certificate horizons in
+Section~\ref{sec:lower} and with implementation and verification.
+
+\begin{thebibliography}{9}
+
+\bibitem{Avidon}
+M.~R.~Avidon,
+\emph{On primitive 3-smooth partitions of $n$},
+Electronic Journal of Combinatorics \textbf{4} (1997), Research Paper~2.
+
+\bibitem{BMS}
+R.~Blecksmith, M.~McCallum and J.~L.~Selfridge,
+\emph{3-smooth representations of integers},
+American Mathematical Monthly \textbf{105} (1998), 529--543.
+\href{https://www.jstor.org/stable/2589404}{JSTOR 2589404}.
+
+\bibitem{Bugeaud}
+Y.~Bugeaud,
+\emph{On the digital representation of integers with bounded prime factors},
+Osaka Journal of Mathematics \textbf{55} (2018), 315--324.
+\href{https://doi.org/10.18910/68354}{doi:10.18910/68354}.
+
+\bibitem{DS}
+M.~Drmota and L.~Spiegelhofer,
+\emph{The joint distribution of binary and ternary digits sums},
+\href{https://arxiv.org/abs/2501.00850}{arXiv:2501.00850} (2025).
+
+\bibitem{Lagarias}
+J.~C.~Lagarias, \emph{The set of rational cycles for the $3x+1$ problem},
+Acta Arithmetica \textbf{56} (1990), 33--53.
+\href{https://doi.org/10.4064/aa-56-1-33-53}{doi:10.4064/aa-56-1-33-53}.
+
+\bibitem{Stokes}
+A.~Stokes,
+\emph{The search for self-contained numbers: $k$-special 3-smooth
+representations and the Collatz conjecture}, B.Int.Sci. thesis,
+McMaster University, 2021.
+\href{https://hdl.handle.net/11375/27543}{hdl:11375/27543}.
+
+\bibitem{vanDoornEverts}
+W.~van Doorn and A.~R.~F.~Everts,
+\emph{Smooth sums with small spacings},
+\href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585} (2025).
+
+\bibitem{Vollmar}
+K.~Vollmar, \emph{Numbers for which there is at least one 3-smooth
+representation that is special of level $k$}, The On-Line Encyclopedia
+of Integer Sequences, A213539 (2013). \url{https://oeis.org/A213539}.
+
+\end{thebibliography}
+\end{document}

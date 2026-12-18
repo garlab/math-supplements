@@ -1,0 +1,11 @@
+# Exact cutoff tree searches, 25 September 2026. Every run completed with EQUALITY.
+# Node and prune counts were recorded before the direct final-two-step calculation.
+# Each UNIT and EQUALITY record has the same winning start, terminal and total.
+# Bounds come from complete gap enumeration and integer logarithm brackets.
+# block_size m seed_terminal start terminal total unit_nodes total_nodes unit_prunes total_prunes
+4 22 2949122023 1 2949122023 102 72892506 213765858 72296691 212883532
+4 23 228725909 1 228725909 107 183220542 584846256 183086767 584656500
+4 24 186001125151 1 186001125151 118 548176659 1756551856 547481445 1755530324
+4 25 56988587357 1 427629853 112 1628886720 5213575691 1626835728 5210575595
+5 25 427629853 1 427629853 112 559224765 1773050339 557255759 1770160879
+5 26 21015738731 1 21015738731 123 1677074611 5274251481 1675173298 5271479461

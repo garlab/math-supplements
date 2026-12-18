@@ -1,0 +1,22 @@
+{
+  "title": "Effective proximity bounds for special 3-smooth representations",
+  "version": "v1",
+  "doi": "10.5281/zenodo.24989049",
+  "published": "2026-12-09",
+  "files": {
+    "effective-proximity-special-3-smooth-zenodo.zip": {
+      "bytes": 10868426,
+      "md5": "509a81dcf377d7761ab23c94ba23cac4",
+      "sha256": "50f8d888e276bff73edda8f0d831d02f3ef7d079fff9cad6a9efb3e53666f65c"
+    },
+    "effective-proximity-special-3-smooth.pdf": {
+      "bytes": 319174,
+      "md5": "15a6c3516d2fe37dd32114f327e4a2e7",
+      "sha256": "9397b354bb7bc5dfd539ed6117879dacb5794a71a419af0fb620627a7842060b"
+    }
+  },
+  "archive_members": 24,
+  "archive_crc_checked": true,
+  "zenodo_files_verified": true,
+  "verified_sha256_entries": 23
+}
