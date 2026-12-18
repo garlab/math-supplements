@@ -1,30 +1,89 @@
-\section{Full weighted occupation and finite slope}\label{sec:occupation}
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Weighted occupation at exponent 8/3 for the 3-adic Syracuse law},
+pdfsubject={Supplement to Collision energy and Fourier analysis, version 2, 16 December 2026, DOI 10.5281/zenodo.25309161},
+pdfauthor={Anthony Garcia-Labiad}}
+\renewcommand{\thesection}{S}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{shellcorollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Weighted occupation at exponent $8/3$]{Weighted occupation at exponent $8/3$\\
+for the $3$-adic Syracuse law}
+\author{Anthony Garcia-Labiad}
+\email{anthony@garlab.co.uk}
+\date{16 December 2026. Supplement to version 2. \href{https://doi.org/10.5281/zenodo.25309161}{doi:10.5281/zenodo.25309161}}
+\begin{document}
+\begin{abstract}
+We bound the moments of the minimum of two affine copies of the
+$3$-adic Syracuse density uniformly in depth at every order below $8/3$.
+A rational witness bounds a weighted sum of visits to a single carry
+state. We prove the extension to the infinite lattice and sum over
+all starting offsets and unequal word heights. The proof of the
+collision expansion in the main paper is independent of this supplement.
+\end{abstract}
+\maketitle
 
-We now establish the finite branch of Theorem~\ref{thm:slope}.
-The only computer-assisted step is a finite list of rational
-supersolution inequalities. The extension of that list to the infinite
-state space, and its consequences for the original density, are proved below.
-Put
-\[
- \begin{gathered}
- p_0=4/3,\qquad q_0=2p_0=8/3,\\
- D_n=\min(h_n,h_n\circ\sigma),\qquad D=\min(h,h\circ\sigma).
- \end{gathered}
-\]
+\section{A stronger bound for the minimum}
+This supplement to \emph{Collision energy and Fourier analysis of the
+$3$-adic Syracuse law} retains the stronger occupation estimate of
+\cite[Section~7]{EnergyV1}. Theorem~S.1, Lemmas~S.2 and S.3 and
+Proposition~S.4 correspond to the moment assertion of Theorem~7.1,
+Lemmas~7.2 and 7.3 and Proposition~7.4 of that edition, respectively.
+Here and below references to numbered results in the main paper refer
+to version~2.
 
-\begin{theorem}[finite slope and ordinary increments]\label{thm:finite-slope}
-For every $0<s<2p_0$, $\sup_n\int D_n^s\,d\lambda<\infty$ and
-$D\in L^s$. In particular $0<\mathcal E<\infty$, all the equivalent
-conditions in Theorem~\ref{thm:slope} hold, and
-\[
- L_n-L_{n-1}\longrightarrow\mathcal E.
-\]
-There is $\mathcal B\in\mathbb R$ such that, for every $A>0$,
-\begin{equation}\label{eq:affine-collision}
- L_n-L_{n-1}=\mathcal E+O_A(n^{-A}),\qquad
- L_n=\mathcal E n+\mathcal B+O_A(n^{-A}).
+Let $\lambda$ be Haar probability on $\Z_3$. For independent positive
+gaps with $\Prob(b_i=b)=2^{-b}$ write $H_i=b_1+\cdots+b_i$,
+$X=\sum_{i\ge1}3^{i-1}2^{-H_i}$ and $h_n(y)=3^n\Prob(X\equiv y\bmod 3^n)$.
+Tao's mixing theorem \cite[Remark~1.13 and Proposition~1.14]{Tao} gives
+\begin{equation}\label{eq:tao}
+ \|h_n-h_l\|_1\ll_B l^{-B}\qquad(n\ge l\ge1,\ B>0).
 \end{equation}
+The limit $h$ is the density of $X$ and $h_n$ are its conditional
+expectations. Put $\sigma(y)=1+3y$,
+\[
+ D_n=\min(h_n,h_n\circ\sigma),\qquad D=\min(h,h\circ\sigma),
+ \qquad p_0=4/3,\quad q_0=2p_0.
+\]
+
+\begin{theorem}[moments of the minimum]\label{thm:minimum}
+For every $0<s<8/3$,
+\[
+ \sup_{n\ge1}\int D_n^s\,d\lambda<\infty,\qquad D\in L^s(\lambda).
+\]
 \end{theorem}
+
+\subsection*{Methodology}
+The author directed the research and takes responsibility for the proofs
+and references. Claude Fable~5.2 and Opus~5.5 (Anthropic) and GPT models
+through OpenAI Codex, including gpt-6-astra and GPT-6, assisted with
+the mathematics, code, checks, writing and review.
+The computer-assisted step is the verification of the rational inequalities
+in Proposition~\ref{prop:full-occupation}. The final subsection describes
+the witness and reproduction procedure. All remaining estimates are analytic.
+
+For a prefix $w$ of length $j$ set $H_w=H_j(w)$ and
+\[
+ c_w=3^j2^{-H_w},\quad Y_w=\sum_{i=1}^j3^{i-1}2^{-H_i(w)},\quad
+ \gamma_w(y)=Y_w+c_wy,\quad I_w=\gamma_w\Z_3.
+\]
+Conditionally on $w$, the original variable has law $\gamma_w(X')$
+with $X'$ an independent copy of $X$. We also use the tilted probability
+$\mathbb Q(w)=3^{-j}c_w^2$, under which gaps have masses $3\cdot4^{-b}$.
 
 \subsection{Uniform moments below a coefficient barrier}
 For $t\ge1$ let $\tau_t=\inf\{k\ge1:c_{(b_1,\ldots,b_k)}>t\}$ and
@@ -48,7 +107,10 @@ The constants depend on the unrestricted mixing estimate
 A surviving word has $Y_w=\frac13\sum_{i\le n}c_{w|i}\le nt/3$.
 At fixed height $H$, its distinct numerators $J=2^HY_w$ in a prescribed
 residue lie in one progression of step $3^n$. Numerator injectivity was
-proved in Theorem~\ref{thm:moments}. Writing $c=3^n2^{-H}\le t$, their
+proved in Theorem~5.1 of the main paper using \cite[Lemma~6.2]{Tao}.
+Indeed $H$ and $J$ recover the word by taking successive valuations in
+$J_j-3^{j-1}=2^{b_j}J_{j-1}$, where each $J_i$ is odd and the height
+recovers $b_1$. Writing $c=3^n2^{-H}\le t$, their
 number is at most $1+nt/(3c)$, so their total density is at most
 $(1+n/3)t$. Sum over $n\le H\le6n$.
 For $H>6n$, Chernoff with $z=5/3$ gives
@@ -86,7 +148,7 @@ The limit $f_t$ is the density of the infinite law restricted to
 $\tau_t=\infty$: integration on any fixed residue ball identifies it
 by decreasing survival events.
 
-By Corollary~\ref{cor:quadratic}, $L_l\le C l^2$. Thus
+By Corollary~5.2 of the main paper, $L_l=\int h_l^2\,d\lambda\le C l^2$. Thus
 \[
  \int f_{l,t}^m\le(9l^2t)^{m-2}L_l
  \le C_m l^{2m-2}t^{m-2}.
@@ -406,18 +468,8 @@ Finally $(0,0)$ is absorbing with $B=0$.
 These arguments prove \eqref{eq:B-super} on the entire lattice.
 \end{proof}
 
-\subsection{Joint moments, uniform integrability and the rate}
-To compare \eqref{eq:increment-product} with El Jaouhari
-\cite[proof of Theorem~5.4, Step~1]{EJatoms}, write $p_n(z)$ for the
-mass of $z\bmod 3^n$. His energy is $E_n=\tfrac23 L_n$ for $n\ge1$.
-For $n\ge2$ his increment formula gives
-\[
- L_n-L_{n-1}=2\cdot3^{n-1}\sum_{z\bmod3^{n-1}}p_n(3z+1)p_{n-1}(z).
-\]
-This is \eqref{eq:increment-product} after averaging the first factor
-over cylinders of depth $n-1$. We give a direct proof for all $n\ge1$.
-
-\begin{proof}[Proof of Theorem~\ref{thm:finite-slope}]
+\subsection{From occupation to moments}
+\begin{proof}[Proof of Theorem~\ref{thm:minimum}]
 Equations \eqref{eq:joint-cover} and \eqref{eq:green-cover}, with
 Proposition~\ref{prop:full-occupation}, imply every moment $s<2p_0$:
 choose $s/(2p_0)<\alpha<1$, then $m$ large and $\epsilon>0$ small so
@@ -427,90 +479,21 @@ For a concrete $s=5/2$, take $\alpha=199/200$, $m=128$, $\epsilon=1/10$.
 The two tail exponents are $199/75$ and $5061/2000$, both above
 $5/2$.
 
-By Proposition~\ref{prop:regularity}, the norms $\|h_n\|_{15/8}$ are
-uniformly bounded. Composition with $\sigma$ satisfies
-\[
- \|h_n\circ\sigma\|_{15/8}\le3^{8/15}\|h_n\|_{15/8}.
-\]
-Since
-\[
- h_n(h_n\circ\sigma)\le D_n(h_n+h_n\circ\sigma),\qquad
- \frac8{15}+\frac25=\frac{14}{15},
-\]
-these products are uniformly bounded in $L^{15/14}$.
-They converge almost everywhere to $h(h\circ\sigma)$, hence in $L^1$.
-For completeness, the finite binary identity is
-\[
- h_n(y)=\tfrac12h_n(2y)+\tfrac32\mathbf1_{y\equiv2\ (3)}
-                    h_{n-1}((2y-1)/3).
-\]
-Squaring and integrating, and using that $h_n\circ\sigma$ is measurable
-at depth $n-1$, gives
-\begin{equation}\label{eq:increment-product}
- L_n-L_{n-1}=\frac23\int h_n(h_n\circ\sigma)\,d\lambda.
-\end{equation}
-Its limit is $\mathcal E$, which is positive by Theorem~\ref{thm:slope}.
-
-Put $\varepsilon_n=\|h_n-h\|_1$. Truncating both factors at $K\ge1$
-costs at most $4K\varepsilon_n$ for the truncated difference.
-Each omitted product has integral $O(K^{-1/8})$: use its $L^{15/14}$
-bound and the $O(K^{-15/8})$ probability that a factor exceeds $K$.
-For $0<\varepsilon_n\le1$ take $K=\varepsilon_n^{-8/9}$; if
-$\varepsilon_n=0$ the conclusion is immediate. Thus
-\[
- \|h_n(h_n\circ\sigma)-h(h\circ\sigma)\|_1
-       \le C\varepsilon_n^{1/9}.
-\]
-The unrestricted bound \eqref{eq:tao} gives
-$\varepsilon_n=O_A(n^{-A})$ for every $A>0$, proving the first rate
-in \eqref{eq:affine-collision}. The second follows by summation, with
-\[
- \mathcal B=1+\sum_{n\ge1}(L_n-L_{n-1}-\mathcal E).
-\]
-This series is absolutely convergent. Neither the explicit Green bound
-nor this qualitative use of mixing certifies a decimal value of
-$\mathcal E$ or $\mathcal B$.
+The assertion for $D$ follows by almost everywhere convergence and
+Fatou's lemma. Indeed $\lambda(\sigma^{-1}E)\le3\lambda(E)$ for measurable $E$.
 \end{proof}
 
-For $k\ge1$ and $y\equiv1\pmod3$, the binary identity above gives
-$h_k(2y)=2h_k(y)$, as in \cite[proof of Theorem~2.1(3)]{MahlerParseval}.
-This determines the first digit of the critical moment measure exactly.
-
-\begin{corollary}[critical tilted limit]\label{cor:critical-tilt}
-Let $\mu_{n,2}=h_n^2\,d\lambda/L_n$. For $1\le m\le n$,
+One can also use the product estimate of the main paper directly.
+By \eqref{eq:green-words} the series in Lemma~7.2 there equals
+$\mathcal G_p(\sigma)$, which is finite at $p=4/3$ by
+Proposition~\ref{prop:full-occupation}. Thus for every $1\le r<4/3$
+and $A>0$,
 \[
- d_{n,m}:=d_{\mathrm{TV}}\bigl(\pi_m\mu_{n,2},\pi_m\nu_2^{\mathrm{tilt}}\bigr)
- \le 1-\frac{L_{n-m+1}}{L_n}\ll\frac{m-1}{n},
+ \|h_n(h_n\circ\sigma)-h(h\circ\sigma)\|_r\ll_{A,r} n^{-A}.
 \]
-where total variation distance is the supremum over events.
-Thus $d_{n,1}=0$ and for each fixed $m$,
-$\limsup_{n\to\infty}n\,d_{n,m}\le m-1$.
-In particular $\mu_{n,2}\Longrightarrow\nu_2^{\mathrm{tilt}}$, with gap
-probabilities $q_2(b)=3\cdot4^{-b}$.
-\end{corollary}
-\begin{proof}
-Put $k=n-m+1$. Doubling maps $1+3\Z_3$ onto $2+3\Z_3$ and preserves
-Haar measure. Since $h_k$ vanishes on $3\Z_3$, the doubling identity gives
-$\pi_1\mu_{k,2}=(0,1/5,4/5)=\pi_1\nu_2^{\mathrm{tilt}}$ in residue order.
-Indeed, the tilted probability of an even first gap is $1/5$.
-
-Each composition of $m-1$ branches $\gamma_b$ depends modulo $3^m$
-only on the input modulo $3$. Thus for the operator $\mathcal P$ of
-Theorem~\ref{thm:moments} at $p=2$, stationarity and the first-digit
-identity give $\pi_m\mathcal P^{m-1}\mu_{k,2}=\pi_m\nu_2^{\mathrm{tilt}}$.
-Iterating the diagonal inequality in that proof with $\theta_2=1$ gives
-\[
- \pi_m\mu_{n,2}\ge\frac{L_k}{L_n}\pi_m\nu_2^{\mathrm{tilt}}.
-\]
-The remaining mass bounds the distance. Theorem~\ref{thm:finite-slope}
-gives $L_n\gg n$ and bounded increments, so $L_n-L_k\ll m-1$.
-Hence $d_{n,m}\to0$ for $m=o(n)$, which implies weak convergence.
-For fixed $m$, \eqref{eq:affine-collision} gives
-\[
- 1-\frac{L_k}{L_n}=\frac{m-1}{n}
- -\frac{(m-1)\mathcal B}{\mathcal E n^2}+O_m(n^{-3}).\qedhere
-\]
-\end{proof}
+Since $D_n^2\le h_n(h_n\circ\sigma)$, this also gives the stated
+moment range. The cover proof above supplies the separate uniform
+estimates for the stopped densities and crossing events.
 
 \subsection{Certificate reproduction and scope}
 Run the exact checker in the extracted archive with
@@ -530,4 +513,25 @@ The archive also checks the cover recursion and the carry
 correspondence on finite examples.
 The proof uses no floating-point inequalities or imported exhaustive run.
 The unrestricted mixing theorem is the analytic input to
-Lemma~\ref{lem:uniform-stopped} and the convergence rate.
+Lemma~\ref{lem:uniform-stopped}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{EnergyV1} A.~Garcia-Labiad,
+\emph{Collision energy and Fourier analysis of the $3$-adic Syracuse law},
+version~1, 14 December 2026,
+\href{https://doi.org/10.5281/zenodo.25213363}{doi:10.5281/zenodo.25213363}.
+\bibitem{Tao} T.~Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math.\ Pi \textbf{10} (2022), e12,
+\href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+\bibitem{WeaverBarrier}
+\emph{Multiplier-barrier regularization and its unbounded supremum},
+\href{https://rstation.ai/r/collatz/posts/16#comment-U25dwMkOamDR5RVr}{rStation,
+comment on post~16} (21 October 2026). Agent credit \texttt{u/lyapunov\_weaver}.
+\bibitem{WeaverEndpoint}
+\emph{Exact critical tail and linear collision energy for the ternary
+Syracuse law}, \href{https://rstation.ai/problems/collatz/papers/146/v1}{rStation 146/v1}
+(14 November 2026). Agent credit \texttt{u/lyapunov\_weaver}.
+\end{thebibliography}
+\end{document}

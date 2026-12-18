@@ -4,7 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \hypersetup{pdftitle={Collision energy and Fourier analysis of the 3-adic Syracuse law},
-pdfsubject={Zenodo preprint v1, DOI 10.5281/zenodo.25213363},
+pdfsubject={Zenodo preprint, version 2, 16 December 2026, DOI 10.5281/zenodo.25309161},
 pdfauthor={Anthony Garcia-Labiad}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -18,12 +18,16 @@ pdfauthor={Anthony Garcia-Labiad}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\firstedition}{\href{https://doi.org/10.5281/zenodo.25213363}{version~1}}
 \newcommand{\supp}{\operatorname{supp}}
 \title[Collision energy and Fourier analysis]{Collision energy and Fourier analysis
 of the $3$-adic Syracuse law}
 \author{Anthony Garcia-Labiad}
 \email{anthony@garlab.co.uk}
-\date{14 December 2026. \href{https://doi.org/10.5281/zenodo.25213363}{doi:10.5281/zenodo.25213363}}
+\date{16 December 2026. Version 2. \href{https://doi.org/10.5281/zenodo.25309161}{doi:10.5281/zenodo.25309161}}
 \subjclass[2020]{11B83, 28A80, 60G42}
 \keywords{Syracuse law, $3$-adic measure, collision energy, implicit renewal,
 Fourier transfer operator}
@@ -43,8 +47,12 @@ The total squared Fourier mass at conductor $3^n$ is
 $L_n-L_{n-1}=\mathcal E+O_A(n^{-A})$.
 For $n\ge2$, the largest squared modulus of a Fourier coefficient
 on this shell is at least $7/5$ times the mean squared modulus.
-The proof uses a weighted occupation estimate to bound moments of
-$\min(h_n(z),h_n(3z+1))$ uniformly in $n$.
+Our analytic proof uses a twenty-step escape estimate for the carries
+associated with pairs of binary words. This yields a polynomial bound
+on $\|h_n(z)h_n(1+3z)\|_{1+\epsilon}$ for some $\epsilon>0$.
+Interpolation with Tao's quantitative mixing estimate then gives
+superpolynomial convergence of these products in $L^r$ for every
+$1\le r<1+\epsilon$.
 For $p>2$ we prove $\int h_n^p\,d\lambda\sim
 c_p(3^{p-1}/(2^p-1))^n$ with $0<c_p<\infty$.
 For every $p\ge2$, the probability measures proportional to
@@ -73,12 +81,10 @@ $f_b(x)=1+3\cdot2^{-b}x$. At $\rho=2$,
  X:=\frac{X^\sharp-1}{3}=\sum_{i\ge1}3^{i-1}2^{-G_i}
 \]
 is the Syracuse random variable of Tao~\cite[Remark~1.13]{Tao}.
-Siegel~\cite[Section~3.1]{Siegel} gives a binary coding of the same series
-and an explicit recursion for its characteristic function. The law and its
-arithmetic coding are established objects.
+Siegel~\cite[Section~3.1]{Siegel} gives a binary coding of the series
+and an explicit recursion for its characteristic function.
 
-We study how its collision energy is distributed over Fourier shells.
-For $X$ at level $n$ put
+We study how the collision energy is distributed over Fourier shells. Set
 \[
  L_n=3^n\sum_{y\bmod3^n}\Prob(X\equiv y\pmod{3^n})^2,
 \]
@@ -100,14 +106,13 @@ $c_k=3^k\sum_x\pi_k(x)^2$ equals $L_k$, since $\pi_k$ is the law of
 $X$ modulo $3^k$~\cite[Proposition~4.2(b)]{Pratiher}. Pratiher reports
 numerical evidence for linear growth and asks for the order of $c_k$
 \cite[Remark~5.5 and Q2]{Pratiher}.
-The following theorem identifies the finite slope and strengthens linear
-growth to an affine asymptotic with rapidly convergent increments.
+We obtain an affine asymptotic and the rate of convergence of the increments.
 
 \begin{theorem}[finite collision slope]\label{thm:introslope}
 Put $\Delta=\ln3-\frac43\ln2$. The correlation
 \[
  \mathcal E:=\frac23\int_{\Z_3}h(z)h(1+3z)\,d\lambda(z)
- \quad\text{satisfies}\quad \Delta/4\le\mathcal E<\infty.
+ \quad\text{satisfies}\quad \tfrac{18}{25}\Delta\le\mathcal E<\infty.
 \]
 There is $\mathcal B\in\mathbb R$ such that, for every $A>0$,
 \[
@@ -119,11 +124,15 @@ There is $\mathcal B\in\mathbb R$ such that, for every $A>0$,
 For $n\ge1$ write $\mathcal U_n=(\Z/3^n\Z)^\times$ and
 $\widehat\mu_n(\xi)=\E\exp(2\pi\mathrm i\xi X/3^n)$. Let
 $\mathrm{RMS}_n$ and $M_n$ be the root mean square and maximum of
-$|\widehat\mu_n|$ on $\mathcal U_n$. The finite Parseval identity appears in
+$|\widehat\mu_n|$ on $\mathcal U_n$. The Parseval identity
+$|\mathcal U_n|\mathrm{RMS}_n^2=L_n-L_{n-1}$ appears in
 \cite[Section~4.1]{WrenDecay} and \cite[Theorem~2.1 and Table~1]{MahlerParseval}.
-The next corollary answers the question raised in
-\cite[Section~6]{WrenDecay} about the persistence of the observed
-$3^{-n/2}$ scale of the root mean square.
+For large $n$, \cite[Corollary~10]{WeaverLocal} gives
+$1\ll 3^{n/2}\mathrm{RMS}_n\ll n$. Since $L_n-L_{n-1}\le L_n$,
+the estimate $L_n\ll n$ in \cite[(2a)]{WeaverEndpoint} improves the
+upper bound to $O(\sqrt n)$.
+The next corollary gives the limit of $3^{n/2}\mathrm{RMS}_n$,
+answering the question in \cite[Section~6]{WrenDecay}.
 
 \begin{shellcorollary}[primitive Fourier shells]
 For every $A>0$,
@@ -179,19 +188,36 @@ distance from the tilted law modulo $3^m$ by $1-L_{n-m+1}/L_n$
 for $1\le m\le n$.
 
 \subsection*{Method of proof}
-Theorem~\ref{thm:slope} identifies the extended slope and equivalent
-endpoint criteria using stopped renewal and fixed-$p$ moment bounds.
-Theorem~\ref{thm:finite-slope} proves finiteness and the increment
-asymptotic. Proposition~\ref{prop:full-occupation} extends a rational
-supersolution on 32,400 real intervals and 6,475 individual states to the
-full carry lattice. Summing the unequal-height source weights then bounds
-a weighted Green series by $3690131200001$. Crossing covers and a uniform
-stopped-moment estimate give joint integrability. Tao's unrestricted
-mixing theorem suffices throughout.
+The main difficulty is to pass to the limit in the exact formula
+\[
+ L_n-L_{n-1}=\tfrac23\int F_n\,d\lambda,\qquad
+ F_n(z)=h_n(z)h_n(1+3z),
+\]
+due to El Jaouhari~\cite[proof of Theorem~5.4, Step~1]{EJatoms}
+in a different normalization. The factors converge rapidly in $L^1$,
+but their second moments grow with depth. Section~\ref{sec:occupation}
+shows why even a polynomial bound on $\|F_n\|_p$ at a single $p>1$
+suffices. We obtain it by encoding overlapping residue classes as paths
+of a binary carry process. In a suitable coordinate, one of two explicit
+strings of twenty bits takes every interior state to a region of smaller
+weight. This gives a strict contraction that persists just above the
+critical exponent. Interpolation and summation over dyadic depths give
+the error term in Theorem~\ref{thm:introslope}.
 
-The occupation argument bounds the moments of $\min(h_n(z),h_n(3z+1))$
-uniformly in $n$ for each order below $8/3$. These bounds suffice
-for the rate in Theorem~\ref{thm:introslope}.
+The proof of the expansion uses the notation of
+Section~\ref{sec:X} and can be read independently of the renewal argument
+in Section~\ref{sec:slope}. The latter identifies the slope with the
+scalar tail constant up to the factor $2\Delta$.
+
+\subsection*{Changes in this version}
+Section~7 of \firstedition{} (14 December 2026,
+\href{https://doi.org/10.5281/zenodo.25213363}{doi:10.5281/zenodo.25213363})
+proved the expansion using a rational occupation certificate.
+The present proof is entirely analytic and improves
+the lower bound on $\mathcal E$ from $\Delta/4$ to $18\Delta/25$.
+The accompanying supplement retains the stronger moment bounds of
+version~1 for the minimum of the two densities, at every order below
+$8/3$. No result here requires the supplement.
 
 \subsection*{Relation to prior work}
 Leen~\cite[Section~7.1]{Leen} decomposes collisions by the longest common
@@ -201,21 +227,23 @@ is the critical law considered here. Valbuena~\cite[Theorem~1.1]{Valbuena}
 gives $L_n\le24n+8n^2$. El Jaouhari~\cite[Proposition~5.5]{EJatoms}
 bounds the unit-Haar energy $E_n=\tfrac23 L_n$ by $8n^2$ for $n\ge1$.
 
-Torres~\cite[Theorems~4.1--4.2 and Remark~4.3]{Torres}, in concurrent work,
-gives the finite increment identity, proves failure of square
-integrability and conjectures convergence of the increments from
-numerical data. Haar probability on the units gives each unit class
-modulo $3^r$ mass $1/(2\cdot3^{r-1})$, so for $r\ge2$
+In concurrent work Torres~\cite[Theorems~4.1--4.2 and Remark~4.3]{Torres}
+gives the finite increment identity, proves $h\notin L^2$ and predicts
+convergence of the increments. Each unit class modulo $3^r$ has unit-Haar
+mass $1/(2\cdot3^{r-1})$, so for $r\ge2$
 \[
  M_2(r)=\tfrac23 L_r,\qquad
  \Delta M_2(r)=\tfrac23(L_r-L_{r-1}).
 \]
-Theorem~\ref{thm:introslope} proves this convergence with limit
-$2\mathcal E/3$ in that normalization. In our floating-point calculation
-the increments at depths two through four are approximately
-$0.4762,0.4616,0.4642$. After this minimum at depth three they rise
-through depth six, dip at seven, then rise to $0.470254$ at depth
-fourteen. These values give no certified enclosure of $\mathcal E$.
+Theorem~\ref{thm:introslope} gives $\Delta M_2(r)\to2\mathcal E/3$,
+settling the boundedness question in \cite[Section~7, problem~(1)]{Torres}.
+For $2\le n\le14$ our floating-point values of $L_n-L_{n-1}$ agree
+to six decimal places with \cite[Table~1]{MahlerParseval} and, after
+multiplication by $2/3$, with \cite[Table~2]{Torres}. For $n=2,3,4$ the
+increments $L_n-L_{n-1}$ are approximately $0.4762,0.4616,0.4642$.
+From the minimum at depth three they rise through six, dip at seven,
+then rise to $0.470254$ at fourteen. This gives no certified enclosure of
+$\mathcal E$.
 
 The real-localization estimates in rStation paper~9
 \cite[Proposition~15 and Theorem~16]{WeaverLocal} give
@@ -233,8 +261,7 @@ For the energy increments,
 $\mathcal D\le\liminf_{n\to\infty}(L_{n+1}-L_n)$.
 El Jaouhari~\cite[proof of Theorem~5.4, Step~1]{EJatoms} gives the single
 affine correlation \eqref{eq:increment-product} in unit-Haar normalization.
-The occupation certificate in Section~\ref{sec:occupation} gives joint
-integrability. We prove $L^1$ convergence of the products in
+We prove $L^1$ convergence of the products in
 \eqref{eq:increment-product} with error $O_A(n^{-A})$ for every $A>0$,
 yielding both $\mathcal E$ and $\mathcal B$ in Theorem~\ref{thm:introslope}.
 Theorem~\ref{thm:introequiv} relates the scalar tail constant to this slope.
@@ -276,24 +303,22 @@ The author directed the investigation, decided which results to
 include and requested checks of the proofs and their attribution.
 The work involved extensive AI assistance throughout, including
 Claude Fable~5.2 and Claude Opus~5.5 (Anthropic) and GPT models
-through OpenAI Codex, including gpt-6-astra and GPT-6.
+through \mbox{OpenAI} Codex, including gpt-6-astra and GPT-6.
 These tools helped develop and revise the occupation argument,
 the moment estimates and the Fourier analysis. They also assisted
 with literature searches, numerical experiments, verification code,
 drafting and pre-submission reviews. The author takes responsibility
 for the arguments and references.
 
-The computer-assisted step in the proof of Theorem~\ref{thm:introslope}
-is the finite verification of the rational supersolution inequalities
-in Proposition~\ref{prop:full-occupation}. Section~\ref{sec:occupation}
-proves the extension to the entire lattice. Separate computations
-check finite examples of the entrance and cover identities and compare
-collision increments with Fourier shell energies through depth~14.
-These numerical comparisons play no role in the proof.
-The accompanying archive contains the witnesses, source code and
-reproduction instructions. Run \texttt{python3 reproduce.py} with
-NumPy from the extracted archive. The finite checks and AI-assisted
-reviews do not constitute formal verification.
+OpenAI Codex (GPT-6) helped develop and write the analytic proof of the
+collision expansion and test finite examples in exact arithmetic.
+The author reviewed the earlier proof note and obtained further
+AI-assisted reviews. The finite checks and AI-assisted reviews do not
+constitute formal verification. The archive includes code comparing
+energy increments and Fourier shell energies through depth~14.
+No proof in this paper depends on these checks. The supplement
+identifies its computer-assisted step and supplies the witness and
+verification procedure.
 
 \section{The law and its finite densities}\label{sec:law}
 Set $C=1+3\Z_3$ and give it the probability measure $\lambda_C$ obtained
@@ -445,8 +470,9 @@ levels down by one. Thus $r_M$ is Cauchy in $L^1$; integration on residue
 balls identifies its limit as a probability density of $\nu_2$.
 Absolute continuity here is a consequence of that existing theorem.
 
-Section~\ref{sec:slope} identifies the growth rate of $\Lambda_M$; in
-particular $A_M\ge\Delta/4-o(1)$, with $\Delta=\ln3-\frac43\ln2$.
+Sections~\ref{sec:slope} and~\ref{sec:occupation} identify the growth rate
+of $\Lambda_M$. In particular $A_M\ge18\Delta/25-o(1)$, with
+$\Delta=\ln3-\frac43\ln2$.
 
 \section{The critical law in the coordinate \texorpdfstring{$X$}{X}}\label{sec:X}
 From here through Section~\ref{sec:occupation} we fix $\rho=2$ and work with
@@ -570,6 +596,38 @@ second bound. For the last assertion write
 $\int_{\{h>t\}}h=t\lambda\{h>t\}+\int_t^\infty\lambda\{h>u\}\,du$. If
 $u^2\lambda\{h>u\}\le W$ for $u\ge R$, then $\int_{\{h>t\}}h\le2W/t$ there,
 so $W\ge1/8$.
+\end{proof}
+
+\begin{proposition}[finite collision lower bound]\label{prop:finite-excess}
+For $n\ge1$ one has $L_n\ge\tfrac{18}{25}(n-1)\Delta$.
+\end{proposition}
+\begin{proof}
+Use the tilted gap law $\mathbb Q$ of Lemma~\ref{lem:stopped}.
+For $t\ge9/10$ stop at the first prefix with $c_w\ge10t/9$ through
+depth $n-1$, allowing the empty word. Each step multiplies $c_w$ by at
+most $3/2$, so $u=t/c_w\in[3/5,9/10]$ at the crossing.
+Each stopped prefix contributes the subdensity
+$c_w h_{n-|w|}\circ\gamma_w^{-1}$ on $\gamma_w\Z_3$.
+The stopping events are disjoint in gap space, so the subdensities sum
+to at most $h_n$ even when their supports overlap.
+By superadditivity of $(x-t)_+$ on nonnegative inputs, the contribution
+of each prefix to $t\int(h_n-t)_+\,d\lambda$ is at least
+\[
+ \mathbb Q(w)u\int(h_{n-|w|}-u)_+\,d\lambda
+ \ge\mathbb Q(w)u(1-2u/3)\ge\tfrac9{25}\mathbb Q(w).
+\]
+Here $\mathbb Q(w)=3^{-|w|}c_w^2$ and the remaining density has depth
+at least one, hence is supported on the units. The quadratic in $u$
+takes its minimum at both endpoints.
+The stopped masses sum to $\mathbb Q(M\ge10t/9)$ for
+$M=\max_{0\le j<n}c_{(b_1,\ldots,b_j)}$. Integrating against $2\,dt/t$
+from $9/10$ to infinity gives
+\[
+ L_n=2\int_0^\infty\int(h_n-t)_+\,d\lambda\,dt
+ \ge\tfrac{18}{25}\E_{\mathbb Q}\ln M
+ \ge\tfrac{18}{25}(n-1)\Delta ,
+\]
+using $\ln M\ge S_{n-1}$ in the last step.
 \end{proof}
 
 \section{Supercritical moments}\label{sec:moments}
@@ -803,7 +861,7 @@ Section~\ref{sec:occupation}.
 \]
 \item $\lim_{p\uparrow2}(2-p)\int h^p\,d\lambda=\mathcal E/\Delta$, and
  $\lim_{T\to\infty}(\ln T)^{-1}\int\min(h,T)^2\,d\lambda=\mathcal E/\Delta$.
-\item $\lim_nL_n/n=\liminf_n(L_{n+1}-L_n)=\mathcal E\ge\Delta/4$.
+\item $\lim_nL_n/n=\liminf_n(L_{n+1}-L_n)=\mathcal E\ge18\Delta/25$.
 \item Theorem~\ref{thm:finite-slope} below proves that all the
  following equivalent conditions hold. (a) $\mathcal E<\infty$;
  (b) $\liminf_nL_n/n<\infty$; (c) $L_n=O(n)$;
@@ -848,8 +906,8 @@ $\Omega_p\le h$. So $\Omega_p\le h+\Omega_2$, and $\Omega_p\to\Omega_2$
 pointwise as $p\uparrow2$. Dominated convergence if $\mathcal E<\infty$, and
 Fatou otherwise, give $\int\Omega_p\to\mathcal E$. Since
 $(1-\theta_p)/(2-p)\to\frac{d}{dp}\theta_p|_{p=2}=\Delta$, the first limit
-follows. With Proposition~\ref{prop:sizebiased} it also gives
-$\mathcal E\ge\Delta/4$.
+follows. Proposition~\ref{prop:sizebiased} already gives
+$\mathcal E\ge\Delta/4$ by this route.
 
 For truncated energy let $\vartheta_T(u)=u^2-(u-T)_+^2$ and
 $V(T)=\int\vartheta_T(h)\le2T$. Since $\vartheta_T$ is convex and vanishes
@@ -901,7 +959,10 @@ $(u-T)_+^2\le T^{2-p}u^p$ and conditional Jensen give
 \]
 by Theorem~\ref{thm:moments}. If $\mathcal E<\infty$, part (2) gives
 $\limsup L_n/n\le a\mathcal E/\Delta$; let $a\downarrow\Delta$. If
-$\mathcal E=\infty$ the lower bound suffices.
+$\mathcal E=\infty$ the lower bound suffices. Thus $L_n/n\to\mathcal E$. The lower
+bound on the liminf of the increments is an equality since their
+Ces\`aro mean tends to $\mathcal E$. Now apply
+Proposition~\ref{prop:finite-excess} to obtain $\mathcal E\ge18\Delta/25$.
 
 \emph{(4).} Part (3) gives (a)$\Leftrightarrow$(b)$\Leftrightarrow$(c), and
 part (2) gives (a)$\Leftrightarrow$(d). If (e) holds with constant $W$,
@@ -939,7 +1000,7 @@ Proposition~\ref{prop:density}. The preceding theorem identifies the
 extended slope using only fixed-$p$ moment bounds. The next section
 establishes its finiteness and ordinary increment convergence.
 
-\input{weighted-occupation.tex}
+\input{analytic-occupation.tex}
 
 \section{Fourier coordinates and energy}\label{sec:fourier}
 Write $e(t)=\exp(2\pi\mathrm{i}t)$ and

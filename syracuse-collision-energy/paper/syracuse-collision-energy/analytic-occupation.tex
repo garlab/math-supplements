@@ -1,0 +1,306 @@
+\section{An analytic proof of the collision expansion}\label{sec:occupation}
+Write $F_n=h_n\cdot(h_n\circ\sigma)$, $F=h\cdot(h\circ\sigma)$ and
+$D_n=\min(h_n,h_n\circ\sigma)$. Our aim is to show that the two
+factors of $F_n$ cannot be large together too often.
+
+\begin{theorem}[affine products and increments]\label{thm:finite-slope}
+Put $p_*=1+2^{-16}$. For every $1\le r<p_*$ and $A>0$,
+$\|F_n-F\|_r\ll_{A,r}n^{-A}$. In particular
+$\sup_n\int D_n^s\,d\lambda<\infty$ for $0<s<2p_*$.
+We have $18\Delta/25\le\mathcal E=\tfrac23\int F\,d\lambda<\infty$
+and, for some $\mathcal B\in\mathbb R$,
+\begin{equation}\label{eq:affine-collision}
+ L_n-L_{n-1}=\mathcal E+O_A(n^{-A}),\qquad
+ L_n=\mathcal E n+\mathcal B+O_A(n^{-A}).
+\end{equation}
+\end{theorem}
+
+\subsection{A sufficient bound on pairs of words}
+The multiplier barrier of \cite{WeaverBarrier} restricts the law by
+bounding every prefix weight along an address. Here we bound the full
+density pointwise by the largest prefix weight over all addresses at a
+point, allowing a polynomial loss in depth.
+
+For the gap words of Section~\ref{sec:X} put $I_w=\gamma_w\Z_3$,
+$H_i(w)=b_1+\cdots+b_i$ and $H_w=H_{|w|}(w)$. The empty word
+has $c_w=1$ and $I_w=\Z_3$. For $1<p<2$ consider the series
+\begin{equation}\label{eq:green}
+ \G_p=\sum_{j\ge0}3^{-j}
+ \sum_{\substack{|u|=|v|=j\\\sigma I_u\subseteq I_v}}(c_uc_v)^p .
+\end{equation}
+
+\begin{lemma}[polynomial loss and mixing]\label{lem:poly}
+If $\G_p<\infty$ then $\|F_n\|_p\ll_p n^4$ for $n\ge1$, and
+$\|F_n-F\|_r\ll_{A,r,p}n^{-A}$ for $1\le r<p$ and every $A>0$.
+\end{lemma}
+\begin{proof}
+We use the numerator spacing argument of Section~7.1 of \firstedition{}
+pointwise. Compare the density with the largest prefix weight at $y$,
+\[
+ h_n=\sum_{|w|=n}c_w\ind_{I_w},\qquad
+ C_n(y)=\sup\{c_w:|w|\le n,\ y\in I_w\}.
+\]
+If $y\in I_w$ and $|w|=n$, all prefixes contain $y$, so
+$Y_w=\tfrac13\sum_{i=1}^nc_{w|i}\le n C_n(y)/3$ in $\mathbb R$.
+At fixed $H=H_w$, the integers $J(w)=2^HY_w$ are distinct
+and congruent to $2^Hy$ modulo $3^n$. Indeed $J_j=J(w|j)$ satisfies
+$J_j=2^{b_j}J_{j-1}+3^{j-1}$
+for $j\ge2$ with $J_1=1$. Oddness recovers $b_j$ backwards for $j\ge2$
+and the height recovers $b_1$
+\cite[Lemma~6.2]{Tao}. By spacing $3^n$ in $J$, each height
+$H\le8n$ contributes at most $c_w+nC_n(y)/3$ if present.
+The rest contribute at most $3^n\Prob(b_1+\cdots+b_n>8n)\le[6(3/4)^8]^n<1$,
+since $\E(4/3)^{b_i}=2$. Hence $h_n\ll n^2 C_n$.
+
+Bound $C_n^p$ by the sum of $c_w^p\ind_{I_w}$ over words of length
+at most $n$. In the product for $y,\sigma y$, truncate both words to
+the shorter length $j$. Overlap forces $\sigma I_u\subset I_v$ at that
+length, since the image ball has radius $3^{-j-1}$. If the extra suffix
+has length $k$, the intersection has measure at most $3\cdot3^{-j-k}$
+by the longer ball alone, including a possible preimage under $\sigma$.
+The suffix sum is
+$3^{-k}\sum_{|w|=k}c_w^p=\theta_p^k$, where $\theta_p=3^{p-1}/(2^p-1)<1$
+by strict log-convexity and $\theta_1=\theta_2=1$. Allowing both orders gives
+\[
+ \int (C_n\cdot(C_n\circ\sigma))^p\,d\lambda
+ \le 6\G_p\sum_{k\ge0}\theta_p^k .
+\]
+Together with $h_n\ll n^2 C_n$ this proves the polynomial bound.
+
+For $m\le n\le2m$, expand the difference of the products one factor
+at a time. By Cauchy--Schwarz and $\|v\circ\sigma\|_1\le3\|v\|_1$,
+\[
+ \int |F_n-F_m|^{1/2}\,d\lambda
+ \le 2\sqrt{3\|h_n-h_m\|_1}.
+\]
+For $1\le r<p$ take $\alpha=(p-r)/(p-1/2)>0$.
+H\"older's inequality and Tao's mixing estimate
+\eqref{eq:tao} in the $X$ coordinate now give, for every $B>0$,
+\[
+ \int|F_n-F_m|^r\,d\lambda
+ \ll_{p,B}m^{-B\alpha/2+4p(1-\alpha)}.
+\]
+Choose $B$ so the exponent is below $-Ar$. Summing the resulting
+$L^r$ bounds along $n,2n,4n,\ldots$ proves the claim. Almost
+everywhere convergence identifies the limit by
+Proposition~\ref{prop:regularity}, since $\sigma^{-1}$ takes null sets
+to null sets.
+\end{proof}
+
+\subsection{A uniform escape in twenty steps}
+We use the binary coupling of Sections~7.2--7.3 of \firstedition{}.
+Fix $p=p_*$ for the rest of the proof.
+Write $q=2p$, $s=q-1$. A state $(d,z)$ represents $v=au+z$ on $\Z_2$ with
+$a=3^d$, $d\in\Z$, $z\in3^{\min(d,0)}\Z$. On the two coordinates
+apply $x\mapsto(3^e x-e)/2$ using their respective parities $e,f$.
+The base bit $e$ fixes $f=e\mathbin\oplus(z\bmod2)$ since $a$ is an odd
+$2$-adic unit. Thus $e\mapsto f$ is a permutation at each step. The new state and its weight are
+\begin{equation}\label{eq:step}
+ d'=d+f-e,\qquad z'=(3^fz+3^{d'}e-f)/2,\qquad
+ w_q(e)=2^{-q}3^{se}.
+\end{equation}
+Parity ensures the stated lattice is preserved. Define the transfer operator
+and the total weight of visits to $G=(1,-1)$, including all returns, by
+\[
+ (\T_q V)(d,z)=\sum_{e=0}^1 w_q(e)V(d',z'),\qquad
+ U_q=\sum_{j\ge0}\T_q^j\ind_{\{G\}} .
+\]
+
+\begin{lemma}[occupation bound]\label{lem:escape}
+Put $R=\min(1,a)$, $W=|z|/(1+a)$ and
+\[
+ V=\min\left(R,\frac{26a}{|z|+5(1+a)}\right),\qquad B=V^s .
+\]
+Set $V=B=0$ at the absorbing identity $(0,0)$. Then $U_q\ll B$.
+\end{lemma}
+\begin{proof}
+Swapping coordinates by $\iota(d,z)=(-d,-z/a)$ exchanges $e,f$.
+Since $w_q(e)(3^{d'})^s=a^s w_q(f)$, the symmetry $B=a^s B\circ\iota$
+is preserved by $\T_q$. Also $B(G)=1$.
+
+\emph{Exterior.}
+We adapt the shifted reciprocal estimate for $s=3/2$ from \S6 of the author's
+unpublished note \emph{Reciprocal carry decay and the equal-height contribution}
+(19 November 2026). Where $0<V<R$ one has $W\ge8$ since $26a/[R(1+a)]\ge13$.
+Writing $a'=3^{d'}$ and $x_e=(1+a')/[3^f(1+a)]$, we have
+$1/3\le x_e\le1$ and $x_0+x_1=4/3$, since
+$x_e=(3^{-f}+a3^{-e})/(1+a)$. By \eqref{eq:step},
+$2(|z'|+5(1+a'))\ge 3^f|z|+9(1+a')$. As $3^e a'=3^f a$ and $q=1+s$,
+\[
+ \frac{\T_q B}{B}\le\frac12\sum_e\left(\frac{W+5}{W+9x_e}\right)^s
+ \le\left[\frac{(W+5)^2}{2}
+ \left(\frac1{(W+3)^2}+\frac1{(W+9)^2}\right)\right]^{s/2}\le1 .
+\]
+The middle inequality uses the power-mean inequality for $s\le2$
+and the endpoint chord of the convex squared ratio as a function of $x_e$.
+After clearing $(W+3)^2(W+9)^2$, one minus the bracket has numerator
+$2[162+(W-8)(W^2+12W+45)]$.
+
+\emph{Interior.}
+Under $\T_2$ the bits have probabilities $1/4,3/4$. From every state
+with $d\ge0$ we reach $V\le1/2$ in twenty steps using at most one zero.
+Track $x=-z/a$, so
+\[
+ x'=(3^e x-e)/2+f/(2a').
+\]
+Once an all-one run reaches $d<0$, it stays there and $V\le1/3$.
+Reaching the identity also suffices. Excluding those exits, use the following paths.
+
+\begin{itemize}
+\item If $x\ge10/9$, take twenty ones. Each step gives
+$x'-1\ge(3/2)(x-1)$, so $x_{20}>52$. For $d=0,x=1$ the same
+path reaches $d=-1$ immediately.
+\item Otherwise take one zero and nineteen ones. After the zero,
+$x_1\le11/18$, since for $d\ge1$ the correction is at most $1/18$
+and for $d=0$ the remaining integer $x$ is nonpositive.
+For a one with $d\ge1$, $x'\le3x/2-1/3$, so
+$x'-2/3\le(3/2)(x-2/3)$. If the first nine ones all start with $d\ge1$,
+then $x_{10}\le2/3+(3/2)^9(x_1-2/3)\le2/3-(3/2)^9/18<-1$. If $d=0$ intervenes,
+integrality and $x<1$ already give $x\le-1$ outside the identity.
+Thereafter $x'\le3x/2$, so $x_{20}\le-(3/2)^{10}<-52$.
+\end{itemize}
+If $|x|\ge52$ then $V\le26/|x|\le1/2$. The path has probability at least
+$3^{19}/4^{20}>2^{-10}$. Since $B\le V\le1$ and
+$w_q(e)/w_2(e)=(3^e/2)^{q-2}$, for $d\ge0$,
+\[
+ \T_q^{20} B\le(3/2)^{20(q-2)}\T_2^{20}V
+ \le(3/2)^{20\cdot2^{-15}}(1-2^{-11})=:\eta<1 .
+\]
+Indeed $\log\eta<10\cdot2^{-15}-2^{-11}<0$. By symmetry $\T_q^{20}B\le\eta R^s$ everywhere.
+
+Applying $\T_q$ to $1$ and $a^s$ separately gives
+$\T_q R^s\le(w_q(0)+w_q(1))R^s\le(3/2)^{q-2}R^s$.
+As $\ind_{\{G\}}\le R^s$, the first twenty rewards sum to at most $40R^s$.
+Put $K=40/(1-\eta)$ and $U^{(N)}=\sum_{j<N}\T_q^j\ind_{\{G\}}$.
+We prove $U^{(N)}\le KB$ by induction from $U^{(0)}=0$.
+Where $V=R$, the first twenty terms already cover any shorter sum.
+For $N>20$ in this region,
+\[
+ U^{(N)}=U^{(20)}+\T_q^{20}U^{(N-20)}
+ \le (40+\eta K)R^s=KB .
+\]
+In the exterior $G$ is absent, so $U^{(N)}=\T_q U^{(N-1)}\le K\T_q B\le KB$.
+The identity has zero occupation. Let $N$ tend to infinity.
+\end{proof}
+
+\subsection{Unequal heights}
+\begin{lemma}\label{lem:green}
+One has $\G_{p_*}<\infty$.
+\end{lemma}
+\begin{proof}
+For a pair in \eqref{eq:green} of length $j\ge1$ put
+$m=\max(H_u,H_v)$, $b=|H_u-H_v|$ and
+$S=2^m(1+3Y_u-Y_v)/3^j$, an integer by the inclusion in \eqref{eq:green}.
+Mark ones in the two bit strings
+of length $m$ at positions $m-H_i(u)$ and $m-H_i(v)$, starting at zero.
+For a set $C=\{c_1<\cdots<c_k\}$ of positions put
+$\Phi(C)=\sum_i3^{k-i}2^{c_i}$. The two full sets then satisfy
+$\Phi(C)=2^mY_u$, $\Phi(C')=2^mY_v$.
+
+Starting at $(1,-S)$, these strings lead to $G$. Indeed after $t$ bits
+with position sets $E,E'$ and counts $k,l$, iteration gives
+\begin{equation}\label{eq:prefix}
+ a_t=3^{1+l-k},\qquad 2^tz_t=-3^l S+a_t\Phi(E)-\Phi(E').
+\end{equation}
+At $t=m$ the right side is $-2^m$. To check compatibility, the first
+string prescribes a unique initial class $u_0\equiv3^{-j}\Phi(C)\pmod{2^m}$
+by inverting the bit steps. The terminal equality gives
+$3u_0-S\equiv3^{-j}\Phi(C')\pmod{2^m}$, exactly the second string.
+Reversing the positions recovers both gap words, so the encoding is injective.
+
+The summand $3^{-j}(c_uc_v)^p$ is $2^{pb}$ times the product of the
+$m$ weights in \eqref{eq:step}, since $H_u+H_v=2m-b$. Cut after $t=b+1$ bits. One prefix is
+$0^b1$ and the other starts with one, giving at most two choices since
+either string determines its partner for fixed $S$. Thus $\min(k,l)=1$.
+For fixed $S,b$ and prefix the possible suffixes form a subset of
+the paths counted by $U_q(d_t,z_t)$, with a separate term for each
+terminal time. Apply Lemma~\ref{lem:escape}.
+Now $3^k R(d_t)=\min(3^k,3^{1+l})\le9$ and $0\le\Phi(E)/3^k,\Phi(E')/3^l\le2^t$.
+For $|S|\ge8\cdot2^t$, \eqref{eq:prefix} gives
+$|z_t|\ge3^l|S|/2^{t+1}$. Using $3^k a_t=3^{1+l}$ we get
+\[
+ 2^{pb-qt}3^{sk}U_q(d_t,z_t)
+ \ll 2^{-pb}\bigl(3^k V(d_t,z_t)\bigr)^s
+ \ll 2^{-pb}(1+|S|/2^b)^{-s}.
+\]
+Summing over $S\in\Z$ costs $O_s(2^b)$ since $s>1$. The remaining
+$\sum_{b\ge0}2^{-(p-1)b}$ converges. This proves the claim.
+\end{proof}
+
+\subsection{Increments and the critical tilted measure}
+For comparison with El Jaouhari
+\cite[proof of Theorem~5.4, Step~1]{EJatoms}, write $p_n(z)$ for the
+mass of $z\bmod 3^n$. His energy is $E_n=\tfrac23 L_n$ for $n\ge1$.
+For $n\ge2$ his increment formula gives
+\[
+ L_n-L_{n-1}=2\cdot3^{n-1}\sum_{z\bmod3^{n-1}}p_n(3z+1)p_{n-1}(z).
+\]
+This is \eqref{eq:increment-product} after averaging the first factor
+over cylinders of depth $n-1$. We give a direct proof for all $n\ge1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite-slope}]
+Lemmas~\ref{lem:poly} and~\ref{lem:green} give the asserted product
+estimate. Since $D_n^2\le F_n$, the moment bound follows by H\"older.
+In particular the correlation is finite.
+
+Splitting off the first gap $b=1$ gives
+\[
+ h_n(y)=\tfrac12h_n(2y)+\tfrac32\mathbf1_{y\equiv2\ (3)}
+                    h_{n-1}((2y-1)/3).
+\]
+Squaring and integrating, and using that $h_n\circ\sigma$ is measurable
+at depth $n-1$, gives
+\begin{equation}\label{eq:increment-product}
+ L_n-L_{n-1}=\frac23\int h_n(h_n\circ\sigma)\,d\lambda.
+\end{equation}
+The $r=1$ estimate gives the first asymptotic in
+\eqref{eq:affine-collision}, with $\mathcal E=\tfrac23\int F\,d\lambda$,
+in agreement with Theorem~\ref{thm:slope}(1). Summing with one extra
+power of decay gives the second, with
+\[
+ \mathcal B=1+\sum_{n\ge1}(L_n-L_{n-1}-\mathcal E).
+\]
+This series converges absolutely. Dividing by $n$ and applying
+Proposition~\ref{prop:finite-excess} gives the lower bound. The argument
+gives no certified decimal value for either constant.
+\end{proof}
+
+For $k\ge1$ and $y\equiv1\pmod3$, the binary identity above gives
+$h_k(2y)=2h_k(y)$, as in \cite[proof of Theorem~2.1(3)]{MahlerParseval}.
+This determines the first digit of the critical moment measure exactly.
+
+\begin{corollary}[critical tilted limit]\label{cor:critical-tilt}
+Let $\mu_{n,2}=h_n^2\,d\lambda/L_n$. For $1\le m\le n$,
+\[
+ d_{n,m}:=d_{\mathrm{TV}}\bigl(\pi_m\mu_{n,2},\pi_m\nu_2^{\mathrm{tilt}}\bigr)
+ \le 1-\frac{L_{n-m+1}}{L_n}\ll\frac{m-1}{n},
+\]
+where total variation distance is the supremum over events.
+Thus $d_{n,1}=0$ and for each fixed $m$,
+$\limsup_{n\to\infty}n\,d_{n,m}\le m-1$.
+In particular $\mu_{n,2}\Longrightarrow\nu_2^{\mathrm{tilt}}$, with gap
+probabilities $q_2(b)=3\cdot4^{-b}$.
+\end{corollary}
+\begin{proof}
+Put $k=n-m+1$. Doubling maps $1+3\Z_3$ onto $2+3\Z_3$ and preserves
+Haar measure. Since $h_k$ vanishes on $3\Z_3$, the doubling identity gives
+$\pi_1\mu_{k,2}=(0,1/5,4/5)=\pi_1\nu_2^{\mathrm{tilt}}$ in residue order.
+Indeed, the tilted probability of an even first gap is $1/5$.
+
+Each composition of $m-1$ branches $\gamma_b$ depends modulo $3^m$
+only on the input modulo $3$. Thus for the operator $\mathcal P$ of
+Theorem~\ref{thm:moments} at $p=2$, stationarity and the first-digit
+identity give $\pi_m\mathcal P^{m-1}\mu_{k,2}=\pi_m\nu_2^{\mathrm{tilt}}$.
+Iterating the diagonal inequality in that proof with $\theta_2=1$ gives
+\[
+ \pi_m\mu_{n,2}\ge\frac{L_k}{L_n}\pi_m\nu_2^{\mathrm{tilt}}.
+\]
+The remaining mass bounds the distance. Theorem~\ref{thm:finite-slope}
+gives $L_n\gg n$ and bounded increments, so $L_n-L_k\ll m-1$.
+Hence $d_{n,m}\to0$ for $m=o(n)$, which implies weak convergence.
+For fixed $m$, \eqref{eq:affine-collision} gives
+\[
+ 1-\frac{L_k}{L_n}=\frac{m-1}{n}
+ -\frac{(m-1)\mathcal B}{\mathcal E n^2}+O_m(n^{-3}).\qedhere
+\]
+\end{proof}
