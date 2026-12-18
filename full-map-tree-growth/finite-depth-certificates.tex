@@ -1,0 +1,147 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite-depth certificates for A005186},
+  pdfauthor={Anthony Garcia-Labiad}}
+\newcommand{\ind}{\mathbf{1}}
+\title{Finite-depth certificates for A005186}
+\author{Anthony Garcia-Labiad}
+\date{18 November 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\emph{Computational supplement to The exponential growth rate of the full
+Collatz inverse tree}\\
+\href{https://doi.org/10.5281/zenodo.24352663}{doi:10.5281/zenodo.24352663}
+\end{center}
+
+\section{From a finite vector to a bound at every level}
+For a positive integer $x$, let $C(x)=x/2$ if $x$ is even and
+$C(x)=3x+1$ if $x$ is odd. Define $\sigma(x)$ as the least integer
+$j\ge0$ for which $C^j(x)=1$. Here $C^0(x)=x$, so $\sigma(1)=0$.
+If no iterate reaches $1$, set $\sigma(x)=\infty$. Then
+$a_n=\#\{x\in\mathbb Z_{>0}:\sigma(x)=n\}$ counts starting values that
+first reach $1$ after exactly $n$ steps. Independently of the entropy
+argument, the depth-$18$ computation brackets the exponential rate and
+the depth-$12$ vector gives
+the effective inequality $a_{n+d}\ge (1.2637)^d a_n/10$ for every
+$n,d\ge0$.
+
+Fix $k\ge2$ and $M=3^k$. Assign positive weights to parity and residue
+states $(p,r)$, with $p=0$ for even, $p=1$ for odd, and $r\bmod M$.
+An odd vertex has only the doubling child. An even vertex always has
+that child, and for $r\equiv1\bmod3$ also has the child $(x-1)/3$.
+Writing $s=(r-1)/3$ for the representative $0\le r<M$, this odd child's
+residue is one of $s,s+M/3,s+2M/3$. For a lower bound keep only live
+vertices ($3\nmid x$) and take the minimum weight over the possible lifts.
+For an upper bound count all children and take the maximum.
+
+If the lower sum of child weights is at least $\rho$ times the parent
+weight in every live row, iteration from a live $y$ gives at least
+$\rho^d w(y)/\max w$ live paths of length $d$ in the unfolded tree.
+For an upper vector, if every upper row sum is at most $\rho w(y)$,
+the number of all paths is at most $\rho^d w(y)/\min w$. Each endpoint
+determines its path of a given length. Deleting the inverse edge $4\to1$
+can only decrease the upper count. For the lower bound at root $1$, the
+live vertex $5$ at level five has an entire subtree disjoint from the
+cycle, so every path of length $d$ from $5$ gives a first hit at level
+$d+5$.
+
+\section{The depth-18 bracket}
+For a trial $\rho=P/Q$, write the even weight as $u_r$ and the odd
+weight as $u_{2r}/\rho$, with subscripts reduced modulo $M$. The odd row
+is then an equality. In a branch row define
+\[
+ B_r^-(u)=\min_{0\le j<3}u_{2s+jM/3},\qquad
+ B_r^+(u)=\max_{0\le j<3}u_{2s+jM/3}.
+\]
+Doubling permutes the three lifts, which explains these subscripts. Set
+$B_r^\pm=0$ when $r\not\equiv1\bmod3$. In the lower computation $u_r=0$
+on multiples of three and $u_r>0$ on live residues. In the upper
+computation all $u_r>0$, including on dead branch targets. The two tests are
+\[
+\begin{aligned}
+ PQ\,u_{2r}+Q^2 B_r^-(u)&\ge P^2u_r &&(3\nmid r),\\
+ PQ\,u_{2r}+Q^2 B_r^+(u)&\le P^2u_r &&(0\le r<M).
+\end{aligned}
+\]
+The program proposes each vector by floating-point iteration and rounding.
+It then checks every displayed inequality with signed 128-bit integer
+arithmetic. For the stated $P,Q<2\cdot10^7$ and 64-bit nonnegative
+weights, each side is below $2^{114}$.
+
+The table gives the results of the September 2026 runs at $k=18$.
+\[
+\begin{array}{lrrr}
+ & \rho & \text{rows checked} & \text{violations}\\
+ \text{lower} &1.2637600 &258\,280\,326&0\\
+ \text{upper} &1.2637652 &387\,420\,489&0
+\end{array}
+\]
+Taking $n$th roots in the comparisons of Section~1 absorbs the fixed
+weight factors and the five-level shift. Hence
+\[
+ 1.2637600\le\liminf_n a_n^{1/n}\le\limsup_n a_n^{1/n}\le1.2637652.
+\]
+
+From the extracted archive, compile with GCC or Clang and run the two
+checks sequentially. The arguments are the integer numerators and
+denominator in the archived run.
+\begin{verbatim}
+cc -O3 -march=native -o bx verify-bracket-exact.c -lm
+./bx 18 lower 12637600 10000000
+./bx 18 upper 12637652 10000000
+\end{verbatim}
+The reference log \texttt{bracket-k18-log.txt} records the compiler, source
+hash, vector checksums and exit status. Each run reached about 6.5~GB
+resident memory. The lower and upper runs took about 23 and 14 minutes,
+respectively, on the recorded machine. Floating-point proposals may differ
+across builds. The exact tests must report the row counts above and zero
+violations.
+
+\section{An effective inequality between two levels}
+Put $g=12637/10000$. The supplied depth-$12$ lower vector gives
+weights $w(p,r)$ directly for both parities on the $2\cdot3^{11}$ live
+residues. For each such $r$, the checker verifies
+\[
+\begin{aligned}
+ w(0,2r)&\ge g w(1,r),\\
+ w(0,2r)+\min_{0\le j<3} w(1,s+jM/3)&\ge g w(0,r)
+                              &&(r\bmod9\in\{4,7\}).
+\end{aligned}
+\]
+For the other live even rows the second inequality has only $w(0,2r)$
+on its left. These are precisely the rows with no live odd child.
+Cross-multiplication gives $708\,588$ integer comparisons.
+If $m=\min w$ and $W=\max w$, the file also gives
+\[
+ m=10\,000\,000,\quad W=30\,824\,237,\quad w(1,5)=14\,558\,344,\quad
+ 2Wg^2<10m .
+\]
+
+To compare levels $n$ and $n+d$, first write each vertex at level $n$
+uniquely as $2^{n-\sigma(u)}u$ with $u$ odd and $\sigma(u)\le n$.
+Send a live $u$ to itself and a multiple of three to $4u+1$. The latter
+is odd and live, and $C^3(4u+1)=3u+1=C(u)$, with the intermediate
+values above one. Thus its first-hit time is $\sigma(u)+2$.
+Each image has at most two preimages. Padding these distinct odd images
+by doublings gives at least $a_n/2$ live vertices at level $n+2$.
+For $n\ge1$ they are outside the cycle. Their length-$(d-2)$ subtrees
+have disjoint endpoints, and each has at least $g^{d-2}m/W$ live
+endpoints by Section~1. For $d\ge2$ this proves
+\[
+ a_{n+d}\ge \frac{m}{2Wg^2}\,g^d a_n\ge \frac{g^d}{10}\,a_n .
+\]
+Doubling gives $a_{n+1}\ge a_n$, which covers $d=0,1$. At $n=0$ use
+the subtree of $5$ for $d\ge5$. The checked inequality
+$7w(1,5)>g^5W$ gives $a_d\ge g^d/7$. For $0\le d<5$, $a_d=1$ and
+$g^4<7$. This completes the all-level estimate.
+
+To verify the depth-$12$ rows and constants, run
+\begin{verbatim}
+python3 verify_level_bound.py bracket-lower-k12.txt
+\end{verbatim}
+This check uses only Python integer arithmetic and the included weight file.
+\end{document}

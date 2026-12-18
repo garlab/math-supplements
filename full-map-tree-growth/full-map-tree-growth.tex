@@ -1,0 +1,677 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The exponential growth rate of the full Collatz inverse tree},
+  pdfauthor={Anthony Garcia-Labiad}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\mU}{m^\times}
+\newcommand{\U}{\mathcal U}
+\title[Growth of the full Collatz inverse tree]{The exponential growth rate of the full Collatz inverse tree}
+\author{Anthony Garcia-Labiad}
+\email{anthony@garlab.co.uk}
+\date{Draft of 18 November 2026}
+
+\begin{document}
+\begin{abstract}
+Let $a_N$ count the positive integers that first reach $1$ after $N$ steps
+under the map $x\mapsto x/2$ for even $x$ and $x\mapsto3x+1$ for odd $x$.
+We prove that $a_N^{1/N}\to(3+\sqrt{21})/6$. The analytic step is absolute
+continuity of the geometric Syracuse law at $z=(\sqrt{21}-3)/2$, where a gap
+of length $j$ has probability $(1-z)z^{j-1}$. We bound the joint entropy of
+two consecutive ternary digits in terms of an order-three Fourier coefficient
+and a primitive Fourier coefficient modulo nine. This yields a summable
+$O(n^{-1.001})$ bound for the conditional chi-square information of digit $n$.
+The $L^q$ spectrum and negative-moment theorems for tilted Syracuse laws
+then give subexponential variation of the cylinder densities. An exact comparison
+on residue classes transfers these bounds to first hits at the integer root.
+The smallest and largest live subtree counts have the same exponential rate.
+\end{abstract}
+\maketitle
+
+\section{The first-hit growth theorem}
+
+On the positive integers let $C(x)=x/2$ for even $x$ and $C(x)=3x+1$
+for odd $x$. With $C^0(x)=x$, define
+\[
+ \sigma(x)=\inf\{j\in\Z_{\ge0}:C^j(x)=1\},\qquad
+ a_N=\#\{x\in\Z_{>0}:\sigma(x)=N\},
+\]
+with $\sigma(x)=\infty$ if no iterate reaches $1$. Thus $\sigma(1)=0$
+and $a_0=1$. The sequence $(a_N)$ is
+OEIS A005186~\cite{OEIS}.
+
+\begin{theorem}\label{thm:growth}
+The full-map first-hit levels have exponential growth rate
+\[
+ \lim_{N\to\infty} a_N^{1/N}=\gamma,\qquad
+ \gamma=\frac{3+\sqrt{21}}6 .
+\]
+\end{theorem}
+
+The value has a branching interpretation. Doubling gives each vertex an
+even predecessor. A vertex $x$ also gives an odd predecessor two levels
+later, through $2x$, precisely when $x\equiv2\pmod3$, apart from the edge
+back to $1$. Giving this second branch weight $1/3$ leads to
+$\gamma^2=\gamma+1/3$. Lagarias~\cite[item 134]{Lag} credits
+Nievergelt~\cite{Nievergelt} (1975) with the exact heuristic for the
+number taking $N$ steps. For Albeverio, Merlini and Tartini~\cite{AMT}
+(1989), he reports an empirical base near $1.265$ for leaves up to depth
+$k$~\cite[item 1]{Lag}. The Fibonacci-attractor model of Merlini and
+Sala~\cite{MS} (1999) predicts the exact base
+$(1+\sqrt{7/3})/2=\gamma$~\cite[item 125]{Lag}.
+Landman observed successive ratios near $1.264$ and Wilson proposed a
+six-state heuristic for their limit in 2003~\cite{OEIS}.
+
+The open question of successive ratios has an exact arithmetic formulation.
+Let $q_N$ be the fraction of level-$N$ vertices congruent to $2\bmod3$.
+For $N\ge2$, the even vertices at level $N+2$ are doubles of level $N+1$.
+The odd vertices are precisely $(2x-1)/3$ for $x$ at level $N$ with
+$x\equiv2\bmod3$. The excluded predecessor $1$ of $4$ occurs only for
+$x=2$ at level one. Thus $a_{N+2}=a_{N+1}+q_Na_N$, and
+\[
+        a_{N+1}/a_N\longrightarrow\gamma
+        \quad\Longleftrightarrow\quad q_N\longrightarrow1/3 .
+\]
+Indeed, $R_N=a_{N+1}/a_N\ge1$ satisfies $q_N=R_N(R_{N+1}-1)$.
+This proves the forward implication since $\gamma(\gamma-1)=1/3$.
+Conversely, subtracting $\gamma=1+1/(3\gamma)$ gives
+$|R_{N+1}-\gamma|\le |q_N-1/3|+(\gamma-1)|R_N-\gamma|$.
+When $q_N\to1/3$, iteration gives $R_N\to\gamma$ since $\gamma-1<1$.
+Doubling identifies $q_N$ with the fraction of even vertices at level $N+1$
+that are $4\bmod6$. Sigg derives $\gamma$ from $q_N\to1/3$ in his two-state
+model. His reconstruction of Wilson's six-state model assumes that odd
+children split equally among $1,3,5\bmod6$ in the limit~\cite{Sigg}.
+
+Write $\gamma^-=\liminf_N a_N^{1/N}$ and $\gamma^+=\limsup_N a_N^{1/N}$.
+Cerd\'a Bennassar~\cite[Corollary~4.4]{Cerda} bounds the number of
+distinct Grundy words on level $N$ below by $2^{\lfloor(N-4)/14\rfloor}$
+for $N\ge18$. Each word occurs on that level, so $\gamma^-\ge2^{1/14}$.
+Earlier depth-$18$ integer certificates give
+$1.2637600\le\gamma^-\le\gamma^+\le1.2637652$.
+The computational supplement gives the proof and reconstruction
+commands~\cite[\S2]{Supp} and the effective bound
+$a_{n+d}\ge(1.2637)^d a_n/10$ for every $n,d\ge0$~\cite[\S3]{Supp}.
+The companion preprint~\cite[\S7, remark~4]{Trees} gives
+$\gamma^+\le\gamma$ and leaves the lower bound open.
+Here Theorem~\ref{thm:AC} supplies the absolute continuity at the
+full-map bias needed for the matching lower bound.
+
+The shortcut map counts an odd step and its following division by two
+as one step. Its inverse trees have growth rate $4/3$ in the setting
+of~\cite{Trees}. Changing the cost of an odd step changes the parameter
+of the stationary measure. Here that parameter is
+\begin{equation}\label{eq:bias}
+ z=\gamma^{-1}=\frac{\sqrt{21}-3}{2},\qquad z^2=3(1-z).
+\end{equation}
+Let $g_1,g_2,\ldots$ be independent with law $p(j)=(1-z)z^{j-1}$,
+$j\ge1$. Put $L_i=g_1+\cdots+g_i$ and define in $\Z_3$
+\begin{equation}\label{eq:syr}
+ Y_r=\sum_{i=1}^r3^{i-1}2^{-L_i},\qquad
+ \rho=\sum_{i\ge1}3^{i-1}2^{-L_i},\qquad \nu=\law(\rho).
+\end{equation}
+This is Leen's tilted Syracuse law with parameter $\theta=1-z$~\cite{Leen}.
+Let $m$ be additive Haar probability on $\Z_3$. For a random variable $X$
+in $\Z_3$, let $D_n(X)$ be its $n$th ternary digit, starting with
+$D_1(X)=X\bmod3$. With $U$ uniform on $\Z/3$, write
+\[
+ J_n(X)=\E\!\left[\chi^2\bigl(\law(D_n(X)\mid X\bmod3^{n-1})\,\|\,U\bigr)\right],
+ \qquad J_n=J_n(\rho).
+\]
+
+\begin{theorem}\label{thm:AC}
+At the bias \eqref{eq:bias}, $J_n=O(n^{-1001/1000})$. The measure
+$\nu$ has a density $f$ with respect to $m$ with $\int f\log f\,dm<\infty$.
+\end{theorem}
+
+The proof uses Leen's prefix entropy lower bound. To obtain the upper
+bound it requires, we retain the carry between consecutive digits by
+convolving on $\Z/9$. The resulting estimate is
+Proposition~\ref{prop:pair}. Section~\ref{sec:rate} sums it over digit
+positions. Section~\ref{sec:tree} applies the density theorems of
+\cite{Trees}. Lemma~\ref{lem:first-hit} then compares the first-hit count
+at $1$ with the largest and smallest cylinder densities. Throughout, $\Ent$
+denotes Shannon entropy in nats.
+
+\section{The entropy in a prefix}\label{sec:prefix}
+
+Splitting \eqref{eq:syr} after $r$ gaps gives
+\begin{equation}\label{eq:split}
+ \rho=Y_r+3^r2^{-L_r}\rho',
+\end{equation}
+where $\rho'$ has law $\nu$ and is independent of the first $r$ gaps.
+For $h>r$ put $e_{r,h}=\Ent(D_h(Y_r)\mid Y_r\bmod3^{h-1},L_r)$.
+We recall two inputs from the digit argument of~\cite{Leen}.
+
+\begin{lemma}\label{lem:single}
+The sequence $J_h$ is nonincreasing. When $J_{h-r}>0$, put
+$v_{r,h}=J_h/J_{h-r}$. If $P$ is the random conditional law defining
+$e_{r,h}$, then
+\begin{equation}\label{eq:single}
+ \E|\widehat P(1)|^2\ge v_{r,h},\qquad
+ e_{r,h}\le\log3-\tfrac43(\log2)\,v_{r,h},
+\end{equation}
+where $\widehat P(1)=\sum_{j=0}^2P(j)\ee^{2\pi\mathrm i j/3}$.
+\end{lemma}
+\begin{proof}
+The law of $\rho$ is a mixture, over the first gap $g$, of the laws
+of $2^{-g}(1+3\rho')$. Within such a branch the next digit, after the
+first, is a permutation of the preceding-depth tail digit conditional
+on its parent. Mixing and convexity of chi-square give $J_{h+1}\le J_h$.
+
+Condition in \eqref{eq:split} on $L_r$ and the residues of both
+summands modulo $3^{h-1}$. The next digits are independent and the
+output digit has their convolution law translated by the known carry.
+For laws on $\Z/3$, $\chi^2(P\|U)=2|\widehat P(1)|^2$.
+Conditionally on $L_r$, averaging the tail information gives $J_{h-r}$,
+since multiplication by a unit permutes the digit laws at each
+parent. Convexity upon forgetting the input residues gives
+$J_h\le \E|\widehat P(1)|^2 J_{h-r}$. The linear bound in Leen's
+entropy-envelope lemma~\cite{Leen} is
+$\Ent(P)\le\log3-\frac43(\log2)|\widehat P(1)|^2$. Taking expectations
+proves \eqref{eq:single}.
+\end{proof}
+
+\begin{lemma}[Prefix entropy, {\cite{Leen}}]\label{lem:budget}
+Put $c=3023/1000$ and $\Delta=\Ent(p)-\log3$. Then
+\begin{equation}\label{eq:budget}
+ \sum_{h=r+1}^{\lfloor cr\rfloor}e_{r,h}\ \ge\ \Delta r-o(r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The choice of $c$ satisfies $c\log3>(\E g_1)\log2>\log3$.
+In the real embedding the series in \eqref{eq:syr} converges almost
+surely by the strong law. Hence $\log^+Y_r=o(r)$ almost surely.
+Also $L_r/r\to\E g_1$ in $L^1$ and almost surely. It follows that
+$0<B_r:=2^{L_r}Y_r<3^{\lfloor cr\rfloor}$ with probability tending to one.
+On this event $L_r$ and $Y_r\bmod3^{\lfloor cr\rfloor}$ determine the
+odd integer $B_r$. For $r\ge2$,
+$B_r=3^{r-1}+2^{g_r}B_{r-1}$, so the $2$-adic valuation of
+$B_r-3^{r-1}$ recovers $g_r$. Iteration and the given total recover
+the whole word.
+
+At fixed $L_r$ there are at most $2^{L_r}$ words. The conditional
+entropy lost on the exceptional event $E_r$ is at most
+$\log2+(\log2)\E[L_r\ind_{E_r}]=o(r)$ by uniform integrability of
+$L_r/r$. Moreover $\Ent(L_r)=O(\log r)$, by comparison with a geometric
+law of the same mean. Thus the observed ternary residue has conditional
+entropy at least $r\Ent(p)-o(r)$ given $L_r$. Its first $r$ digits
+account for at most $r\log3$. The chain rule proves \eqref{eq:budget}.
+\end{proof}
+
+\section{Two consecutive digits}\label{sec:two}
+
+For a probability $A$ on $\Z/9$ define
+\[
+ \widehat A(t)=\sum_{j=0}^8 A(j)\ee^{2\pi\mathrm i tj/9},
+ \qquad M(A)=\max_{t\in(\Z/9)^\times}|\widehat A(t)|^2.
+\]
+The lower digit is measured by the order-three character $t=3$ and
+its conjugate. The six primitive characters detect variation within
+the three lower-digit classes.
+
+\begin{lemma}\label{lem:blockconv}
+For a law $B$ on $\Z/9$, write $b_i=\sum_{j\equiv i\bmod3}B(j)$.
+If all $b_i>0$, then for every law $A$ on $\Z/9$,
+\[
+ J_2(A*B)\le \frac{\max_i b_i}{\min_i b_i}\,M(A)\,J_2(B).
+\]
+Here $J_2$ acts on a distribution via any random variable with that law.
+\end{lemma}
+\begin{proof}
+Put $QB(j)=B(j)-b_{j\bmod3}/3$. Direct expansion gives
+$J_2(B)=3\sum_j|QB(j)|^2/b_{j\bmod3}$. On counting $\ell^2(\Z/9)$,
+$Q$ projects onto the characters of order nine. Thus $Q(A*B)=A*(QB)$
+and $\|Q(A*B)\|_2^2\le M(A)\|QB\|_2^2$ by Parseval. Every lower-digit
+mass of $A*B$ is at least $\min_i b_i$, and
+$3\|QB\|_2^2\le(\max_i b_i)J_2(B)$. Combining these inequalities proves
+the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:floor}
+At every depth $n\ge10$, for every positive-mass parent and each
+conditional probability $b_i$ of digit $n$ of $\rho$,
+\[
+                 199/200 < 3b_i < 201/200 .
+\]
+\end{lemma}
+\begin{proof}
+The depth-ten certificate in Appendix~\ref{app:cert} covers all parents.
+Condition on $g_1$ in $\rho=2^{-g_1}(1+3\rho')$. Given the output
+parent and the gap, the tail parent is determined, and the output child
+digit is an affine permutation of the corresponding tail digit. Each
+next-depth digit law is consequently a mixture of permuted preceding-depth
+laws. The interval propagates by induction. The same bounds hold after
+an affine unit change of coordinates.
+\end{proof}
+
+\begin{lemma}\label{lem:nine}
+With $S=2241/1000$, every law $A$ on $\Z/9$ satisfies
+\begin{equation}\label{eq:nine}
+           \Ent(A)+|\widehat A(3)|^2+M(A)<S .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Multiplication of the residues by a unit puts a maximizing primitive
+character at frequency $1$ and preserves $|\widehat A(3)|$.
+Use $|w|^2=\sup_{\xi\in\mathbb C}(2\Re(\bar\xi w)-|\xi|^2)$ for both
+moments. Their maximizing parameters have moduli $x,y\in[0,1]$.
+The entropy variational inequality
+$\Ent(A)+\sum_jA(j)f_j\le\log\sum_j\exp f_j$ gives the upper bound
+\[
+ \sup_{x,y,\phi,\psi}
+ \left\{\log\sum_{j=0}^8
+ \exp\big(2x\cos(2\pi j/3-\phi)+2y\cos(2\pi j/9-\psi)\big)-x^2-y^2\right\}.
+\]
+For fixed $x,y$, the sum is largest at $\phi=\psi=0$. Indeed
+$\exp(2x\cos t)=\exp(x\ee^{\mathrm i t})\exp(x\ee^{-\mathrm i t})$
+has an absolutely convergent Fourier expansion with nonnegative
+coefficients. Summing the product over $j$ retains precisely the
+frequency pairs $(a,b)$ with $3a+b\equiv0\bmod9$. The triangle
+inequality bounds this sum by its value when the phases vanish.
+
+Write $F(x,y)$ for the expression in braces at zero phases. Its
+log-sum-exp term is convex. Bilinear interpolation from the corners
+of a square of side $1/40$ therefore bounds that term from above.
+For each subtracted square the error of interpolation is at most
+$1/(4\cdot40^2)$ in absolute value. Consequently
+\[
+ \sup_{[0,1]^2}F\le
+ \max_{0\le i,j\le40} F(i/40,j/40)+1/(2\cdot40^2)<2241/1000.
+\]
+The last inequality is the finite grid check in Appendix~\ref{app:cert}.
+\end{proof}
+
+\begin{proposition}\label{prop:pair}
+Suppose all $J_n>0$. For $h-r-1\ge10$,
+\begin{equation}\label{eq:pair}
+ e_{r,h-1}+e_{r,h}
+       \le S-v_{r,h-1}-\tfrac{99}{100}v_{r,h}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $L_r=\ell$ and both input residues in \eqref{eq:split} modulo
+$3^{h-2}$. The next two digits of the prefix and the tail have independent
+laws $A,B$ on $\Z/9$. Their sum has law $A*B$ translated by the carry
+from the fixed residues. The lower digit of $B$ is at tail depth $h-r-1$.
+By Lemma~\ref{lem:floor}, $\min b_i/\max b_i>199/201>99/100$.
+
+The formula for $J_2$ in Lemma~\ref{lem:blockconv} is convex in the
+distribution, by convexity of $|s|^2/t$ for $t>0$ (zero-mass terms
+contribute zero). Conditioning only on the output residue modulo
+$3^{h-2}$ and using this convexity gives $J_h\le\E J_2(A*B)$.
+At fixed $\ell$, $M(A)$ and $J_2(B)$ are independent and
+$\E[J_2(B)\mid L_r=\ell]=J_{h-r}$, by invariance of conditional
+digit information under the unit $2^{-\ell}$. Lemma~\ref{lem:blockconv}
+now gives $\E M(A)\ge(99/100)v_{r,h}$. Lemma~\ref{lem:single} applied
+to the lower digit gives $\E|\widehat A(3)|^2\ge v_{r,h-1}$.
+Finally $\E\Ent(A)=e_{r,h-1}+e_{r,h}$ by the chain rule. Take the
+expectation of \eqref{eq:nine}.
+\end{proof}
+
+\section{Summability of the digit information}\label{sec:rate}
+
+We prove Theorem~\ref{thm:AC}. If some $J_n$ vanishes, all later terms
+vanish by Lemma~\ref{lem:single}. Otherwise let $d=8/5$ and define
+two increasing bounded concave functions for $s\ge0$ by
+\[
+ G_0(s)=\log3-\tfrac43(\log2)\ee^{-s},\qquad
+ G_1(s)=S/2-\tfrac{199}{200}\ee^{-s}.
+\]
+In \eqref{eq:budget} bound the terms $r<h\le\lfloor dr\rfloor$ using
+\eqref{eq:single}. For $\lfloor dr\rfloor<h\le\lfloor cr\rfloor$
+sum the overlapping pairs in \eqref{eq:pair}. Every interior
+entropy then occurs twice. The two end entropies are at most $\log3$,
+and $0<v_{r,h}\le1$ bounds the end terms from shifting a ratio by one
+index. Dividing by $r$ gives
+\begin{equation}\label{eq:row}
+ \Delta-o(1)\le
+ \frac1r\sum_{r<h\le dr}G_0\!\left(\log\frac{J_{h-r}}{J_h}\right)
+ +\frac1r\sum_{dr<h\le cr}G_1\!\left(\log\frac{J_{h-r}}{J_h}\right).
+\end{equation}
+In the second sum $h-r-1\ge10$ for all sufficiently large $r$.
+
+\begin{lemma}\label{lem:average}
+Set $\lambda_n=\log(J_1/J_n)$. If $b=\liminf_{n\to\infty}\lambda_n/\log n$
+is finite, then
+\begin{equation}\label{eq:price}
+ \Delta\le \Phi(b):=
+ \int_1^d G_0\!\left(b\log\frac t{t-1}\right)\,dt
+ +\int_d^c G_1\!\left(b\log\frac t{t-1}\right)\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use Leen's logarithmic averaging argument~\cite{Leen} with the split
+at $d$. Choose $N\to\infty$ along a subsequence attaining the lower limit
+and set $R=\lceil(\log N)^2\rceil$, $K=\lfloor N/c\rfloor$ and
+$Z_{R,K}=\sum_{r=R}^K1/r\sim\log N$. For $1<t\le c$ put
+\[
+ \delta_r(t)=\lambda_{\lceil tr\rceil}-\lambda_{\lceil(t-1)r\rceil},\qquad
+ G_t=\begin{cases}G_0,&1<t\le d,\\G_1,&d<t\le c.\end{cases}
+\]
+The sums on the right in \eqref{eq:row} equal
+$\int_1^cG_t(\delta_r(t))\,dt+O(1/r)$, by partitioning at multiples of
+$1/r$. Only the intervals containing $d$ and $c$ require an endpoint
+correction.
+
+For fixed $t$, the nonnegative increment $\lambda_j-\lambda_{j-1}$ is included in
+$\delta_r(t)$ when $(j-1)/t<r\le(j-1)/(t-1)$. The sum of $1/r$ over
+this interval intersected with $[R,K]$ is at most
+$\log(t/(t-1))+1/R$, by integral comparison. Since $\lambda_1=0$ and
+$\lceil tr\rceil\le N$, summing the increments gives
+\[
+ \frac1{Z_{R,K}}\sum_{r=R}^K\frac{\delta_r(t)}r
+ \le\frac{\lambda_N}{Z_{R,K}}\left(\log\frac t{t-1}+\frac1R\right).
+\]
+Average \eqref{eq:row} with weights $1/(r Z_{R,K})$ and apply Jensen's
+inequality at each $t$ to $G_t$. The row errors tend uniformly to
+zero for $r\ge R$. Monotonicity of $G_t$ and bounded convergence
+of the resulting upper bound give \eqref{eq:price}.
+\end{proof}
+
+At $b=1$, direct integration gives
+\[
+ \begin{aligned}
+ \Phi(1)={}&(d-1)\log3-\tfrac43(\log2)(d-1-\log d)\\
+           &+\tfrac S2(c-d)-\tfrac{199}{200}(c-d-\log(c/d)).
+ \end{aligned}
+\]
+For $0\le v\le1$ and $\epsilon>0$ one has
+$v-v^{1+\epsilon}\le\epsilon/\ee<\epsilon/2$, by maximizing
+$-v\log v$. Both coefficients of $\ee^{-s}$ in $G_0,G_1$ have
+absolute value at most one. Evaluating the logarithms with outward
+rounding gives
+\begin{equation}\label{eq:margin}
+ \begin{aligned}
+ \Phi(1001/1000)&\le \Phi(1)+(c-1)/2000<1.351689,\\
+ \Delta&=-\log(1-z)-\tfrac{z}{1-z}\log z-\log3>1.355702 .
+ \end{aligned}
+\end{equation}
+Thus \eqref{eq:price} implies $b>1001/1000$ whenever $b$ is finite.
+This proves $J_n=O(n^{-1001/1000})$, including the cases $b=+\infty$
+and eventual vanishing.
+
+At exponent one and $c=3.023$, the linear one-digit envelope $G_0$
+gives $1.37523549$ to eight decimal places. Leen's sharp concave
+envelope gives $I(c)\simeq1.35604167$, exceeding
+$\Delta\simeq1.35570269$ by about $0.00033897$. Here
+$I(s)=\int_1^s\operatorname{Env}(1-1/t)\,dt$ in the notation
+of~\cite[Theorem~B]{Leen}. That criterion requires
+$s>c_*=\log2/((1-z)\log3)$ and $I(s)<\Delta$. Since the integrand
+is nonnegative and $I(c_*)-\Delta>0.00032357$, the one-digit
+criterion misses exponent one for every admissible $s$. Pairing
+on $[d,c]$ gives $\Phi(1)\simeq1.35067657$ and leaves the strict
+margin in \eqref{eq:margin} at exponent $1.001$.
+
+To obtain the density, put $w_n(x)=3^n\nu(x+3^n\Z_3)$. The functions
+$w_n$ form a nonnegative martingale with respect to $m$. The chain rule
+for relative entropy $\mathrm D$ and $\mathrm D(P\|U)\le\chi^2(P\|U)$
+give
+\[
+ \int w_n\log w_n\,dm-\int w_{n-1}\log w_{n-1}\,dm\le J_n .
+\]
+Summability gives uniform integrability, so the martingale has an
+$L^1(m)$ limit $f$. Its integral on each cylinder equals the $\nu$-mass
+of that cylinder, and Fatou's lemma gives $\int f\log f\,dm<\infty$.
+This proves Theorem~\ref{thm:AC}.
+
+\section{From the stationary law to first hits}\label{sec:tree}
+
+Let $\mU$ denote Haar probability on $\Z_3^\times$ and
+$\U_k=(\Z/3^k\Z)^\times$. For $X=2\rho$ set
+\[
+ u_k(x)=|\U_k|\,\Prob(X\equiv x\bmod3^k)\qquad(x\in\U_k).
+\]
+These are the cylinder densities relative to $\mU$. The factor $2$
+places the stationary recursion in the coordinates of an even root.
+The memorylessness of the geometric gap and the split after the first
+gap give the stationary branches $X'/2$ with probability $z$ and
+$1+3X'/2$ with probability $1-z$, where $X'$ has the law of $X$.
+Consequently, for $k\ge2$,
+\begin{equation}\label{eq:stationary}
+ u_k(x)=z u_k(2x)+3(1-z)\ind_{\{4,7\}}(x\bmod9)\,
+                      u_{k-1}\big(2(x-1)/3\big).
+\end{equation}
+The second term is evaluated only when its indicator is one. Every
+unit residue has positive mass since the doubling cycle visits all
+units and $z>0$.
+
+\begin{proposition}\label{prop:contrast}
+At the bias \eqref{eq:bias}, $\log(\max_{\U_k}u_k/\min_{\U_k}u_k)=o(k)$.
+\end{proposition}
+\begin{proof}
+Since $z>2/3$, the $L^q$ spectrum theorem~\cite[Theorem~1.5]{Trees}
+gives $\log\max u_k=o(k)$. Multiplication by $2$ permutes the units.
+For the lower bound, let $\theta$ be the conditional law of
+$(\rho-1)/3$ given $\rho\equiv1\bmod3$, and write
+$s_n(x)=3^n\theta(x+3^n\Z_3)$. By Theorem~\ref{thm:AC} and
+\cite[Proposition~6.1]{Trees}, the Haar reverse-entropy rate
+$\lim_n-n^{-1}\int\log s_n\,dm$ is zero. Lemma~\ref{lem:floor}
+gives $\min s_n\ge K(199/200)^n$ for some $K>0$, with the finitely
+many initial depths absorbed in $K$. Since $199/200>3(1-z)$,
+\cite[Theorem~1.6]{Trees} identifies the decay rate of $\min s_n$
+with that reverse-entropy rate.
+
+For clarity, $\rho\bmod3$ is determined by the parity of $g_1$.
+Conditionally on even and odd parity, $g_1$ has respectively the
+forms $2+2j$ and $1+2j$ with the same law of $j$. The independent
+tail therefore gives the residue-two conditional law of $\rho$ as the
+image of the residue-one conditional law under multiplication by $2$.
+After rescaling each root cylinder to $\Z_3$ its minimum density is
+the same on both sides. Multiplying by the two fixed root masses and
+shifting depth by one gives $\log\min u_k=o(k)$.
+\end{proof}
+
+Call a positive integer live if it is prime to $3$. For live $y$, let
+$t_N^\ell(y)$ count live endpoints of length-$N$ reverse paths from $y$
+with the inverse edge $4\to1$ deleted. This definition applies to every
+live root, whether or not its forward orbit reaches $1$.
+
+\begin{lemma}[First-hit comparison]\label{lem:first-hit}
+For $N\ge5$, put $k=\lceil N/2\rceil+1$ and
+$C_k=\gamma\max_{\U_k}u_k/\min_{\U_k}u_k$. Then
+\[
+  \gamma^{N-5}/C_k\le t_N^\ell(y)\le C_k\gamma^N
+  \quad(3\nmid y),\qquad
+  t_N^\ell(1)\le a_N\le(N+1)t_N^\ell(1).
+\]
+\end{lemma}
+\begin{proof}
+In the unfolded inverse tree keep the edge from $4$ to $1$.
+At depth $k\ge2$ a state $(p,x)$ records
+the parity $p$ ($0$ for even) and the unit residue $x\in\U_k$.
+Every vertex has the live child $(0,2x)$. An even vertex also has a
+live odd child precisely when $x\bmod9\in\{4,7\}$. Its residue is
+$(x-1)/3\bmod 3^{k-1}$. Define a positive linear counting
+operator $F_k$ by adding the contribution of the doubling child and,
+on these branch rows, the arithmetic mean over the three lifts of
+the odd child to $\U_k$.
+
+Put $V_k(0,x)=u_k(x)$ and $V_k(1,x)=z\,u_k(2x)$. The average of
+$u_k$ over three lifts is $u_{k-1}$ by consistency of the measures.
+Equation~\eqref{eq:stationary} and $3(1-z)=z^2$ now give
+$F_k V_k=\gamma V_k$ at even states. At odd states the identity
+follows from the doubling child alone. With
+$C_k=\max V_k/\min V_k=\gamma\max u_k/\min u_k$, positivity gives
+\begin{equation}\label{eq:count}
+        \gamma^n/C_k\le F_k^n\mathbf1\le C_k\gamma^n .
+\end{equation}
+
+For $n\le2k-2$, $F_k^n\mathbf1$ gives the exact number of unfolded
+live integer paths. Indeed, each odd predecessor consumes one known
+ternary digit through division by $3$ and must be followed by a
+doubling before the next odd predecessor. The $j$th branch test
+requires two digits after the preceding $j-1$ divisions and thus
+at most $j+1$ original digits. Since $j\le\lceil n/2\rceil\le k-1$,
+every test is determined. In particular the count for the remaining
+steps is constant on the three lifts at each averaging step.
+
+An endpoint determines its reverse path of fixed length by forward
+iteration. Deleting an edge can only decrease the count, giving the upper
+bound in \eqref{eq:count} for $t_N^\ell(y)$. For $y\notin\{1,2,4\}$,
+every unfolded reverse path already avoids the deleted edge, since the
+forward orbit of $1$ stays on the cycle. The lower bound in \eqref{eq:count}
+therefore applies with $n=N$. From $y=1,2,4$ there are live reverse paths
+to $5$ of respective lengths $s=5,4,3$, along the chain
+$1,2,4,8,16,5$. Continuing from $5$ for $N-s$ steps gives at least
+$\gamma^{N-s}/C_k$ endpoints in each case.
+
+At root $1$, deleting the edge makes every endpoint a first hit.
+Write $\ell_N=t_N^\ell(1)$. A multiple of three has only its doubling
+child. At most $\ell_j$
+new such rays start from level $j$, and doubling injects every live
+level into the next one. Hence
+$\ell_N\le a_N\le\ell_N+\sum_{j<N}\ell_j\le(N+1)\ell_N$.
+\end{proof}
+
+\begin{corollary}[Extremal live subtrees]\label{cor:subtrees}
+Over all positive live roots, the two extremal growth rates satisfy
+\[
+       \lim_{N\to\infty}\Bigl(\min_{3\nmid y}t_N^\ell(y)\Bigr)^{1/N}
+       =\lim_{N\to\infty}\Bigl(\max_{3\nmid y}t_N^\ell(y)\Bigr)^{1/N}
+       =\gamma .
+\]
+\end{corollary}
+\begin{proof}
+The counts are integers between $1$ and $2^N$, so the extrema exist.
+With $k=\lceil N/2\rceil+1$, Proposition~\ref{prop:contrast} gives
+$\log C_k=o(N)$. Lemma~\ref{lem:first-hit} bounds both extrema between
+$\gamma^{N-5}/C_k$ and $C_k\gamma^N$. Take $N$th roots.
+\end{proof}
+
+Corollary~\ref{cor:subtrees} is the full-map analogue of
+Applegate and Lagarias's Conjecture~C for shortcut trees,
+proved with rate $4/3$ in~\cite[Theorem~1.3]{Trees}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+Corollary~\ref{cor:subtrees} gives $t_N^\ell(1)^{1/N}\to\gamma$.
+The factor $N+1$ in Lemma~\ref{lem:first-hit} has $N$th root tending to one.
+\end{proof}
+
+\appendix
+\section{Finite inequalities and reproduction}\label{app:cert}
+
+The proof uses three finite comparisons. We give the recursions and rounding
+rules so that each can be checked separately. Unpack the accompanying
+\texttt{full-map-growth-checks.zip} and run the following commands
+in the extracted directory (tested with Python 3.13).
+\begin{center}
+ \begin{tabular}{l}
+ \texttt{python3 -m pip install python-flint==0.9.0}\\
+ \texttt{python3 two\_digit\_entropy.py}
+ \end{tabular}
+\end{center}
+The archive includes the integer recurrence, the checker and a reference
+output. The checker uses Python integers and 128-bit Arb balls.
+
+\smallskip
+\noindent\textit{Child probabilities.}
+The initial densities are $u_1(1)=2/(1+z)$ and $u_1(2)=2z/(1+z)$.
+At each $2\le k\le10$, let $P_k=2\cdot3^{k-1}$ and denote by $b(x)$ the
+inhomogeneous term in \eqref{eq:stationary}. Multiplication by $2$
+cycles through $\U_k$ in $P_k$ steps. Indeed
+$v_3(4^{3^j}-1)=j+1$ by induction on cubing. Thus the cyclic
+boundary value satisfies
+\[
+         u_k(1)=\frac{\sum_{i=0}^{P_k-1}z^i b(2^i)}{1-z^{P_k}} .
+\]
+Evaluate the numerator backwards from zero, and use \eqref{eq:stationary}
+backwards again from this boundary value to enclose all units.
+For $D=2^{48}$ take $z$ between adjacent multiples of $1/D$ by
+squaring $2z+3=\sqrt{21}$. Round the lower and upper endpoints
+of each product or quotient outwards on that grid. For each of
+the $39\,366$ units $x\bmod3^{10}$ the resulting bounds satisfy
+\[
+ 200\,\underline u_{10}(x)>199\,\overline u_9(\bar x),\qquad
+ 200\,\overline u_{10}(x)<201\,\underline u_9(\bar x),
+\]
+where $\bar x$ is the parent residue. The quotient
+$u_{10}(x)/u_9(\bar x)$ is three times the child probability for
+$2\rho$. Multiplication by $2$ preserves the set of these probabilities.
+
+\smallskip
+\noindent\textit{Entropy bound on nine residues.}
+For $0\le i,j\le40$ evaluate
+\[
+ \log\sum_{a=0}^8
+ \exp\!\left(\tfrac{i}{20}\cos(2\pi a/3)+\tfrac{j}{20}\cos(2\pi a/9)\right)
+       -\frac{i^2+j^2}{1600}+\frac1{3200}.
+\]
+All $1\,681$ upper endpoints at 128-bit precision lie below $2241/1000$,
+including the interpolation allowance from Lemma~\ref{lem:nine}.
+
+\smallskip
+\noindent\textit{Entropy surplus.}
+At the same precision first check $c(1-z)\log3>\log2$. Substituting
+$c=3023/1000$, $d=8/5$ and $S=2241/1000$ in \eqref{eq:margin}
+encloses $\Delta$ in $(1.35570269,1.35570270)$ and
+$\Phi(1)+(c-1)/2000$ in $(1.35168807,1.35168808)$.
+The latter is an upper bound for the integral at exponent $1001/1000$.
+For the comparison with Theorem~B of~\cite{Leen}, integrate the linear
+branch up to $t=4/3$. On $[4/3,s]$ the checker integrates
+$-p\log p-2q\log q$ by ball quadrature, where $u=\sqrt{1-1/t}$,
+$p=(1+2u)/3$ and $q=(1-u)/3$.
+
+With $F_{\rm grid}$ the largest grid value including $1/3200$,
+the three margins satisfy
+\[
+\begin{aligned}
+ 0.00028975 &< S-F_{\rm grid} < 0.00028976,\\
+ 0.00003393 &< c-c_* < 0.00003394,\\
+ 0.00401461 &< \Delta-\bigl(\Phi(1)+(c-1)/2000\bigr) < 0.00401463 .
+\end{aligned}
+\]
+The last line is a certified lower margin for $\Delta-\Phi(1.001)$.
+
+\section*{AI declaration}
+OpenAI Codex assisted with the two-digit entropy argument, verification
+code and manuscript draft. Anthropic Claude assisted with the review
+of proofs, historical attributions, numerical comparisons and reproducibility.
+
+\begin{thebibliography}{99}
+\bibitem{AMT} S.~Albeverio, D.~Merlini and R.~Tartini,
+\emph{Una breve introduzione a diffusioni su insiemi frattali e ad alcuni
+esempi di sistemi dinamici semplici}, Note di Matematica e Fisica
+\textbf{3} (1989), 1--39, Edizioni Cerfim, Locarno.
+\bibitem{Cerda} M.~Cerd\'a Bennassar,
+\emph{Nacimiento, crecimiento exponencial y coincidencias de las palabras
+de Grundy en las \'orbitas de Collatz}, preprint, v2, 29 October 2026.
+\href{https://doi.org/10.5281/zenodo.23771671}{doi:10.5281/zenodo.23771671}.
+\bibitem{Supp} A.~Garcia-Labiad, \emph{Finite-depth certificates for A005186},
+computational supplement to this paper, 18 November 2026.
+\href{https://doi.org/10.5281/zenodo.24352663}{doi:10.5281/zenodo.24352663}.
+\bibitem{Trees} A.~Garcia-Labiad,
+\emph{The growth of $3x+1$ trees: extremal leaf counts and tilted
+$3$-adic Syracuse laws}, preprint, v1, 17 November 2026.
+\href{https://doi.org/10.5281/zenodo.24295035}{doi:10.5281/zenodo.24295035}.
+\bibitem{Lag} J.~C.~Lagarias,
+\emph{The $3x+1$ problem: An annotated bibliography (1963--1999)},
+\href{https://arxiv.org/abs/math/0309224v13}{arXiv:math/0309224v13}.
+\bibitem{Leen} D.~Leen,
+\emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension
+and the limits of $L^2$}, preprint, v1, 9 October 2026.
+\href{https://doi.org/10.5281/zenodo.23268832}{doi:10.5281/zenodo.23268832}.
+\bibitem{MS} D.~Merlini and N.~Sala,
+\emph{On the Fibonacci's attractor and the long orbits in the $3n+1$ problem},
+Int. J. Chaos Theory Appl. \textbf{4} (1999), no.~2--3, 75--84.
+\bibitem{Nievergelt} J.~Nievergelt, \emph{Computers and mathematics
+education}, Comput. Math. Appl. \textbf{1} (1975), 121--132.
+\href{https://doi.org/10.1016/0898-1221(75)90012-7}{doi:10.1016/0898-1221(75)90012-7}.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, sequence A005186, \url{https://oeis.org/A005186}.
+\bibitem{Sigg} M.~Sigg, \emph{Heuristic argument for the asymptotic value
+$(3+\sqrt{21})/6$ of the ratio $a(n+1)/a(n)$}, 27 November 2020.
+\url{https://oeis.org/A005186/a005186_4.pdf}.
+\end{thebibliography}
+\end{document}

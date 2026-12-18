@@ -1,0 +1,21 @@
+{
+  "title": "The exponential growth rate of the full Collatz inverse tree",
+  "version": "v1",
+  "doi": "10.5281/zenodo.24352663",
+  "published": "2026-11-18",
+  "files": {
+    "full-map-growth-checks.zip": {
+      "bytes": 3553020,
+      "md5": "df93ce53fbf9e1a3987d85fca2175624",
+      "sha256": "a3c8f27c8c9a9f31779a841f4e44742a41f06ed17420d36fbaf45a861fe0266b"
+    },
+    "full-map-tree-growth.pdf": {
+      "bytes": 427328,
+      "md5": "4d6d46c1ddf7f0c36eca3893838be941",
+      "sha256": "932a8a898811a3e3a1f31fef83acd513ac914a32b3a6cdcd87ae34f4dcef8c91"
+    }
+  },
+  "archive_members": 15,
+  "archive_crc_checked": true,
+  "zenodo_files_verified": true
+}

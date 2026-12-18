@@ -1,0 +1,26 @@
+# Depth-18 exact integer certificates for the bracket on gamma -- reproduction run
+# note: P/Q were passed as 12637600/10^7 and 12637652/10^7, the same rationals as the paper's 15797/12500 and 3159413/2500000; the double lambda, hence the proposed integer vector and its checksum, are identical for either spelling. Reproduction of the run of 2026-08-26 (same row counts and worst slacks; that run's checksums were not recorded).
+# date: 2026-09-21T07:35:59Z
+# host: Darwin Mac.home 25.4.0 Darwin Kernel Version 25.4.0: Thu Mar 19 19:31:17 PDT 2026; root:xnu-12377.101.15~1/RELEASE_ARM64_T6020 arm64
+# compiler: Apple clang version 21.0.0 (clang-2100.0.123.102)
+# source: verify-bracket-exact.c at git cbc5eb3, sha256 232841264ef7db16e0267042e7172fd1e484c349ae2f91e3c84bc40f9ee1436f
+# build: cc -O3 -march=native -o bx verify-bracket-exact.c -lm
+# memory: 17179869184 bytes
+## command: bx 18 lower 12637600 10000000   (started 07:35:59Z)
+   [dynamic range max/min = 2.443e+00, scale = 1.000e+15, relative rounding ~ 1.0e-15]
+k=18  lower  lambda = 12637600/10000000 = 1.263760000
+   states tested 258280326, violations 0, worst relative slack 5.415e-08
+   weight vector: 387420489 positive integers, scale 1e+15, FNV-1a checksum e6f3021693128785
+   ==> CERTIFIED: rho_18^- >= 12637600/10000000  (1.263760000)
+     1370.02 real       823.85 user       456.49 sys
+          6199590912  maximum resident set size
+## exit status: 0   (finished 07:58:49Z)
+## command: bx 18 upper 12637652 10000000   (started 07:58:49Z)
+   [dynamic range max/min = 2.443e+00, scale = 1.000e+15, relative rounding ~ 1.0e-15]
+k=18  upper  lambda = 12637652/10000000 = 1.263765200
+   states tested 387420489, violations 0, worst relative slack 2.908e-08
+   weight vector: 387420489 positive integers, scale 1e+15, FNV-1a checksum b97343d1ed7ab10a
+   ==> CERTIFIED: rho_18^+ <= 12637652/10000000  (1.263765200)
+      827.54 real       729.76 user        73.84 sys
+          6444859392  maximum resident set size
+## exit status: 0   (finished 08:12:37Z)

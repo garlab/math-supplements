@@ -1,0 +1,13 @@
+PASS depth 10: all 39366 normalized child probabilities in (199/200, 201/200)
+PASS nine-point entropy bound 2.241, including the grid interpolation error
+Slack above the corrected grid maximum: [0.000289751247206943716256218838972908 +/- 1.82e-37]
+PASS two-digit convolution examples with nonuniform lower digits
+PASS information exponent 1.001
+Admissibility margin c - c_*: [3.3939100837185642100373035972473e-5 +/- 2.71e-37]
+Entropy surplus: [1.355702692031236894895459932133435622 +/- 2.20e-37]
+Linear one-digit integral at exponent one: [1.375235493612098547533016336263859095 +/- 4.34e-37]
+Sharp one-digit integral at exponent one: [1.356041665704312869346178315641445117 +/- 5.18e-37]
+Sharp one-digit excess at c_*: [0.00032357919413987584467080482818997 +/- 1.95e-36]
+Two-digit integral at exponent one: [1.350676572157901691597813429725335655 +/- 3.79e-37]
+Upper bound on the two-digit integral at exponent 1.001: [1.351688072157901691597813429725335655 +/- 3.79e-37]
+Enclosure of the certified margin: [0.004014619873335203297646502408099967 +/- 5.77e-37]
