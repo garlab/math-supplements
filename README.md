@@ -1,14 +1,14 @@
 # Mathematical supplements
 
-This repository collects supplementary materials for mathematical research papers so that readers and referees can reproduce the calculations and check how they support the proofs. Each package includes the manuscript, LaTeX sources, data, certificates and verification scripts.
+This repository collects the sources, data and verification programs for mathematical papers. Each paper's guide explains how to reproduce the calculations and which parts of the proofs they support.
 
-Select a paper title to browse its files and reproduction guide. The version link leads to the corresponding archive, its SHA-256 checksum and a record of the checks performed.
+Select a title to browse the latest published version. The date and DOI refer to that version. Each archive link leads to the original ZIP, its SHA-256 checksum and a verification record.
 
 ## Papers
 
-| Paper | Version | Manuscript date | Zenodo DOI |
+| Paper | Published | Zenodo DOI | Archives |
 |---|---|---|---|
-| [Joint extremes of the 3-adic Syracuse density](syracuse-joint-extremes/) | [v1](releases/syracuse-joint-extremes-v1/) | 17 December 2026 | [10.5281/zenodo.25309602](https://doi.org/10.5281/zenodo.25309602) (reserved) |
+| [Joint extremes of the 3-adic Syracuse density](syracuse-joint-extremes/) | 2026-12-18 | [10.5281/zenodo.25309602](https://doi.org/10.5281/zenodo.25309602) | [v1](releases/syracuse-joint-extremes-v1/) |
 
 ## Reuse
 
