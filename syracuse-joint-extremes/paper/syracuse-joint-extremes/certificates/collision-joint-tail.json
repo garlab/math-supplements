@@ -1,0 +1,110 @@
+{
+  "source": "verify-collision-joint-tail.py",
+  "scope": "Finite checks of the reciprocal multiplier, binary numerators, offsets, convolution and interval packing. Section 4.2 of Joint extremes proves the binary return law. Section 8 gives the tail limits.",
+  "verification": {
+    "inputs": {
+      "input_witness_sha256": "f6ba9d6ba30b187c3b47fa2ecb13fee6d7942cf50f9c849abde9bbfd599bec68",
+      "bit_weight_sum_upper": [
+        145739753,
+        150000000
+      ],
+      "negative_moment_upper": [
+        243,
+        250
+      ]
+    },
+    "binary": {
+      "horizon": 14,
+      "numerator_and_offset_checks": 32766,
+      "same_ball_interval_separations": 21151,
+      "scalar_renewal_coefficients": 28,
+      "return_words": 35,
+      "primitive_counts": [
+        [],
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            3
+          ]
+        ],
+        [
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            4
+          ]
+        ]
+      ],
+      "word_sha256": "8c3cc2f669b09863cb28b88cc9fe52c9722e7856d5ebfdfb07be94da0263b801"
+    },
+    "packing": {
+      "family_words": 37,
+      "height_ones_classes": 20,
+      "interval_separations": 0,
+      "real_first_moment": [
+        123238848239086467,
+        36028797018963968
+      ],
+      "full_energy": [
+        157588822903919571,
+        18014398509481984
+      ],
+      "seed_mass": [
+        134447233,
+        402653184
+      ],
+      "seed_support": [
+        2621200,
+        14348907
+      ],
+      "block_compositions": 169,
+      "non_prefix_code_examples": {
+        "base": {
+          "h": 27,
+          "n": 13,
+          "a": 92638168,
+          "bits": "000111010111101110001000001",
+          "partner": "010000000011111111111010000",
+          "visits": [
+            27
+          ]
+        },
+        "partner": {
+          "h": 12,
+          "n": 4,
+          "a": 584,
+          "bits": "000111010000",
+          "partner": "010000000111",
+          "visits": [
+            12
+          ]
+        }
+      }
+    }
+  }
+}

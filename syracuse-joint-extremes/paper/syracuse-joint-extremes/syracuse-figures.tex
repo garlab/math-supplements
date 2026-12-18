@@ -1,0 +1,237 @@
+% Original vector diagrams for Joint extremes of the 3-adic Syracuse density.
+% Each picture also works outside the manuscript. All dimensions are in mm.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{jeInk}{HTML}{20394E}
+\definecolor{jeTeal}{HTML}{006C70}
+\definecolor{jeRust}{HTML}{A0401C}
+\definecolor{jeLine}{HTML}{B6C6CD}
+\tikzset{
+  je/.style={x=1mm,y=1mm,font=\footnotesize,inner sep=1.2pt,
+    color=jeInk,line cap=round,line join=round,line width=.55pt,
+    >={Stealth[length=1.65mm,width=1.25mm]}},
+  jeheading/.style={font=\sffamily\footnotesize\bfseries},
+  jeaside/.style={font=\sffamily\footnotesize},
+  jehair/.style={draw=jeLine,line width=.38pt},
+  jeaxis/.style={draw=jeInk,line width=.65pt,->},
+  jeheavy/.style={line width=1.05pt},
+  jemark/.style={circle,fill=jeInk,text=white,font=\sffamily\scriptsize\bfseries,
+                 minimum size=4.7mm,inner sep=0pt}
+}
+
+% Axes have independent scales. The bracket midpoint only sets the position
+% of the tick a=1. All boundary labels use the exact exponent.
+\newcommand{\JEMoments}{%
+\begin{tikzpicture}[je]
+  \pgfmathsetmacro{\xa}{108/2.693522}
+  \pgfmathsetmacro{\yb}{36*(1-2/2.693522)}
+  \fill[jeTeal!11] (0,0) -- (0,36) -- (54,0) -- cycle;
+  \draw[jeaxis] (0,0) -- (62,0) node[right] {$a$};
+  \draw[jeaxis] (0,0) -- (0,42) node[above] {$b$};
+  \draw[jeTeal,densely dashed] (0,\yb) -- (\xa,\yb) -- (\xa,0);
+  \draw[jeRust,jeheavy] (0,36) -- (54,0);
+  \node[jeheading,jeTeal] at (13.8,16) {Finite};
+  \node[jeheading] at (42,31) {Divergent};
+  \node[jeRust,rotate=-33.69,above=1mm] at (22,21.33) {$2a+b=q_*$};
+  \node[below left] at (0,0) {$0$};
+  \node[left=2.9mm] at (0,36) {$q_*$};
+  \node[left=1mm] at (0,\yb) {$q_*-2$};
+  \node[below=1mm] at (\xa,0) {$1$};
+  \node[below=2.6mm] at (54,0) {$q_*/2$};
+  \foreach \x/\y/\letter in {0/36/A,\xa/\yb/B,54/0/C}{
+    \node[jemark,fill=jeRust] at (\x,\y) {\letter};
+  }
+  \draw[jehair] (69,-2) -- (69,41);
+  \begin{scope}[xshift=76mm]
+    \node[jeheading,anchor=west] at (0,38) {Critical moment};
+    \node[jeheading,anchor=west] at (41,38) {Growth in $n$};
+    \draw[jehair] (0,34) -- (73,34);
+    \foreach \y/\letter in {28/A,16/B,4/C}
+      \node[jemark,fill=jeRust] at (2.5,\y) {\letter};
+    \node[anchor=west] at (8,28) {$\displaystyle\int D_{R,n}^{q_*}\,d\lambda$};
+    \node[anchor=west] at (8,16) {$\displaystyle\int P_{R,n}D_{R,n}^{q_*-2}\,d\lambda$};
+    \node[anchor=west] at (8,4) {$\displaystyle\int P_{R,n}^{q_*/2}\,d\lambda$};
+    \node[anchor=west] at (41,28) {$\sim c_A n$, $c_A>0$};
+    \node[anchor=west] at (41,16) {$\sim c_B n$, $c_B>0$};
+    \node[anchor=west] at (41,4) {$\to\infty$};
+    \foreach \y in {10,22} \draw[jehair] (0,\y) -- (73,\y);
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\JEMomentsCaption}{%
+The mixed moment $\int P_R^aD_R^b\,d\lambda$ is finite below the line.
+On and above the line the finite-depth moments tend to infinity.
+At A and B the two slopes are known explicitly for each shift.}
+
+% The plotted states follow the folded recursion in (JR4) and (RT4).
+\newcommand{\JEExcursions}{%
+\begin{tikzpicture}[je,x=7.6mm]
+  \foreach \a/\b/\lab in {0/11/12,11/12/22,12/18/21}{
+    \draw[jehair] (\a,34) -- (\b,34);
+    \node[fill=white,inner xsep=1pt] at ({(\a+\b)/2},34) {$M_{\lab}$};
+  }
+  \foreach \x in {0,11,12,18} \draw[jehair] (\x,33) -- (\x,35);
+  \foreach \y/\val in {4/0,10/1,16/2,22/3}{
+    \draw[jehair] (0,\y) -- (18,\y);
+    \node[anchor=east] at (-.36,\y) {$\val$};
+  }
+  \node[anchor=east] at (-1.14,13) {$d$};
+  \foreach \x/\y/\lab in {0/10/1,11/16/2,12/16/2,18/10/1}{
+    \draw[jeLine,densely dashed] (\x,-11) -- (\x,25);
+    \node[font=\small] at (\x,28) {$S_\lab$};
+  }
+  \draw[jeTeal,jeheavy] (0,10)--(1,10)--(2,16)--(3,16)--(4,22)--(5,22)
+    --(6,22)--(7,16)--(8,10)--(9,4)--(10,10)--(11,16)--(12,16)
+    --(13,16)--(14,16)--(15,16)--(16,10)--(17,4)--(18,10);
+  \foreach \i/\e in {1/0,2/0,3/0,4/0,5/1,6/0,7/1,8/1,9/1,10/1,11/0,12/1,13/0,14/0,15/0,16/1,17/1,18/1}
+    \node[font=\ttfamily\footnotesize] at ({\i-.5},-.5) {\e};
+  \draw[jehair] (-1.68,-3.6) -- (18.4,-3.6);
+  \foreach \x/\d/\z in {0/1/-2,1/1/-1,2/2/-2,3/2/-1,4/3/-2,5/3/10,
+    6/3/5,7/2/7,8/1/5,9/0/3,10/1/-5,11/2/-8,12/2/-8,13/2/-4,
+    14/2/-2,15/2/-1,16/1/1,17/0/1,18/1/-2}{
+    \filldraw[draw=jeTeal,fill=white,line width=.85pt] (\x,{4+6*\d}) circle[radius=.83mm];
+    \node[fill=white,inner sep=.25pt] at (\x,-7) {$\z$};
+    \node[fill=white,inner sep=.25pt] at (\x,-12.7) {$\x$};
+  }
+  \foreach \x in {0,18} \fill[jeInk] (\x,10) circle[radius=1.52mm];
+  \foreach \x in {11,12} \fill[jeRust] ({\x-.19},14.56) rectangle ({\x+.19},17.44);
+  \node[anchor=east,jeaside] at (-.7,-.5) {Bit};
+  \node[anchor=east] at (-.7,-7) {$Z$};
+  \node[anchor=east,jeaside] at (-.7,-12.7) {Time};
+\end{tikzpicture}}
+\newcommand{\JEExcursionsCaption}{%
+One folded path from $S_1$ back to $S_1$. The graph gives the exponent $d$
+and the row $Z$ gives the translation at each time. The visits to $S_2$
+at times 11 and 12 split this path into three excursions. Its weight
+contributes to $M_{12}M_{22}M_{21}$, while $M_{11}$ counts only paths
+with no intermediate marked visit.}
+
+% A common endpoint in binary time need not be an earlier simultaneous
+% endpoint for the two address prefixes. Blocks have length equal to the gap.
+\newcommand{\JEClocks}{%
+\begin{tikzpicture}[je,x=6.8mm]
+  \node[jeheading,anchor=west] at (-1.2,48) {Chronological bits};
+  \draw[jeaxis] (3.75,48) -- (13,48);
+  \draw[jeheavy] (0,38) -- (13,38);
+  \foreach \i in {0,...,13} \draw[jehair] (\i,36.5) -- (\i,39.5);
+  \foreach \i in {0,1,13}{
+    \fill[jeInk] (\i,38) circle[radius=1.1mm];
+    \node at (\i,42.3) {$S_1$};
+  }
+  \node[jeaside] at (7,42.3) {12-step return starting with zero};
+  \foreach \x/\g in {0/4,4/1,5/1,6/2,8/5}{
+    \filldraw[fill=jeTeal!9,draw=jeTeal,rounded corners=1pt]
+      ({\x+.075},26.5) rectangle ({\x+\g-.075},33.5);
+    \node[jeTeal] at ({\x+\g/2},23) {$\g$};
+  }
+  \foreach \x/\g in {0/2,2/8,10/1,11/1,12/1}{
+    \filldraw[fill=jeRust!7,draw=jeRust,rounded corners=1pt]
+      ({\x+.075},12.5) rectangle ({\x+\g-.075},19.5);
+    \node[jeRust] at ({\x+\g/2},9) {$\g$};
+  }
+  \foreach \e [count=\i from 0] in {1,0,0,0,1,1,1,0,1,0,0,0,0}
+    \node[font=\ttfamily\small] at ({\i+.5},30) {\e};
+  \foreach \e [count=\i from 0] in {1,0,1,0,0,0,0,0,0,0,1,1,1}
+    \node[font=\ttfamily\small] at ({\i+.5},16) {\e};
+  \node[anchor=east,jeTeal] at (-.4,30) {$u$};
+  \node[anchor=east,jeRust] at (-.4,16) {$v$};
+  \draw[jeaxis] (8.3,1.2) -- (-.95,1.2);
+  \node[jeheading,anchor=east] at (13,1.2) {Address order};
+  \draw[jehair] (14,-1.25) -- (14,50.4);
+  \begin{scope}[xshift=102mm,x=1mm]
+    \node[jeheading,anchor=west] at (0,48) {Prefix heights};
+    \node at (5,40) {$i$};
+    \node[jeTeal] at (23,40) {$H_i(u)$};
+    \node[jeRust] at (41,40) {$H_i(v)$};
+    \draw[jehair] (0,36.1) -- (48,36.1);
+    \fill[jeInk!9] (0,-.5) rectangle (48,6.6);
+    \foreach \i/\uval/\vval in {1/5/1,2/7/2,3/8/3,4/9/11,5/13/13}{
+       \node at (5,{39-7.2*\i}) {$\i$};
+       \node at (23,{39-7.2*\i}) {$\uval$};
+       \node at (41,{39-7.2*\i}) {$\vval$};
+    }
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\JEClocksCaption}{%
+Two binary first returns, one inverse-gap first return.
+The path revisits $S_1$ at times 1 and 13. Read the block lengths
+from right to left to recover $u=(5,2,1,1,4)$ and $v=(1,1,1,8,2)$.
+The sums $H_i$ of the first $i$ gaps first agree at $i=5$, when the
+pair returns to $o$.}
+
+% The grid only indicates the first two gap choices used in these examples.
+% In the second panel edges indicate inclusion of 3-adic balls.
+\newcommand{\JEAddresses}{%
+\begin{tikzpicture}[je]
+  \node[jeheading,anchor=west] at (0,47) {First gaps of the two words};
+  \node at (33,40) {$u_1=1$};
+  \node at (53,40) {$u_1=5$};
+  \node[anchor=east] at (20,28) {$v_1=1$};
+  \node[anchor=east] at (20,12) {$v_1=5$};
+  \fill[jeInk!9] (23,20) rectangle (43,36);
+  \fill[jeTeal!11] (43,20) rectangle (63,36);
+  \fill[jeRust!10] (23,4) rectangle (43,20);
+  \draw[jehair] (23,4) rectangle (63,36) (43,4)--(43,36) (23,20)--(63,20);
+  \node[jemark] at (33,28) {A};
+  \node[jemark,fill=jeTeal] at (53,28) {B};
+  \node[jemark,fill=jeRust] at (33,12) {C};
+  \draw[jehair] (70,1) -- (70,50);
+  \node[jeheading] at (116,47) {Image balls for the same argument $y$};
+  \node[jemark] at (103,37) {A};
+  \node[anchor=west] at (107,37) {$2+3\Z_3$};
+  \draw[jeInk] (116,33.3) -- (116,30.7) -| (95,26.7)
+                                  (116,30.7) -| (137,26.7);
+  \node at (95,23) {$8+9\Z_3$};
+  \node at (137,23) {$2+9\Z_3$};
+  \draw[jeTeal,densely dashed] (95,19.4) -- (95,12);
+  \draw[jeRust,densely dashed] (137,19.4) -- (137,12);
+  \node[jemark,fill=jeTeal] at (95,9.7) {B};
+  \node[jemark,fill=jeRust] at (137,9.7) {C};
+  \node at (95,3.1) {$62+3^5\Z_3$};
+  \node at (137,3.1) {$755642+3^{14}\Z_3$};
+\end{tikzpicture}}
+\newcommand{\JEAddressesCaption}{%
+The three returns A, B and C to $o$ have gap depths 1, 5 and 14.
+Their paired address cylinders are
+disjoint, though B reuses the first partner gap of A and C reuses its
+first base gap. On the right both smaller image balls lie inside A.
+Only the relevant branches are shown.}
+
+% In the case l=0 the duplicated arguments have indices 0 and 2.
+% Their first distinct outer bit becomes the merge step in forward time.
+\newcommand{\JECut}{%
+\begin{tikzpicture}[je]
+  \draw[jeaxis] (12,47) -- (151,47);
+  \node[jeheading,fill=white,inner xsep=2mm] at (79,47) {Carry evolution from inner to outer bits};
+  \fill[jeTeal!7] (12,5) rectangle (82,41);
+  \fill[jeRust!8] (82,5) rectangle (103,41);
+  \node[jeheading,jeTeal] at (47,37) {Three distinct maps};
+  \node[jeheading,jeRust] at (92.5,37) {Merge};
+  \node[jeheading] at (128,37) {Shared outer bits};
+  \foreach \y/\i in {29/0,19/2,10/1}
+    \node[anchor=east] at (9,\y) {$A_{\i}$};
+  \draw[jeInk,jeheavy] (12,29)--(82,29)--(103,24);
+  \draw[jeRust,jeheavy,densely dashed] (12,19)--(82,19)--(103,24);
+  \draw[jeheavy,jeTeal,->] (12,10)--(151,10);
+  \draw[jeheavy,jeInk,->] (103,24)--(151,24);
+  \foreach \x in {82,103} \draw[densely dotted,jeInk] (\x,3.7)--(\x,41);
+  \foreach \y in {10,19,29} \fill[jeInk] (82,\y) circle[radius=1mm];
+  \fill[jeInk] (103,24) circle[radius=1.25mm];
+  \node at (92.5,30.5) {$b_1$};
+  \node[jeRust] at (92.5,17.5) {$b_0$};
+  \node[anchor=west] at (153,24) {$y$};
+  \node[anchor=west] at (153,10) {$Ry$};
+  \node at (12,1) {$0$};
+  \node at (82,1) {$H-j$};
+  \node at (103,1) {$H-j+1$};
+  \node at (151,1) {$H$};
+  \draw[jeaxis] (151,-5) -- (103,-5);
+  \node[fill=white] at (127,-5) {$j-1$ bits};
+  \draw[->,jeRust] (103,-5)--(82,-5);
+  \node[fill=white,text=jeRust] at (92.5,-5) {bit $j$};
+  \node[jeaside,anchor=west] at (12,-5) {Read addresses from the right};
+\end{tikzpicture}}
+\newcommand{\JECutCaption}{%
+The two addresses for $y$ first differ at outer bit $j$.
+In forward time their maps merge one step after the cut at $H-j$.
+In the orientation shown the relative map at the cut is
+$b_0^{-1}b_1=\sigma$. The three-map contraction applies up to the cut.}

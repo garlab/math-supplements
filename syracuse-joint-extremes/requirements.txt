@@ -1,0 +1,2 @@
+# NumPy version used for the reference run. All other imports use the Python standard library.
+numpy==2.5.5

@@ -1,0 +1,2361 @@
+\section{Paired addresses and the occupation estimate}\label{sec:background}
+Write $\sigma(z)=3z+1$ and $o(z)=3z+2$ as in Section~1.
+We use $\gamma_k$ for a single gap and $g_u$ for a word of gaps.
+All integrals without a specified measure
+use $\lambda$. The map $o$ is the state to which we
+return. Write $D_R=\min(h,h\circ R)$.
+
+\subsection*{Positivity on the units}
+Valbuena~\cite[Theorem~1.1]{Valbuena} and El Jaouhari~\cite[Theorem~B]{EJatoms}
+give a uniform positive lower bound on the units. We need only
+almost-everywhere positivity and give a short proof here. See also
+the ergodic argument in~\cite[proof of Theorem~8]{WeaverLocal}.
+Splitting off the first gap and changing variables gives
+\[
+h(y)=3\sum_{\substack{b\ge1\\2^by\equiv1\ (3)}}2^{-b}
+ h((2^by-1)/3)\quad\text{almost everywhere}.
+\]
+For a unit $y$, let $b_0=2$ if $y\equiv1\pmod3$ and $b_0=1$ otherwise,
+and put $z=(2^{b_0}y-1)/3$. The other inverse points are
+$\phi^jz$, where $\phi(z)=4z+1$. Modulo $3^m$ this map is one cycle,
+since $\phi^j(0)=(4^j-1)/3$ and $v_3(4^j-1)=1+v_3(j)$.
+Thus $\phi$ is ergodic. The set $\{h>0\}$ has positive measure, so
+almost every orbit visits it. One positive summand gives $h>0$
+almost everywhere on the units.
+
+\subsection{Paired return words and the upper obstruction}\label{sec:ap7}
+We first show that
+\begin{equation}
+\boxed{D_\sigma\notin L^q(\mathbb Z_3,\lambda)
+       \quad\text{for every }q\ge\frac{27}{10}.}
+\tag{JR1}\label{ap:JR1}
+\end{equation}
+The proof uses a finite, exactly certified collection of weighted returns. It keeps all branch
+weights and does not assume a uniform moment bound for affine descendants.
+
+\subsection*{Paired copies at a fixed word length}
+
+Set $\gamma_b(z)=2^{-b}(1+3z)$ and take $R=o$. For a positive-gap word $u=(a_1,\ldots,a_n)$ write
+\[
+H(u)=\sum_i a_i,\qquad
+A(u)=\sum_{i=1}^n3^{i-1}2^{H(u)-a_1-\cdots-a_i},\qquad
+g_u(z)=\frac{A(u)+3^nz}{2^{H(u)}}.
+\]
+Suppose a finite family of pairs $(u,v)$ satisfies
+\begin{equation}
+|u|=|v|=n,\qquad H(u)=H(v)=H,\qquad Rg_u=g_vR,
+\tag{JR2}\label{ap:JR2}
+\end{equation}
+and that no left word or right word is repeated. Total heights may differ between pairs. Let
+$D_R=\min\{h,h\circ R\}$. If $0<\int D_R^q<\infty$ for $q\ge1$, then necessarily
+\begin{equation}
+\sum_{(u,v)}3^{n(q-1)}2^{-qH(u)}\le1.
+\tag{JR3}\label{ap:JR3}
+\end{equation}
+
+Indeed the stationary expansion to depth $n$ allows the selected left branches to be summed
+below $h(y)$. In the expansion of $h(Ry)$, the distinct right branches allow a second sum. On
+$g_u\mathbb Z_3$, (\hyperref[ap:JR2]{JR2}) identifies its corresponding term as
+$3^n2^{-H}h(Rg_u^{-1}y)$. Dropping the rest of each right branch is legitimate even when its
+preimage is larger than $g_u\mathbb Z_3$. The elementary inequality $\min(\sum_i a_i,\sum_i
+b_i)\ge\sum_i\min(a_i,b_i)$ gives
+\[
+D_R(y)\ge\sum_{(u,v)}3^n2^{-H}
+ D_R(g_u^{-1}y)\mathbf1_{g_u\mathbb Z_3}(y).
+\]
+Raise to $q$, use superadditivity of the nonnegative $q$th power, and change variables in each
+term. Haar measure contributes $3^{-n}$, giving (\hyperref[ap:JR3]{JR3}). No disjointness of
+image balls is needed. Equal word length and distinct words in \textbf{both} lists prevent
+counting the same stationary branch twice.
+
+\subsection*{Binary returns generate the required pairs}
+
+The following is the affine coupling for the minus shortcut map $F_-(x)=x/2$ on even inputs and
+$(3x-1)/2$ on odd inputs. For $Y=3^dX+Z$, a base parity $e\in\{0,1\}$ gives partner parity
+$f=e\mathbin\oplus(Z\bmod2)$ and update
+\begin{equation}
+d'=d+f-e,\qquad
+Z'=\frac{3^fZ+3^{d'}e-f}{2}.
+\tag{JR4}\label{ap:JR4}
+\end{equation}
+The state space is $\mathbb Z\times\mathbb Z[1/3]$; parity is well-defined because the
+denominator is odd. This finite affine identity requires no convergence or basin-coverage
+assertion for either Collatz sign. See also the carry calculation in~\cite[Section~S.3]{Energy}. Here the weights will be supercritical and will not be
+normalized to a probability law.
+
+Start and end at $S_1=(1,-2)$. Suppose a binary path has length $H$ and $n$ base ones. Return
+of $d$ to one forces exactly $n$ partner ones as well. If its first base bit is one, its first
+partner bit is one because $-2$ is even. The one positions in each coordinate then encode a
+unique positive-gap word of length $n$ and total height $H$: the positions for $u$ are
+$H-H_i(u)$, read in reverse order.
+
+For positions $C=\{c_1<\cdots<c_n\}$, put $\Phi(C)=\sum_i3^{n-i}2^{c_i}$. The corresponding
+$H$-step affine map is $(3^nX-\Phi(C))/2^H$, and $\Phi(C)=A(u)$. Writing the equality of the
+initial and final relation $Y=3X-2$ therefore gives
+\begin{equation}
+A(v)=3A(u)+2(2^H-3^n),
+\tag{JR5}\label{ap:JR5}
+\end{equation}
+which is exactly (\hyperref[ap:JR2]{JR2}). The base path determines $u$ uniquely. For fixed
+$n,H$, (\hyperref[ap:JR5]{JR5}) and numerator injectivity also make the right word unique;
+paths with different $H$ have different total heights. For completeness, when $n>1$,
+$v_2(A(u)-3^{n-1})=a_n$; subtracting and dividing recovers $a_n,\ldots,a_2$ successively, and
+$H$ then fixes $a_1$. This proves the required injectivity. Thus any collection of these paths
+grouped by $n$ meets the distinctness requirements of (\hyperref[ap:JR3]{JR3}).
+
+A concrete nontrivial pair is
+\[
+u=(5,2,1,1,4),\qquad v=(1,1,1,8,2),\qquad n=5,\ H=13.
+\]
+Their numerators are $1249,19645$, and their common multiplier is $243/8192$. They arise from
+base bits $1000111010000$ and partner bits $1010000000111$. This example verifies the
+orientation of the conjugacy; its weight alone does not prove (\hyperref[ap:JR1]{JR1}).
+
+\subsection*{A supercritical first-return family contradicts a finite moment}
+
+Assign the two \textbf{unnormalized} bit weights
+\[
+w_q(0)=2^{-q},\qquad w_q(1)=3^{q-1}2^{-q}.
+\]
+The one-bit return reaches weight one at the single-peak exponent. Other return paths
+contribute additional positive weight and can force an obstruction below that exponent. A path
+with $n$ ones and length $H$ has weight $3^{n(q-1)}2^{-qH}$, exactly the coefficient in
+(\hyperref[ap:JR3]{JR3}). Let $\mathcal B$ be a finite collection of first-return paths to
+$S_1$, of lengths at most $L$, and let $\mathcal R_q=\sum_{b\in\mathcal B}w_q(b)$. Then
+\begin{equation}
+\mathcal R_q>1\quad\Longrightarrow\quad \int D_R^q=\infty.
+\tag{JR6}\label{ap:JR6}
+\end{equation}
+
+To prove this, the one-bit path $1$ fixes $S_1$. Prepend that bit to every concatenation of
+$m$ members of $\mathcal B$. It ensures the first one in both coordinates is at position zero,
+as required above. First-return paths form a prefix code in binary time, so different
+$m$-tuples give different concatenated paths. Their total weight is $w_q(1)\mathcal R_q^m$.
+Their numbers of ones range from 1 to $1+mL$. If the positive moment were finite,
+(\hyperref[ap:JR3]{JR3}) applied separately at each of these word lengths would bound the
+total by $1+mL$. Exponential growth contradicts this when $\mathcal R_q>1$. Positivity of the
+moment follows from positivity of $h$ on the units: $R$ maps all of $\mathbb Z_3$ into the
+unit ball $2+3\mathbb Z_3$.
+
+This grouping by word length is essential. First-return paths are prefix-free in
+\textbf{binary time}; that alone would not justify summing different-length stationary word
+expansions.
+
+Finally $\sigma \gamma_2=\gamma_2R$. The stationary branch inequality gives $D_\sigma(\gamma_2z)\ge(3/4)D_R(z)$
+almost everywhere. Since $\gamma_2$ has Haar Jacobian $1/3$, divergence of the $q$th moment of
+$D_R$ implies divergence of that of $D_\sigma$.
+
+\subsection*{Exact finite certificate at the upper endpoint}
+
+Represent a state as $(d,j)$, meaning $Z=j/3^{\max(0,-d)}$. Retain only states with $|d|\le8$
+and $|j|\le500$ reached before the first return to $S_1$. Discard exits and the absorbing
+state $(0,0)$. The resulting graph has \textbf{5,208 states}, including the initial state.
+Retain first returns through binary time \textbf{600}. These finite restrictions only remove
+positive path weights, so no estimate of the omitted mass is needed.
+
+With $Q=2^{96}$, use the integer lower weights
+\[
+\ell_0=12192663707377456934446455860,\qquad
+\ell_1=78923207767408411197014295314.
+\]
+The checks $2^{27}\ell_0^{10}\le Q^{10}$ and $2^{27}\ell_1^{10}\le3^{17}Q^{10}$ prove
+$\ell_e/Q\le w_{27/10}(e)$ without floating-point arithmetic. Propagate mass on this graph at
+scale $Q$, rounding each product down, and accumulate the mass at first returns. The result is
+\begin{equation}
+\mathcal R_{27/10}\ge
+\frac{79365473748772450459805081987}{79228162514264337593543950336}
+>1.001733111436>1.
+\tag{JR7}\label{ap:JR7}
+\end{equation}
+Every rounding operation lowers the answer. Equations
+(\hyperref[ap:JR6]{JR6})--(\hyperref[ap:JR7]{JR7}) prove (\hyperref[ap:JR1]{JR1}) at
+$q=27/10$; larger exponents follow because Haar measure is finite.
+
+Even the amplification can be made explicitly finite. Here $w_q(1)>99/100$ and $\mathcal
+R_q>10017/10000$. The integer comparison
+\[
+\frac{99}{100}\left(\frac{10017}{10000}\right)^{10000}
+>6\,000\,001=1+600\cdot10000
+\]
+certifies the contradiction in (\hyperref[ap:JR6]{JR6}) using 10,000 concatenated blocks. Some
+group with at most 6,000,001 odd steps already violates (\hyperref[ap:JR3]{JR3}); the proof
+does not enumerate that enormous group.
+
+\nolinkurl{verify-collision-joint-return.py} reproduces (\hyperref[ap:JR7]{JR7}) using only
+integers and rational numbers. It independently checks all 10,416 graph transitions with the
+fractional update, compares 8,191 binary words with direct affine-word enumeration through
+time 13, checks first-return counts through time 16, and checks 400 concatenations. The
+certificate (\nolinkurl{collision-joint-return.json}) records the graph hash, weights,
+downward-rounded masses and finite amplification check. The full-scale conclusion uses the
+preceding paired-copy argument, not an extrapolation of finite density moments.
+
+\subsection{Stopping and crossing covers}\label{sec:ap8}
+We recall the estimates of~\cite[Sections~S.1--S.2]{Energy}.
+For a positive-gap word $w$, retain $c_w=3^{|w|}2^{-H(w)}$ and $I_w=g_w\mathbb Z_3$. For
+$t\ge1$ let
+\[
+U_t=\bigcup_{\substack{w\text{ first crosses }t}}
+ I_w,\qquad
+U_{N,t}=\bigcup_{\substack{w\text{ first crosses }t\\|w|\le N}}I_w.
+\]
+Here crossing means $c_w>t$ and every proper prefix has coefficient at most $t$. Set both
+covers equal to $\mathbb Z_3$ when $0<t<1$, including the empty word. Put
+\[
+J_R(s,t)=\lambda(U_s\cap R^{-1}U_t),\qquad
+J(t)=J_\sigma(t,t),\quad\sigma(z)=1+3z.
+\]
+These are unions of image balls, not probabilities of independent symbolic stopping events.
+Different stopping words can have nested or identical image balls.
+
+Under the critical gap law $\mathbb Q_2(a=b)=3\cdot4^{-b}$,
+\[
+\lambda(I_w)=3^{-|w|}=\frac{\mathbb Q_2(w)}{c_w^2}.
+\]
+The crossing family has total $\mathbb Q_2$-mass one, so $\lambda(U_t)\le t^{-2}$. Let $f_t$ be
+the subdensity of the original infinite law restricted to never crossing $t$. Then $0\le
+f_t\le h$ and $h=f_t$ almost everywhere outside $U_t$: every discarded path has its limit in
+its first-crossing ball. The finite stopped-moment bound~\cite[Lemma~S.2]{Energy} gives, for every finite $m\ge2$ and
+$\epsilon>0$,
+\begin{equation}
+\int f_t^m\,d\lambda\le C_{m,\epsilon}t^{m-2+\epsilon}
+\qquad(t\ge1).
+\tag{BO1}\label{ap:BO1}
+\end{equation}
+For the infinite surviving submeasure, its projection at depth $n$ is bounded by the finite
+survivor measure. Conditional expectation and Fatou therefore give the displayed estimate at
+infinite depth.
+
+For $0<\alpha<1$ and $x\ge1$, the event $D_\sigma>x$ is contained in the intersection of the two
+covers at threshold $x^\alpha$, together with $\{f_{x^\alpha}>x\}$ and its preimage under
+$\sigma$. The latter preimage has at most three times the Haar measure. Thus
+\begin{equation}
+\lambda\{D_\sigma>x\}\le
+ J(x^\alpha)+4C_{m,\epsilon}
+ x^{-m+\alpha(m-2+\epsilon)}.
+\tag{BO2}\label{ap:BO2}
+\end{equation}
+Consequently, for any $\beta>2$,
+\begin{equation}
+\boxed{\quad J(t)=O(t^{-\beta})
+ \ \Longrightarrow\ D_\sigma\in L^q\text{ for every }2<q<\beta
+.\quad}
+\tag{BO3}\label{ap:BO3}
+\end{equation}
+Indeed choose $q/\beta<\alpha<1$, then $m$ large enough that $m-\alpha(m-2+\epsilon)>q$, and
+apply layer cake. The same argument for $h_n$ uses the finite survivor density
+$f_{n,t}$, and all constants are uniform in $n$.
+\subsection*{A positive operator retaining both branch weights}
+
+Consider the reachable affine maps
+\[
+R(z)=3\cdot2^kz+c,\qquad k\in\mathbb Z,\quad c\in\mathbb Z[1/2].
+\]
+They map $\mathbb Z_3$ into a single residue ball and have Haar Jacobian $1/3$. A pair of gaps
+$a,b\ge1$ is admissible when $2^bc\equiv1\pmod3$. Then $R\gamma_a\mathbb Z_3\subseteq \gamma_b\mathbb
+Z_3$ and the descendant is
+\begin{equation}
+R_{a,b}=\gamma_b^{-1}R\gamma_a,
+\qquad
+k'=k+b-a,\quad
+c'=2^{k'}+\frac{2^bc-1}{3}.
+\tag{BO5}\label{ap:BO5}
+\end{equation}
+The admissibility condition keeps $c'$ in $\mathbb Z[1/2]$. There is a smaller invariant
+lattice from the initial state $\sigma$: write $c=j/2^\ell$, where $\ell=\max(0,-k)$ and
+$j\in\mathbb Z$. With $\ell'=\max(0,-k')$, the same update is
+\[
+j'=2^{k'+\ell'}+
+ \frac{2^{b+\ell'-\ell}j-2^{\ell'}}{3}\in\mathbb Z.
+\]
+Here $b+\ell'-\ell\ge1$, and admissibility makes the displayed division exact. Thus an integer
+pair $(k,j)$ describes every reachable state. The dyadic lattice belongs to the inverse-branch
+upper-bound operator; Section~\ref{sec:ap7}'s forward shortcut coupling instead used $\mathbb Z[1/3]$. If
+$c\equiv0\pmod3$, there are no admissible pairs and $J_R(s,t)=0$ for $s,t\ge1$.
+
+For $1<p<2$, define the nonnegative operator
+\begin{equation}
+(\mathcal K_p\varphi)(R)=\frac13
+ \sum_{\substack{a,b\ge1\\2^bc\equiv1\ (3)}}
+ (c_ac_b)^p \varphi(R_{a,b}),\qquad c_a=3\cdot2^{-a}.
+\tag{BO6}\label{ap:BO6}
+\end{equation}
+Both gap weights are retained; the sum is not a supremum over affine lifts. The cover
+recursion and a union bound give
+\[
+J_R(s,t)\le\frac13\sum_{a,b\text{ admissible}}
+ J_{R_{a,b}}(s/c_a,t/c_b)\qquad(s,t\ge1).
+\]
+When either threshold is below one, the marginal bound gives $J_R(s,t)\le3(st)^{-p}$. The
+factor three is necessary when the unrestricted coordinate is the first one, because $R$
+contracts Haar measure by $1/3$.
+
+\textbf{Weighted potential criterion.} Suppose $\varphi\ge1$ is finite on every reachable state and
+$\mathcal K_p\varphi\le \varphi$. Induction on finite-depth covers, stopping as soon as either threshold
+is below one, gives
+\begin{equation}
+\boxed{\quad J_R(s,t)\le3\varphi(R)(st)^{-p}.\quad}
+\tag{BO7}\label{ap:BO7}
+\end{equation}
+At depth zero both covers are empty if both thresholds are at least one. At a boundary use
+$\varphi\ge1$; otherwise apply (\hyperref[ap:BO6]{BO6}). Monotone convergence removes the depth
+cutoff. This proves the assertion without a uniform bound on $\varphi$, a maximum-depth assumption,
+or a tail-density moment at any descendant.
+
+A sufficient way to construct such a potential is the Green series
+\begin{equation}
+G_p(R)=\sum_{n\ge0}(\mathcal K_p^n1)(R).
+\tag{BO8}\label{ap:BO8}
+\end{equation}
+If $G_p(\sigma)<\infty$, positivity makes $G_p$ finite at every state reachable from $\sigma$, and
+Tonelli gives $G_p=1+\mathcal K_pG_p$. Hence $J(t)\le3G_p(\sigma)t^{-2p}$ and $D_\sigma\in L^q$
+for $2<q<2p$, uniformly also for the finite-depth minima.
+
+\subsection{From gap pairs to binary occupation}\label{sec:ap10}
+We spell out the input from~\cite[Sections~S.3--S.4]{Energy}, including
+the exponent range. The series $G_p$ here is $\mathcal G_p$ there.
+Write the carry in \eqref{ap:JR4} as $(d,z)$ on the invariant lattice
+$z\in3^{-\max(0,-d)}\Z$. In the density coordinates the corresponding
+affine relation is $y'=3^dy-z$. Let $q=2p\in[8/3,27/10]$ and set
+\[
+ w_q(e)=3^{(q-1)e}2^{-q},\qquad
+ \mathcal T_qv(s)=\sum_{e=0,1} w_q(e)v(s_e),\qquad
+ H_q(d)=\min(1,3^d)^{q-1},
+\]
+where $s_e=(d',z')$ is the successor. With
+$\iota(d,z)=(-d,-3^{-d}z)$, direct substitution gives
+\begin{equation}
+ \iota(s_e)=(\iota s)_f,\qquad w_q(e)3^{d'(q-1)}=3^{d(q-1)}w_q(f).
+ \tag{OC4}\label{ap:OC4}
+\end{equation}
+Thus we may fold a negative exponent by exchanging the two coordinates
+and multiplying its value by $H_q(d)$. At $d=0$ and odd $z$, the two
+children are $(1,(3z-1)/2)$ and $(1,-(3z+1)/2)$ with equal folded
+weights $w_q(0)$. Elsewhere on the half-lattice use \eqref{ap:JR4}.
+
+A pair of depth $n\ge1$ contributing to $G_p(\sigma)$ corresponds to
+a binary path from $(1,-S)$ to $G=(1,-1)$. With $H_u=H(u)$,
+$H=\max(H_u,H_v)$ and $b=|H_u-H_v|$ its initial translation and weight are
+\begin{equation}
+\begin{gathered}
+ S=(2^H+3\cdot2^{H-H_u}A(u)-2^{H-H_v}A(v))/3^n\in\Z,\\
+ 3^{-n}(c_uc_v)^p=2^{pb}3^{(q-1)n}2^{-qH}.
+\end{gathered}
+\tag{CE3}\label{ap:CE3}
+\end{equation}
+The reversed one positions specify the two parity sets as in
+\cite[Section~S.3]{Energy}. Retain the path through the later of the
+two first ones, with its weight correction $2^{pb}$. Stop next at
+first entrance into $\mathcal C=\{|z|/(1+3^d)<41\}$, allowing
+immediate entrance. Let $\omega_p$ be the sum of the resulting weighted
+entrance measures over all admissible source prefixes. With
+$U_q(s)=\sum_{t\ge0}\mathcal T_q^t\mathbf1_{\{G\}}(s)$,
+the entrance calculation of~\cite[(S12)--(S13)]{Energy} gives
+\begin{equation}
+ G_p(\sigma)=1+\int_{\mathcal C}U_q\,d\omega_p,\qquad
+ \int H_q\,d\omega_p\le26358080.
+\tag{CE6}\label{ap:CE6}
+\end{equation}
+The identity allows infinite values. At the left endpoint $q_0=8/3$,
+\cite[Proposition~S.4 and its proof]{Energy} supplies the explicit
+folded potential $B_{8/3}$ with $0\le B_{8/3}\le7/5$,
+\[
+ B_{8/3}\ge10^{-5}\mathbf1_{\{G\}}+\mathcal T_{q_0}^{\rm fold}B_{8/3},\qquad
+ B_{8/3}(1,-2),B_{8/3}(2,-8)\ge10^{-5}.
+\]
+Both marked entries are checked directly in \nolinkurl{collision-joint-eight-thirds.json}.
+In particular $G_{4/3}(\sigma)<\infty$. By~\cite[Theorem~S.1]{Energy}, $\sup_n\int\min(h_n,h_n\circ\sigma)^s<\infty$
+and $D_\sigma\in L^s$ for every $0<s<8/3$.
+
+\section{The spectral crossing and its enclosure}\label{sec:crossing}
+\subsection{The two-state first-return matrix}\label{sec:ap14}
+The occupation upper bound and weighted-return obstruction now determine the same critical
+exponent. The extra input is a certificate for the chain stopped at two reflected pairs of
+states, throughout the interval between the previous upper and lower certificates. It controls
+arrivals and excursions outside those states; a finite return matrix retains every later
+excursion.
+
+Put $I=[8/3,27/10]$. The matrix $M(q)$ defined below has two rows and two columns, finite
+continuous entries on $I$, and positive spectral radius $\rho_M(q)=\rho(M(q))$. There is a unique
+\begin{equation}
+\boxed{\quad q_*\in(8/3,27/10),\qquad \rho_M(q_*)=1.\quad}
+\tag{RT1}\label{ap:RT1}
+\end{equation}
+For every $q\in I$,
+\begin{equation}
+\boxed{\quad
+G_{q/2}(\sigma)<\infty
+\quad\Longleftrightarrow\quad
+\rho_M(q)<1
+\quad\Longleftrightarrow\quad q<q_*.
+\quad}
+\tag{RT2}\label{ap:RT2}
+\end{equation}
+Moreover,
+\begin{equation}
+\boxed{\begin{aligned}
+&D_\sigma\in L^s,\qquad
+\sup_n\|\min(h_n,h_n\circ\sigma)\|_s<\infty
+&& (0<s<q_*),\\
+&D_\sigma\notin L^s &&(s>q_*).
+\end{aligned}}
+\tag{RT3}\label{ap:RT3}
+\end{equation}
+Thus $q_*=\sup\{s>0:D_\sigma\in L^s\}$ is also the Green threshold, with $q=2p$. More precisely,
+$\sup\{q\in(2,4):G_{q/2}(\sigma)<\infty\}=q_*$: (\hyperref[ap:RT2]{RT2}) handles $I$, and any
+finite Green value above $27/10$ would imply the forbidden $27/10$ density moment by
+(\hyperref[ap:BO3]{BO3}). In particular the endpoint inclusion $D_\sigma\in L^{8/3}$,
+including its uniform finite-depth version, now follows. The Green series diverges at $q_*$.
+This argument alone leaves the density moment at $q_*$ open: equality of thresholds does not
+assert equivalence of the two endpoint finiteness statements. Section~\ref{sec:ap16} supplies the separate
+divergence proof.
+
+\subsection*{The finite return matrix keeps the entire chain}
+
+Use the folded operator of Section~\ref{sec:ap10} at the variable exponent $q$, with the actual weights
+$w_q(0)=2^{-q}$ and $w_q(1)=3^{q-1}2^{-q}$. At $d=0$, $z$ odd, the bit-one edge is folded by
+the coordinate swap and has weight $w_q(0)$. Keep the two states
+\[
+S_1=(1,-2),\qquad S_2=(2,-8),\qquad
+\mathcal A=\{S_1,S_2\}.
+\]
+Let $\tau_{\mathcal A}$ be the first hit, including time zero, and $\tau_{\mathcal A}^+$ the
+first hit at positive time. Write path weights as products of the exact folded edge weights.
+Define
+\begin{equation}
+M_{ij}(q)=
+\sum_{\substack{\text{finite paths from }S_i\\
+ t\ge1,\ \tau_{\mathcal A}^+=t,\ X_t=S_j}}w_q(\text{path}).
+\tag{RT4}\label{ap:RT4}
+\end{equation}
+This is a first-return kernel, not a killed finite graph. Its paths may visit arbitrarily
+large exponents or translations and take arbitrarily long. No path escaping a finite box is
+discarded.
+
+Both diagonal entries contain the one-bit loop $1$, of weight $w_q(1)$. The folded words
+\[
+S_1\xrightarrow{00001011110}S_2,\qquad
+S_2\xrightarrow{000111}S_1
+\]
+do not meet $\mathcal A$ internally. Thus both off-diagonal entries are positive, and $M(q)$
+is irreducible. Figure~\ref{fig:excursions} concatenates these two
+words with the one-bit loop at $S_2$ between them.
+
+\begin{figure}[htbp]
+\centering
+\JEExcursions
+\caption{\JEExcursionsCaption}\label{fig:excursions}
+\end{figure}
+
+The unfolded stopping set is $\mathcal A^\pm=\{S_1,S_2,\iota S_1,\iota S_2\}$, with
+\[
+\iota S_1=(-1,2/3),\qquad \iota S_2=(-2,8/9).
+\]
+Let its four-state first-return kernel be $K(q)$, ordered with the positive-exponent states
+first. Put $D_{\rm swap}=\operatorname{diag}(3^{q-1},3^{2(q-1)})$. If $A,B$ are the positive-to-positive
+and positive-to-negative blocks, the pathwise swap identity (\hyperref[ap:OC4]{OC4}) gives
+\begin{equation}
+K=\begin{pmatrix}
+A&B\\ D_{\rm swap}^{-1}BD_{\rm swap}^{-1}&D_{\rm swap}^{-1}AD_{\rm swap}
+\end{pmatrix},
+\qquad M=A+BD_{\rm swap}^{-1}.
+\tag{RT5}\label{ap:RT5}
+\end{equation}
+An excursion ending at the reflected copy of $S_j$ gains the factor $3^{-d_j(q-1)}$ when
+folded. This proves the second identity, including the unequal factors for $d_1=1,d_2=2$.
+With $\rho_M=\rho_M(q)$, if $Mv=\rho_M v$ with $v>0$, then $K(v,D_{\rm swap}^{-1}v)=\rho_M(v,D_{\rm swap}^{-1}v)$, so $\rho(K)=\rho(M)=\rho_M$.
+The full kernel is irreducible as well: the actual words $000111$, $00011101011000000$ and
+$000111010000$ connect respectively $S_1$ to $\iota S_1$, $S_1$ to $S_2$, and $S_2$ to $S_1$;
+their reflected paths supply the remaining connections. Splitting these words at intermediate
+visits to $\mathcal A^\pm$ gives paths in the return matrix.
+
+\subsection*{A stopped certificate at the upper end of the interval}
+
+Let $G=(1,-1)$, $\delta=10^{-5}$ and $P_{\rm ext}(x)=1/(1+|x|)$. The witness
+(\nolinkurl{collision-return-threshold.json}) gives a function $B_{27/10}$ on the folded
+half-lattice satisfying, at $q_1=27/10$,
+\begin{equation}
+\begin{gathered}
+0\le B_{27/10}\le7,\qquad B_{27/10}(S_i)\ge\delta,\qquad B_{27/10}(0,0)=0,\\
+B_{27/10}(s)\ge\delta\mathbf1_{\{G\}}(s)
+                 +(\widehat{\mathcal T}_{q_1}B_{27/10})(s)
+\quad(s\notin\mathcal A).
+\end{gathered}
+\tag{RT6}\label{ap:RT6}
+\end{equation}
+The operator uses the rational upper weights
+\[
+\alpha=\frac{153894}{10^6}>2^{-27/10},\qquad
+\beta=\frac{996151}{10^6}>3^{17/10}2^{-27/10}.
+\]
+The comparisons are certified by tenth powers of integers. The two rows in $\mathcal A$ are
+boundary values, not drift inequalities. No contraction of the full chain at $27/10$ is
+asserted.
+
+The geometry is that of~\cite[proof of Proposition~S.4]{Energy}, with radius 81, grid 800 and the profile starting at
+exponent five. The witness has 129,600 profile cells, 19,596 individual states at $0\le
+d\le4$, and 13,121 exponent-four interface comparisons. All entries are integers divided by
+$2^{32}$. The profile images are enclosed by
+\begin{equation}
+J_0(k)=[l/2,r/2+1/1458],\qquad
+J_1(k)=[(3l-1)/2,(3r-1)/2+1/486],
+\quad l=k/800,\ r=(k+1)/800.
+\tag{RT7}\label{ap:RT7}
+\end{equation}
+These bounds follow from the exact rescaled map for every $d\ge5$. The interface table handles
+the possible crossing to $d=4$. All profile rows and every finite row outside $\mathcal A$
+satisfy the corresponding upper inequality. At each boundary state the stored value is at
+least $\delta$.
+
+The exterior extension is exactly $P_{\rm ext}$ for $|x|\ge81$, and every interior value in
+$|x|\ge121/3$ is bounded above by $P_{\rm ext}$. The exterior bound in~\cite[proof of Proposition~S.4]{Energy} applies with the
+new weights:
+\[
+2\alpha+\frac{41}{61}\beta
+=\frac{59617259}{61000000}<1,\qquad 4\alpha<1.
+\]
+Together with the absorbing state, this proves (\hyperref[ap:RT6]{RT6}) on the full
+half-lattice. It includes every exponent and both unbounded real tails.
+
+\subsection*{Interpolation supplies the whole interval}
+
+Let $B_{8/3}$ be the Section~\ref{sec:ap10} witness at $q_0=8/3$. It already satisfies the drift part of
+(\hyperref[ap:RT6]{RT6}) everywhere, and its two values at $S_i$ are at least $\delta$. For
+$q=(1-t)q_0+tq_1$, $0<t<1$, set
+\[
+B_q=B_{8/3}^{1-t}B_{27/10}^t.
+\]
+Every exact folded edge weight is log-affine in $q$. Hölder, with the source term included as
+one more summand, therefore gives
+\begin{equation}
+\delta\mathbf1_{\{G\}}+\mathcal T_q^{\rm fold}B_q
+\le
+(\delta\mathbf1_{\{G\}}+\mathcal T_{q_0}^{\rm fold}B_{8/3})^{1-t}
+(\delta\mathbf1_{\{G\}}+\mathcal T_{q_1}^{\rm fold}B_{27/10})^t
+\le B_q
+\quad\text{off }\mathcal A.
+\tag{RT8}\label{ap:RT8}
+\end{equation}
+Also $B_q(S_i)\ge\delta$ and $0\le B_q\le7$. The endpoints use their original functions. The
+coordinate-zero symmetry is preserved, and the negative-exponent extension has the factor
+$H_q(d)=\min(1,3^d)^{q-1}$.
+
+On the folded chain let $\xi_q(s)$ be the weighted mass of first entrance in $\mathcal A$, with
+terminal value one, and let $v_q(s)$ be the full weighted occupation of $G$ strictly before
+that entrance. For a path that never enters, its terminal contribution to $\xi_q$ is zero; its
+pre-entrance visits still count in $v_q$. Iterating the stopped inequality and using monotone
+convergence gives
+\begin{equation}
+\boxed{\quad \xi_q(s)+v_q(s)\le700000\qquad(q\in I).\quad}
+\tag{RT9}\label{ap:RT9}
+\end{equation}
+This needs neither almost-sure entrance nor a probability interpretation of the original
+weights. Starting from any $S_i$, one step followed by (\hyperref[ap:RT9]{RT9}) bounds both
+the first-return row sum and the occupation of $G$ before that return. Hence all entries of
+$M(q)$ are finite on $I$.
+
+Each path weight is log-affine in $q$ and is bounded on $I$ by the sum of its two endpoint
+weights. The finite endpoint sums just proved give dominated convergence, so all matrix
+entries are continuous. For each $n$, Hölder on the paths contributing to $\mathbf1^\mathsf T
+M(q)^n\mathbf1$ gives log-convexity of this sum. Taking $n$th roots and their limit proves
+that $\rho_M(q)$ is log-convex.
+
+\subsection*{Green finiteness is exactly matrix subcriticality}
+
+Let $c_i(q)$ be the weighted occupation of $G$ between departure from $S_i$ and the next
+entrance in $\mathcal A$. It is finite by (\hyperref[ap:RT9]{RT9}), and $c_1(q)\ge w_q(0)>0$,
+since bit zero sends $S_1$ directly to $G$. If $\rho_M(q)<1$, the full folded occupation from
+the stopping set is
+\begin{equation}
+u(q)=\sum_{n\ge0}M(q)^n c(q)=(I-M(q))^{-1}c(q)<\infty.
+\tag{RT10}\label{ap:RT10}
+\end{equation}
+First entrance from an arbitrary state gives $U_q^{\rm fold}(s)=v_q(s)+\xi_q(s,\cdot)u(q)$, and
+therefore
+\begin{equation}
+U_q(d,z)\le
+700000(1+\|u(q)\|_\infty)H_q(d)
+\tag{RT11}\label{ap:RT11}
+\end{equation}
+for the original target $G$ on the full lattice. The unfolded extension of the folded
+occupation counts $G$ and a positive weighted copy of $\iota G$, so it dominates the original
+occupation.
+
+The entrance estimate also holds uniformly over $I$. Indeed $3^{2(q-1)}2^{-q}<7$ throughout
+this interval, as certified by $3^{34}<7^{10}2^{27}$, and $2^{1-q/2}\le2^{-1/3}<4/5$. The
+entrance bound \eqref{ap:CE6} consequently gives
+\[
+\int H_q\,d\omega_{q/2}\le26358080.
+\]
+Thus (\hyperref[ap:CE6]{CE6}) and (\hyperref[ap:RT11]{RT11}) prove $G_{q/2}(\sigma)<\infty$.
+This is the arrival estimate that return subcriticality alone lacked.
+
+Conversely suppose $\rho_M(q)\ge1$. The irreducible full matrix $K(q)$ has the same spectral
+radius. Its repeated return mass at $S_1$ is infinite. One way to see this is to conjugate by
+a positive Perron vector and divide by $\rho_M(q)$: the resulting finite irreducible matrix is
+stochastic and recurrent, while the removed factor $\rho_M(q)^n$ is at least one. The edge
+$S_1\xrightarrow{0}G$ then gives $U_q(S_1)=\infty$. The actual source measure has an atom of
+mass at least $w_q(1)$ at $S_1$: take $S=2,b=0$ in Section~\ref{sec:ap10}, whose first-bit endpoint is $S_1$
+inside the entrance region. Hence $G_{q/2}(\sigma)\ge1+w_q(1)U_q(S_1)=\infty$. This proves the
+first equivalence in (\hyperref[ap:RT2]{RT2}), including divergence when $\rho_M(q)=1$.
+
+\subsection*{Locate the crossing and recover the density threshold}
+
+At $q_0=8/3$, the existing full-occupation certificate implies $\rho_M(q_0)<1$ by the
+preceding equivalence. At $q_1=27/10$, (\hyperref[ap:JR7]{JR7}) supplies an original
+first-return family to $S_1$ of weight greater than one. If $\rho_M(q_1)\le1$, conjugating
+$K(q_1)$ by its positive Perron vector would make it substochastic. Its first-return mass at
+$S_1$ would then be at most one, with the conjugating factors canceling at the endpoints.
+Every original first return decomposes uniquely into successive first entrances in $\mathcal
+A^\pm$, so this contradicts (\hyperref[ap:JR7]{JR7}). Thus $\rho_M(q_1)>1$.
+
+Continuity and log-convexity give a unique crossing $q_*$ in the open interval. In particular,
+once $\log\rho_M$ rises from its negative value at $q_0$ to zero, convexity forces it to be
+strictly positive afterwards. This proves (\hyperref[ap:RT1]{RT1}) and the second equivalence
+in (\hyperref[ap:RT2]{RT2}).
+
+It remains to prove that supercriticality obstructs density moments, not just the Green
+series. If $\rho_M(q)>1$, truncate the entries of $K(q)$ to first-return paths of binary
+length at most $T$. For a sufficiently large finite $T$, the resulting irreducible matrix
+$K_T$ still has spectral radius greater than one. Conjugating by its positive Perron vector
+and normalizing gives an auxiliary finite irreducible Markov chain. At its first return to
+$S_1$, the original matrix weight is multiplied by $\rho(K_T)^\tau>1$. Its total first-return
+weight therefore exceeds one. A finite collection of these macro-paths already has weight
+greater than one.
+
+Expand the selected edges back into their finite binary paths. First entrances in $\mathcal
+A^\pm$ have a unique decomposition, so there is no duplication of a binary path. Each
+concatenation is a first return to $S_1$. This gives precisely the finite family required by
+(\hyperref[ap:JR6]{JR6}), which then proves $D_\sigma\notin L^q$. The auxiliary Markov chain is
+used only for this finite matrix argument; no change of the actual parity law is assumed.
+
+For $s<q_*$, choose $q\in I$ with $s<q<q_*$ whenever $s\ge8/3$; smaller $s$ were already
+covered by Section~\ref{sec:ap10}. Green finiteness at this $q$, the crossing covers and the uniform
+original-law stopped moments prove the first line of (\hyperref[ap:RT3]{RT3}). For
+$q_*<s\le27/10$ apply the preceding return argument at $q=s$; larger $s$ follow on probability
+Haar measure. This completes (\hyperref[ap:RT3]{RT3}).
+
+\subsection*{Why mark the second state?}
+
+At $q=27/10$ a finite family of first returns to $S_2$ avoiding both
+$S_1$ and $\iota S_1$ has weight at least
+\begin{equation}
+\frac{79286862825863345441856598201}
+     {79228162514264337593543950336}>1.00074.
+\tag{RT12}\label{ap:RT12}
+\end{equation}
+The certificate retains 10,164 states with $|d|\le8$ and integer coordinate
+$j=3^{\max(0,-d)}z$ of magnitude at most 1000, and returns through time 600. It uses the exact
+downward-rounded weights of Section~\ref{sec:ap7}. Omitted states and later returns only lower the sum.
+From $S_2$ the word $000111$ of weight $w>0$ first hits $\{S_1,\iota S_1\}$
+at $\iota S_1$ without revisiting $S_2$. Prepending $k$ such returns
+gives first-hit paths of total weight at least $w(1.00074)^k$.
+Visits to $S_2$ determine the cuts and $k$ uniquely. Summing over $k$
+rules out a uniform first-hit bound on $[8/3,27/10]$ with only the
+first pair marked.
+
+\subsection*{Verification of the matrix bounds}
+
+Run \nolinkurl{verify-collision-return-threshold.py} with \nolinkurl{--audit}. The default check
+uses integer and rational arithmetic only, including the independent check of the earlier
+$8/3$ witness used in (\hyperref[ap:RT8]{RT8}). The \nolinkurl{--rebuild} option uses monotone
+integer iteration. NumPy, if present, accelerates integer operations with a checked overflow
+bound; \nolinkurl{--scalar} uses the same iteration in ordinary Python. The first three
+accelerated sweeps are compared exactly with scalar sweeps, and every final inequality is
+checked with Python integers. The reconstruction takes 5,382 sweeps. Construction choices and
+iteration counts are not proof assumptions.
+
+The checker (\nolinkurl{verify-collision-return-threshold.py}) verifies 129,600 profile rows,
+19,594 drift rows and two boundary rows, 13,121 interfaces, 65,068 exterior profile cells and
+9,840 exterior finite states. Separate rational formulas check 39,192 finite transitions and
+990 sampled rescaled maps, including exponent 100. The direct lattice audit checks 57,559
+states. At rational exponents $q=2,3$, it checks 60 exact finite-horizon renewal convolutions,
+336 reflected-kernel identities and 56 reflected reward identities through time 14, as well as
+the displayed communication paths. These are finite regressions; the stopping, interpolation,
+Perron and density-transfer arguments above provide the all-depth theorem.
+
+The witness hash is
+{\scriptsize\texttt{99b267a3ebe4f5bf69ee4a3fe43c5de8fe4e7b3f77a9e4af44e1377b694da862}}.
+
+There is already an explicit, though coarse, remainder. Let $M^{\le N}(q)$ retain first
+returns of binary length at most $N$. The smallest checked numerator margin for the earlier
+witness is 83; its denominator is $10^6 2^{40}$ and $B_{8/3}\le7/5$. The witness has every
+nonboundary numerator margin above $10^6$, denominator $10^6 2^{32}$ and $B_{27/10}\le7$. Together
+with the strict exterior ratios, these comparisons give $Q_{q_i}B_{q_i}\le\eta B_{q_i}$ for the
+operator killed on $\mathcal A$, where $\eta=1-2^{-55}$. Hölder interpolates this same
+inequality throughout $I$. At the absorbing state both sides are zero. Using $\xi_q\le
+B_q/\delta$ and taking the first step from $S_i$ gives
+\begin{equation}
+\boxed{\quad
+0\le\sum_j\bigl(M_{ij}(q)-M^{\le N}_{ij}(q)\bigr)
+\le1400000(1-2^{-55})^{N-1}
+\quad(q\in I,\ N\ge1).
+\quad}
+\tag{RT13}\label{ap:RT13}
+\end{equation}
+Each bit weight is below one on $I$, accounting for the factor two. Thus the matrix can be
+enclosed by finite return sums with a proved remainder; the displayed rate is far too slow for
+a practical computation.
+
+\subsection{The crossing interval and the excursion tail}\label{sec:ap15}
+A hitting potential tailored to the stopping set improves the unfinished-excursion estimate
+enough to certify
+\begin{equation}
+\boxed{\qquad \frac{26933}{10000}<q_*<\frac{3367}{1250},
+\qquad\text{that is }2.6933<q_*<2.6936.\qquad}
+\tag{TB1}\label{ap:TB1}
+\end{equation}
+Consequently $D_\sigma\in L^{2.6933}$, with the uniform finite-depth bound of
+(\hyperref[ap:RT3]{RT3}), while $D_\sigma\notin L^{2.6936}$. The bracket is certified by exact
+upper and lower bounds for the \textbf{complete} return matrix at its two endpoints. Escaping
+paths in the upper calculation are charged their entire possible future return.
+
+Let $q_-=26933/10000$, $q_+=3367/1250$ and $J=[q_-,q_+]$. The same construction proves,
+uniformly for $q\in J$,
+\begin{equation}
+\boxed{\quad
+0\le\sum_j\bigl(M_{ij}(q)-M_{ij}^{\le N}(q)\bigr)
+\le20\left(\frac{999}{1000}\right)^{N-1}
+\qquad(N\ge1).
+\quad}
+\tag{TB2}\label{ap:TB2}
+\end{equation}
+At $N=20000$ this is less than $1/20000000$. Unlike (\hyperref[ap:RT13]{RT13}), this rate is
+useful at finite horizons. It is asserted on $J$, not on the whole interval $[8/3,27/10]$.
+
+\subsection*{A hitting potential with a substantial boundary value}
+
+Use the folded geometry of Section~\ref{sec:ap14} with $\mathcal A=\{(1,-2),(2,-8)\}$. The file
+\nolinkurl{collision-threshold-bracket.json} specifies a function $B_{\rm hit}$ with
+\begin{equation}
+\begin{gathered}
+0\le B_{\rm hit}\le5,\qquad B_{\rm hit}(S_1)=B_{\rm hit}(S_2)=\tfrac12,\qquad B_{\rm hit}(0,0)=0,\\
+B_{\rm hit}\ge\widehat{\mathcal T}B_{\rm hit}\quad\text{off }\mathcal A,
+\qquad
+\widehat w(0)=\frac{154765}{10^6},\quad
+\widehat w(1)=\frac{994564}{10^6}.
+\end{gathered}
+\tag{TB3}\label{ap:TB3}
+\end{equation}
+As before, a folded bit-one edge leaving exponent zero uses $\widehat w(0)$. The potential is
+even in the translation at exponent zero. It has 129,600 profile cells and 19,596 finite
+states, with denominator $2^{32}$; the exterior is $P_{\rm ext}(x)=1/(1+|x|)$. The profile starts at
+exponent five, and the interval images are (\hyperref[ap:RT7]{RT7}). All 13,121 interface
+comparisons and the bound $B_{\rm hit}\le P_{\rm ext}$ on $|x|\ge121/3$ are checked exactly. The analytic exterior
+ratios are
+\[
+2\widehat w(0)+\frac{41}{61}\widehat w(1)
+=\frac{29829227}{30500000}<1,
+\qquad4\widehat w(0)<1.
+\]
+Thus the same interval, interface and exterior argument as in~\cite[proof of Proposition~S.4]{Energy} proves
+(\hyperref[ap:TB3]{TB3}) for every exponent and translation.
+
+Set $\eta=999/1000$. Exact integer-power comparisons certify
+\[
+w_{q_-}(0)<\eta\widehat w(0),\qquad
+w_{q_+}(1)<\eta\widehat w(1).
+\]
+The bit-zero weight decreases with $q$, and the bit-one weight increases. Therefore throughout
+$J$,
+\begin{equation}
+\mathcal T_q^{\mathrm{fold}}B_{\rm hit}\le\eta B_{\rm hit}
+\quad\text{off }\mathcal A.
+\tag{TB4}\label{ap:TB4}
+\end{equation}
+No drift inequality is imposed at the two stopping states. In particular, this is consistent
+with full-chain supercriticality at $q_+$.
+
+Let $\xi_q$ be the weighted first-hit mass of $\mathcal A$, with value one there, and let $Q_q$
+be the operator killed on that set. Stopping (\hyperref[ap:TB4]{TB4}), or just iterating its
+non-strict version, gives $\xi_q\le2B_{\rm hit}\le10$. Also $Q_q^nB_{\rm hit}\le\eta^nB_{\rm hit}$ off the stopping set. A
+return after time $N$ starts with one step from $S_i$, remains outside $\mathcal A$ for the
+next $N-1$ steps, and then has remaining first-hit mass at most $2B_{\rm hit}$. Both bit weights are
+below one, so the first step costs at most $2\cdot2\cdot5=20$. This proves
+(\hyperref[ap:TB2]{TB2}), including paths with arbitrarily large later states. The numerical
+tail statement is the integer comparison $20\cdot20000000\cdot999^{19999}<1000^{19999}$.
+
+The larger boundary value is useful: Section~\ref{sec:ap14}'s potential was normalized for occupation of $G$
+with a $10^{-5}$ source. Dividing that function by its tiny stopping-set value produced a very
+loose first-hit bound. Here the source at $G$ is unnecessary; the certificate is built
+directly for hitting $\mathcal A$.
+
+\subsection*{Finite calculations with all later returns accounted for}
+
+Start the folded graph from $S_1,S_2$, stopping every positive-time arrival in $\mathcal A$.
+The absorbing state contributes zero. Retain states with $d\le d_{\max}$ and $|z|\le z_{\max}$, and
+distinguish edges inside the retained graph, into $S_j$, and leaving the graph. For the upper
+bound use $(d_{\max},z_{\max})=(12,10000)$; for the lower bound use $(10,3000)$. These graphs contain
+respectively 62,953 and 17,586 states, including the two initial rows.
+
+At $q_-$ use the rational upper weights
+\[
+(\alpha_+,\beta_+)=\frac1{10^8}(15460941,99344845).
+\]
+For each destination $S_j$, the stored nonnegative upper function $u_j$ satisfies, at every
+retained row,
+\begin{equation}
+u_j(s)\ge
+\sum_{s\to t\text{ inside}}\widehat w_+(s,t)u_j(t)
++\sum_{s\to S_j}\widehat w_+(s,S_j)
++\sum_{s\to t\text{ outside}}\widehat w_+(s,t)\,2B_{\rm hit}(t).
+\tag{TB5}\label{ap:TB5}
+\end{equation}
+All boundary values are rounded upward. The last term bounds the entire future first hit from
+each exit, including any number of subsequent exits and returns. Splitting an actual return at
+its first exit and iterating (\hyperref[ap:TB5]{TB5}) consequently gives $M_{ij}(q_-)\le
+u_j(S_i)$. This comparison does not omit paths after leaving the graph or truncate their
+duration.
+
+At $q_+$ use the rational lower weights
+\[
+(\alpha_-,\beta_-)=\frac1{10^8}(15457725,99356929).
+\]
+The stored nonnegative lower functions $\ell_j$ satisfy the reverse inequality with no exit
+term. This is a valid lower bound, even though the finite graph is summed over all durations.
+Indeed its internal transition matrix has no incoming edges to the two initial rows, and its
+remaining restriction contracts the positive function $B_{\rm hit}$ by at most $\eta$. Its spectral
+radius is therefore below one. Multiplication by the nonnegative inverse of $I-Q_-$ proves
+that $\ell_j$ is below the finite-domain first-return sum, which is below $M_{ij}(q_+)$. A
+subsolution without this spectral check would not suffice.
+
+All endpoint weight comparisons are exact: for $q=a/b$, $w_q(e)^b=3^{e(a-b)}/2^a$, so integer
+powers compare each rational rounding with the actual weight. The resulting one-sided matrix
+bounds are
+\begin{equation}
+\begin{aligned}
+M(q_-)&\le U=\frac1{2^{32}}
+\begin{pmatrix}
+4275435244&2610096\\
+63908923&4286209960
+\end{pmatrix},\\
+M(q_+)&\ge L=\frac1{2^{32}}
+\begin{pmatrix}
+4275922439&2575930\\
+63690903&4286480727
+\end{pmatrix}.
+\end{aligned}
+\tag{TB6}\label{ap:TB6}
+\end{equation}
+For the same positive vector $v=(5,37)^{\mathsf T}$,
+\[
+\begin{aligned}
+2^{32}(v-Uv)&=(1086708,4476817)^{\mathsf T}>0,\\
+2^{32}(Lv-v)&=(85125,4451462)^{\mathsf T}>0.
+\end{aligned}
+\]
+Thus
+\begin{equation}
+\rho_M(q_-)\le\frac{158909313135}{158913789952}<1,
+\qquad
+\rho_M(q_+)\ge\frac{4294984321}{4294967296}>1.
+\tag{TB7}\label{ap:TB7}
+\end{equation}
+The unique-crossing theorem of Section~\ref{sec:ap14} proves (\hyperref[ap:TB1]{TB1}). These are bounds for
+the complete return matrix, obtained from an upper calculation with controlled exits and a
+lower calculation with discarded exits. The corresponding limits of finite killed graphs alone
+would supply only the lower side.
+
+\subsection*{The crossing is transversal, and the Green blow-up is inverse-linear}
+
+The faster tail also supplies an analytic consequence. Each length-$n$ path weight has the
+form $\exp(aq+b)$ with $|a|\le n\log2$. By (\hyperref[ap:TB2]{TB2}), its summed return
+contribution has a geometric tail. Hence every entry of $M(q)$ is analytic in a neighbourhood
+of each $q\in J$: multiplying length-$n$ contributions by $\exp(n\log2\,|\varepsilon|)$ is still
+summable for sufficiently small $|\varepsilon|$. The same argument applies to the unfolded matrix
+$K(q)$; its return tails differ by only the bounded terminal swap factors of
+(\hyperref[ap:RT5]{RT5}).
+
+The irreducible Perron eigenvalue is simple, so $\rho_M(q)$ is analytic near $q_*$. Convexity
+of $\log\rho_M$, (\hyperref[ap:TB7]{TB7}), and $q_*-q_-<3/10000$ give
+\begin{equation}
+\begin{aligned}
+\rho_M'(q_*)&\ge
+\frac{-\log\rho_M(q_-)}{q_*-q_-}
+>\frac{1-158909313135/158913789952}{3/10000}
+>\frac9{100}>0.
+\end{aligned}
+\tag{TB8}\label{ap:TB8}
+\end{equation}
+The last comparison is rational. Thus the crossing is transversal; in particular, the matrix
+resolvents have a simple Perron pole.
+
+For the actual Green series this yields the two-sided order estimate
+\begin{equation}
+\boxed{\qquad
+G_{q/2}(\sigma)\asymp\frac1{q_*-q}
+\qquad(q\uparrow q_*).
+\qquad}
+\tag{TB9}\label{ap:TB9}
+\end{equation}
+Here the constants are finite and strictly positive; they are not numerically enclosed. For
+the upper bound, use the uniform pre-return reward bound (\hyperref[ap:RT9]{RT9}), the
+resolvent (\hyperref[ap:RT10]{RT10}), and the uniform entrance estimate following
+(\hyperref[ap:RT11]{RT11}). The simple Perron pole bounds their product by a constant times
+$(q_*-q)^{-1}$. For the lower bound, every full-kernel return to $S_1$ can be followed by its
+bit-zero edge to $G$, and the source measure has an atom of mass at least $w_q(1)$ at $S_1$.
+Therefore
+\[
+G_{q/2}(\sigma)\ge
+1+w_q(1)w_q(0)\bigl((I-K(q))^{-1}\bigr)_{11}.
+\]
+Irreducibility makes the diagonal Perron residue positive. Together with
+(\hyperref[ap:TB8]{TB8}), this proves the lower bound in (\hyperref[ap:TB9]{TB9}). No value
+for a Green residue, density tail coefficient or collision slope is certified. In particular
+(\hyperref[ap:TB9]{TB9}) does not decide whether $D_\sigma\in L^{q_*}$.
+
+\subsection*{Verification of the bracket}
+
+Run \nolinkurl{verify-collision-threshold-bracket.py} with \nolinkurl{--audit}. The checker uses
+integer and rational arithmetic for every certificate decision. It verifies the 129,600
+profile and 19,596 finite-state rows, their interfaces and analytic-tail prerequisites, and
+all 161,078 transitions of the two return calculations. The separate direct audit checks
+57,559 lattice states, including exponent 100, and compares those 161,078 transitions with the
+rational coupling. The finite checks support the all-state extension, stopping comparison,
+analyticity and Perron arguments above; they do not replace them.
+
+\nolinkurl{--rebuild} uses monotone integer iteration with NumPy acceleration. The potential,
+upper and lower calculations take respectively 3,896, 3,137 and 3,146 sweeps. Overflow bounds
+are checked before each accelerated sweep; the first three sweeps of each calculation also
+agree exactly with scalar Python arithmetic. Final inequalities are all rechecked with Python
+integers. No floating-point input is used in the shipped construction or verification. The
+witness hash is
+{\scriptsize\texttt{f6ba9d6ba30b187c3b47fa2ecb13fee6d7942cf50f9c849abde9bbfd599bec68}}.
+
+\section{Critical divergence and two return laws}\label{sec:law}
+\subsection{Divergence of the critical moment}\label{sec:ap16}
+We now resolve the endpoint left open in Section~\ref{sec:crossing}.
+\begin{equation}
+\boxed{\quad
+\int D_\sigma^{q_*}\,d\lambda=\infty,
+\qquad
+\lim_{n\to\infty}\int\min(h_n,h_n\circ\sigma)^{q_*}\,d\lambda=\infty.
+\quad}
+\tag{CM1}\label{ap:CM1}
+\end{equation}
+Together with (\hyperref[ap:RT3]{RT3}), this gives the exact strong-moment range
+\begin{equation}
+\boxed{\quad
+D_\sigma\in L^s
+\quad\Longleftrightarrow\quad
+\sup_n\|\min(h_n,h_n\circ\sigma)\|_s<\infty
+\quad\Longleftrightarrow\quad 0<s<q_*,
+\qquad 2.6933<q_*<2.6936.
+\quad}
+\tag{CM2}\label{ap:CM2}
+\end{equation}
+Here the equivalences are stated for $s>0$. The proof does not deduce the endpoint from Green
+divergence alone. It shows that finite integrability would force the critical return mass to
+vanish at large binary times, contradicting the finite-matrix Perron pole in the time
+variable.
+
+\subsection*{Copies can be compared at fixed binary depth}
+
+The gap recursion has an exact binary form. Put
+\[
+b_0(x)=x/2,\qquad b_1(x)=(3x+1)/2.
+\]
+Write $\nu_X=h\,d\lambda$. Since $\gamma_j=b_0^{j-1}\circ b_1$, splitting the gap law after its
+first bit gives the stationary measure identity
+$\nu_X=\tfrac12(b_0)_*\nu_X+\tfrac12(b_1)_*\nu_X$. In densities,
+\begin{equation}
+h(y)=\tfrac12h(2y)
++\tfrac32h((2y-1)/3)\mathbf1_{\{y\in2+3\mathbb Z_3\}}.
+\tag{CM3}\label{ap:CM3}
+\end{equation}
+The second term is zero off its indicated ball. Iterating (\hyperref[ap:CM3]{CM3}) $H$ times
+is an exact stationary expansion over all binary words of length $H$. No positive-gap word
+length is being mixed in this step.
+
+For a word $\mathbf e=(e_0,\ldots,e_{H-1})$, write
+\[
+b_{\mathbf e}=b_{e_{H-1}}\circ\cdots\circ b_{e_0},\qquad
+n(\mathbf e)=\sum_i e_i,\qquad
+c(\mathbf e)=3^{n(\mathbf e)}2^{-H}.
+\]
+Its stationary density coefficient is $c(\mathbf e)$, and its image ball has Haar measure
+$3^{-n(\mathbf e)}$.
+
+Retain $S_1=(1,-2)$ and $R(x)=3x+2$ from Section~\ref{sec:ap7}. For a carry state $s=(d,z)$ put
+$R_s(x)=3^dx-z$. The update (\hyperref[ap:JR4]{JR4}) gives the one-step identity
+\[
+R_{s'}\circ b_e=b_f\circ R_s.
+\]
+Thus an actual, unfolded binary return from $S_1$ to $S_1$ pairs $\mathbf e$ with a partner
+word $\mathbf f$ such that $Rb_{\mathbf e}=b_{\mathbf f}R$ and $n(\mathbf e)=n(\mathbf f)$.
+The partner map is injective at every fixed $H$: applying the same deterministic coupling from
+the swapped initial state recovers $\mathbf e$ from $\mathbf f$. Consequently both lists
+consist of distinct stationary branches. An initial zero is allowed in
+(\hyperref[ap:CM3]{CM3}), unlike the positive-gap representation used in Section~\ref{sec:ap7}.
+
+Let $\mathscr R_H$ be all these unfolded returns of binary length $H$, and put
+\[
+A_H(q)=\sum_{\mathbf e\in\mathscr R_H}
+3^{-n(\mathbf e)}c(\mathbf e)^q,
+\qquad A_0(q)=1.
+\]
+For any subfamily $\mathscr F\subset\mathscr R_H$ let $E_{\mathscr F}=\bigcup_{\mathbf
+e\in\mathscr F}b_{\mathbf e}\mathbb Z_3$. The two depth-$H$ stationary expansions and the
+matching of branches give the localized inequality
+\begin{equation}
+\begin{gathered}
+D_R(y)\ge\sum_{\mathbf e\in\mathscr F}
+c(\mathbf e)D_R(b_{\mathbf e}^{-1}y)
+\mathbf1_{b_{\mathbf e}\mathbb Z_3}(y),\\
+\int_{E_{\mathscr F}}D_R^q\,d\lambda
+\ge I_q\sum_{\mathbf e\in\mathscr F}
+3^{-n(\mathbf e)}c(\mathbf e)^q,
+\qquad I_q=\int D_R^q\,d\lambda,
+\quad q\ge1.
+\end{gathered}
+\tag{CM4}\label{ap:CM4}
+\end{equation}
+For the first line use $\min(\sum a_i,\sum b_i)\ge\sum\min(a_i,b_i)$, discarding the unused
+parts of right branches. For the second, use superadditivity of the nonnegative $q$th power
+and the Haar Jacobian of each branch. Image balls may overlap; no disjointness assertion is
+needed. The comparison always uses a single binary depth $H$ in both stationary expansions,
+not a variable-time prefix code.
+
+\subsection*{Low-amplitude critical returns have exponentially small weight}
+
+Let $q_-=26933/10000$, $\eta=999/1000$, and fix
+\[
+a=1+10^{-10},\qquad \beta=1+10^{-7},\qquad
+\theta=99999/100000.
+\]
+Write $M_q(z)$ and $K_q(z)$ for the folded and unfolded first-return matrices, with an
+additional factor $z^H$ on every length-$H$ path. Thus $M_q(1)=M(q)$ and $K_q(1)=K(q)$. The
+tail (\hyperref[ap:TB2]{TB2}) makes these matrices finite for $z\eta<1$.
+
+For each row, Abel summation of the tail gives
+\[
+\sum_j\bigl(M_{q_-}(a)-M(q_-)\bigr)_{ij}
+\le E:=20(a-1)\left(1+\frac{a}{1-a\eta}\right)
+=\frac{10010000000001}{4999999500500000000}.
+\]
+The time-zero tail, namely the whole first-return row sum, is at most 20 because $\xi_q\le10$
+and there are two outgoing bit weights below one. This supplies the first term in the
+displayed tail sum. With the exact upper matrix $U$ of (\hyperref[ap:TB6]{TB6}) and
+$v=(5,37)^{\mathsf T}$, rational arithmetic verifies
+\[
+M_{q_-}(a)v\le Uv+37E\mathbf1<\theta v.
+\]
+The swap identity (\hyperref[ap:RT5]{RT5}) also holds with the time factor, so $K_{q_-}(a)$
+contracts the positive vector $(v,D_{\rm swap}^{-1}v)$ by at most $\theta$, with $D_{\rm swap}$ evaluated at $q_-$.
+Every return to $S_1$ decomposes uniquely at its visits to the four-state stopping set. The
+diagonal resolvent therefore gives
+\begin{equation}
+\boxed{\quad
+\sum_{H\ge0}a^H A_H(q_-)
+=\bigl((I-K_{q_-}(a))^{-1}\bigr)_{11}
+\le\frac1{1-\theta}=100000.
+\quad}
+\tag{CM5}\label{ap:CM5}
+\end{equation}
+In particular $A_H(q_-)\le100000a^{-H}$ for every $H$.
+
+Put $\varepsilon=q_*-q_-$, so $0<\varepsilon<3/10000$. The exact integer comparison
+$\beta^6<a^{10000}$ implies $\beta^\varepsilon<a^{1/2}$. On returns with $c(\mathbf
+e)<\beta^H$, the ratio between their weights at $q_*$ and $q_-$ is $c(\mathbf e)^\varepsilon$.
+Consequently
+\begin{equation}
+\boxed{\quad
+A_H^{\mathrm{low}}(q_*):=
+\sum_{\substack{\mathbf e\in\mathscr R_H\\c(\mathbf e)<\beta^H}}
+3^{-n(\mathbf e)}c(\mathbf e)^{q_*}
+\le100000a^{-H/2}\longrightarrow0.
+\quad}
+\tag{CM6}\label{ap:CM6}
+\end{equation}
+This is an estimate for the actual return weights. It does not use a changed-bias density or a
+mixing theorem for one.
+
+\subsection*{Finite integrability would force all critical return mass to vanish}
+
+Suppose $0<I_{q_*}<\infty$. Positivity follows from positivity of $h$ almost everywhere on the
+units and the fact that $R$ maps into the unit ball $2+3\mathbb Z_3$. Taking all returns in
+(\hyperref[ap:CM4]{CM4}) gives $A_H(q_*)\le1$.
+
+Let $\mathscr F_H$ be the remaining returns, with $c(\mathbf e)\ge\beta^H$, and let $E_H$ be
+the union of their image balls. Write their total critical weight as
+$A_H^{\mathrm{high}}(q_*)$. Then
+\begin{equation}
+\begin{aligned}
+\lambda(E_H)
+&\le\sum_{\mathbf e\in\mathscr F_H}3^{-n(\mathbf e)}
+\le\beta^{-q_*H}A_H^{\mathrm{high}}(q_*)
+\le\beta^{-q_*H}\longrightarrow0,\\
+I_{q_*}A_H^{\mathrm{high}}(q_*)
+&\le\int_{E_H}D_R^{q_*}\,d\lambda\longrightarrow0.
+\end{aligned}
+\tag{CM7}\label{ap:CM7}
+\end{equation}
+The last limit is absolute continuity of the integral of an $L^1$ function. The sets need not
+be nested. Since $I_{q_*}>0$, (\hyperref[ap:CM6]{CM6})--(\hyperref[ap:CM7]{CM7}) would imply
+\begin{equation}
+\boxed{\quad A_H(q_*)\longrightarrow0.\quad}
+\tag{CM8}\label{ap:CM8}
+\end{equation}
+
+\subsection*{The critical return resolvent has a positive Abelian limit}
+
+Set $\mathcal K(z)=K_{q_*}(z)$. The geometric tail (\hyperref[ap:TB2]{TB2}), together with the
+bounded terminal swap factors, makes every entry analytic in a neighbourhood of $z=1$. Its
+value at one is irreducible and has Perron eigenvalue one. For $0\le z<1$, every first return
+has length at least one, so $\mathcal K(z)\le z\mathcal K(1)$ and $\rho(\mathcal K(z))\le
+z<1$. Unique decomposition at the four-state stopping set gives
+\begin{equation}
+\mathcal A(z):=\sum_{H\ge0}A_H(q_*)z^H
+=\bigl((I-\mathcal K(z))^{-1}\bigr)_{11}.
+\tag{CM9}\label{ap:CM9}
+\end{equation}
+
+Let $u,\ell>0$ be right and left Perron vectors of $\mathcal K(1)$, normalized by
+$\ell^{\mathsf T}u=1$. Since all return lengths are positive, $\mathcal K'(1)\ge\mathcal
+K(1)$, and therefore
+\[
+\mu_{\rm len}:=\ell^{\mathsf T}\mathcal K'(1)u\ge1,
+\qquad \mu_{\rm len}<\infty.
+\]
+Analytic perturbation of the simple Perron eigenvalue, or the corresponding resolvent
+expansion, now gives
+\begin{equation}
+\boxed{\quad
+\lim_{z\uparrow1}(1-z)\mathcal A(z)
+=\frac{\ell_1u_1}{\mu_{\rm len}}>0.
+\quad}
+\tag{CM10}\label{ap:CM10}
+\end{equation}
+This derivative is with respect to the time variable $z$, not the exponent $q$. No pointwise
+renewal limit or aperiodicity argument is needed.
+
+But (\hyperref[ap:CM8]{CM8}), with $0\le A_H(q_*)\le1$, makes the limit in
+(\hyperref[ap:CM10]{CM10}) zero: split the normalized geometric sum at a fixed $H_0$, let
+$z\uparrow1$ on the finite initial part, and bound the remainder by
+$\sup_{H>H_0}A_H(q_*)\to0$. This contradiction proves $I_{q_*}=\infty$.
+
+Finally $\sigma \gamma_2=\gamma_2R$ and the branch inequality used in Section~\ref{sec:ap7} give
+$D_\sigma(\gamma_2x)\ge(3/4)D_R(x)$. Changing variables proves the first claim in
+(\hyperref[ap:CM1]{CM1}). Since $h_n\to h$ almost everywhere and $\sigma$ is nonsingular, the
+finite-depth minima converge to $D_\sigma$ almost everywhere. Fatou's lemma proves the second
+claim in (\hyperref[ap:CM1]{CM1}). The already proved subcritical bounds and monotonicity of
+moments on probability Haar measure complete (\hyperref[ap:CM2]{CM2}).
+
+\subsection{The chronological binary return law}\label{sec:ap17}
+Keep $S_1$, $R(x)=3x+2$ and the chronological binary compositions of Section~\ref{sec:ap16}. Let $\mathscr P$
+consist of all actual first returns to $S_1$ at positive binary time, allowing every
+intermediate carry state. For $w\in\mathscr P$ write
+\[
+H=|w|,\quad n=\#1(w),\quad b_w(x)=Y+cx,
+\quad c=3^n2^{-H},\quad X=\log c,\quad Z=Y/c.
+\]
+All these real offsets are nonnegative. The critical weights define a probability law
+\begin{equation}
+\boxed{\quad \mathbb Q_{\rm bin}(w)=3^{-n}c^{q_*},\qquad
+\sum_{w\in\mathscr P}\mathbb Q_{\rm bin}(w)=1,\qquad
+\mathbb E_{\mathbb Q_{\rm bin}}e^{\delta_0H}<\infty
+\text{ for some }\delta_0>0.\quad}
+\tag{CT3}\label{ap:CT3}
+\end{equation}
+
+Here is why no return or exponent cutoff is hidden in (\hyperref[ap:CT3]{CT3}). For the
+four-state kernel $\mathcal K(z)=K_{q_*}(z)$, take its positive right Perron vector $u$ at
+$z=1$. The matrix $\Pi_{ij}=\mathcal K_{ij}(1)u_j/u_i$ is finite, irreducible and stochastic.
+Its first return to state 1 is almost surely finite; the Perron factors telescope to one on
+each complete return. This proves normalization. With $B=\{2,3,4\}$, the generating function
+of the binary lengths of these first returns is
+\begin{equation}
+\mathcal R(z)=\mathcal K_{11}(z)+
+\mathcal K_{1B}(z)(I-\mathcal K_{BB}(z))^{-1}\mathcal K_{B1}(z).
+\tag{CT4}\label{ap:CT4}
+\end{equation}
+The proper principal submatrix has spectral radius below one at $z=1$. Section~\ref{sec:ap15} makes every
+entry analytic beyond $z=1$; continuity keeps the submatrix subcritical on a small interval
+beyond one. Its nonnegative path expansion then proves the exponential moment in
+(\hyperref[ap:CT3]{CT3}). In particular $X$ and $H$ have finite moments of every order.
+
+The reciprocal amplification has a useful strict contraction:
+\begin{equation}
+\kappa_{\rm bin}:=\mathbb E e^{-X}
+=\sum_{w\in\mathscr P}3^{-n}c^{q_*-1}
+\le\kappa_0:=w_{q_*-1}(0)+w_{q_*-1}(1)
+<\frac{243}{250}<1.
+\tag{CT5}\label{ap:CT5}
+\end{equation}
+Indeed the first-return words are prefix-free in chronological binary time. Normalize the two
+bit weights by their sum $\kappa_0<1$; the resulting stopping cylinders have total probability
+at most one, and $\kappa_0^H\le\kappa_0$ since $H\ge1$. The endpoint weight enclosures of
+Section~\ref{sec:ap15} verify, using exact arithmetic,
+\[
+\kappa_0<2\frac{15460941}{10^8}
++\frac23\frac{99356930}{10^8}
+=\frac{145739753}{150000000}<\frac{243}{250}.
+\]
+Jensen gives the strictly positive drift $d:=\mathbb E X\ge-\log\kappa_{\rm bin}>0$. This is an
+auxiliary law on complete return blocks; no density mixing theorem for a changed bit or gap
+law is being asserted.
+
+\subsection{Stopped moments and the inverse-gap return law}\label{sec:ap18}
+For each fixed real $m>2$ we claim
+
+\begin{equation}
+\boxed{\quad
+4^{-m}(2/3)^{m-2}t^{m-2}
+\le M_m(t):=\int f_t^m\,d\lambda
+\le C_m t^{m-2},\qquad
+\sup_{n\ge0}\int G_{n,t}^m\,d\lambda\le4^m C_m t^{m-2}
+\quad(t\ge1).
+\quad}
+\tag{SE1}\label{ap:SE1}
+\end{equation}
+Here $G_{n,t}$ is the finite-depth surviving density, denoted $f_{n,t}$ in Section~\ref{sec:ap8}, and $f_t$
+is its limiting subdensity. Constants may depend on $m$; no uniform growth bound for $C_m$ is
+asserted. The proof uses \eqref{ap:BO1} to remove the loss $t^\epsilon$.
+
+\subsection*{The joint integrability gain removes the scalar power loss}
+
+Splitting at the first binary digit gives the stopped recursion
+\[
+f_t=A_t+B_t,\qquad
+A_t(y)=\tfrac12f_{2t}(2y),\qquad
+B_t(y)=\tfrac32\mathbf1_{y\equiv2\ (3)}f_{2t/3}((2y-1)/3).
+\]
+Set $f_t=0$ below one. Define the stationary branch minimum
+\[
+H(y)=\min\{\tfrac12h(2y),
+ \tfrac32\mathbf1_{y\equiv2\ (3)}h((2y-1)/3)\}.
+\]
+On $y=(1+3z)/2$ it lies between $D_\sigma(z)/2$ and $3D_\sigma(z)/2$, and is zero off that ball.
+Thus the proved joint $L^{5/2}$ theorem gives $H\in L^{5/2}$.
+
+For any real $m\ge3$, let $K_m(t)=\int[(A_t+B_t)^m-A_t^m-B_t^m]$. The elementary power
+inequality and Hölder give
+\begin{equation}
+0\le K_m(t)\le m\int H f_t^{m-1}
+\le m\|H\|_{5/2}
+ \left(\int f_t^{5(m-1)/3}\right)^{3/5}
+\le L_m t^{m-2-1/10}.
+\tag{SE4}\label{ap:SE4}
+\end{equation}
+For the last step use (\hyperref[ap:BO1]{BO1}) at exponent $5(m-1)/3$ with loss $1/6$:
+$(5(m-1)/3-2+1/6)(3/5)=m-2-1/10$. This invokes a fixed finite moment and a fixed loss for each
+$m$.
+
+The nonnegative first-gap defect is
+\[
+J_m(t)=M_m(t)-3^{m-1}\sum_{b\ge1}2^{-mb}M_m(t2^b/3).
+\]
+Binary memorylessness gives $J_m(t)=2^{-m}J_m(2t)+K_m(t)$ for $t\ge1$. By \eqref{ap:BO1} with $\epsilon=1/2$, $2^{-mN}J_m(2^Nt)\to0$. Iteration of this identity and (\hyperref[ap:SE4]{SE4})
+therefore imply
+\begin{equation}
+0\le J_m(t)\le D_m t^{m-2-\delta},\qquad
+\delta=1/10,\qquad
+D_m=\frac{L_m}{1-2^{-2-\delta}}\le\frac43L_m.
+\tag{SE5}\label{ap:SE5}
+\end{equation}
+
+Put $u_m(t)=t^{2-m}M_m(t)$, zero below one. The same critical gap law $\mathbb
+Q_2(b)=3\cdot4^{-b}$ appears for every $m$:
+\begin{equation}
+u_m(t)=\mathbb E_{\mathbb Q_2}u_m(t/c_b)+j_m(t),
+\quad c_b=3\cdot2^{-b},\quad 0\le j_m(t)\le D_m t^{-\delta}.
+\tag{SE6}\label{ap:SE6}
+\end{equation}
+Indeed the normalized diagonal coefficient is $3^{m-1}2^{-mb}c_b^{2-m}=3\cdot4^{-b}$.
+
+Here a bounded supersolution suffices. Let $v(t)=100D_m(2-t^{-\delta})$ for $t\ge1$, and zero
+otherwise. For $t\ge3/2$,
+\[
+v(t)-\mathbb E_{\mathbb Q_2}v(t/c_b)
+=100D_m(\Gamma_\delta-1)t^{-\delta},\qquad
+\Gamma_\delta=\mathbb E_{\mathbb Q_2}c_b^\delta.
+\]
+The drift satisfies $d_0=\tfrac13\log(27/16)\ge11/81$ by $\log x\ge1-1/x$. Jensen gives
+$\Gamma_\delta-1\ge\delta d_0\ge11/810>1/100$. For $1\le t<3/2$, the first gap is killed and
+the remaining $\mathbb Q_2$-mass is $1/4$; hence the same supersolution inequality holds,
+since $v(t)\ge100D_m$ and the average is at most $50D_m$.
+
+To remove the terminal term rigorously, iterate (\hyperref[ap:SE6]{SE6}) along $S_N=\sum_{i\le
+N}\log c_{b_i}$, killing when $te^{-S_N}<1$. Equation \eqref{ap:BO1} with $\epsilon=1/2$ gives
+$u_m(s)\le C s^{1/2}$. Thus the remaining expectation is at most $C t^{1/2}\gamma^N$, where
+$\gamma=\mathbb E_{\mathbb Q_2}c_b^{-1/2}<19/20$. It tends to zero. Consequently
+$M_m(t)\le200D_m t^{m-2}$.
+
+For $2<m<3$, use the already proved weak-$L^2$ constant $C_{\rm wk}=\sup_{x>0}x^2\lambda\{h>x\}<\infty$
+and split at $f_t=t$:
+\[
+M_m(t)\le\frac{mC_{\rm wk}}{m-2}t^{m-2}+t^{m-3}M_3(t).
+\]
+This proves the upper bound in (\hyperref[ap:SE1]{SE1}) for all $m>2$.
+
+The finite-depth bound needs no uniform mixed-level source argument. Let $q(s)$ be the
+probability that a fresh original-law path never exceeds amplification $s$. The martingale
+maximal inequality gives $q(s)\ge1-1/s$, and conditioning on a first gap at least two improves
+the endpoint to
+\[
+q(1)\ge\sum_{b\ge2}2^{-b}(1-c_b)=1/4.
+\]
+Every surviving prefix has remaining budget at least one, and all its extensions have the same
+residue modulo $3^n$. Therefore
+\[
+\tfrac14G_{n,t}\le\mathbb E[f_t\mid\mathcal F_n]\le G_{n,t}.
+\]
+Conditional Jensen proves the last assertion of (\hyperref[ap:SE1]{SE1}).
+
+\subsection*{The lower estimate}
+
+For $t\ge3/2$, stop the original gap words at their first crossing of $T=2t/3$. Under $\mathbb
+Q_2$ this prefix-free family has mass one, and its multipliers satisfy $T<c_w\le3T/2=t$. All
+preceding prefixes lie below $t$. Appending tails retained by $f_1$ consequently gives a valid
+stopped stationary expansion
+\[
+f_t(y)\ge\sum_w c_w f_1(g_w^{-1}y)\mathbf1_{g_w\mathbb Z_3}(y).
+\]
+Superadditivity of the $m$th power, the Haar Jacobian and $\mathbb Q_2(w)=3^{-|w|}c_w^2$ show
+\[
+M_m(t)\ge M_m(1)\mathbb E_{\mathbb Q_2}c_\tau^{m-2}
+\ge M_m(1)(2t/3)^{m-2}.
+\]
+Since $\int f_1=q(1)\ge1/4$, Jensen gives $M_m(1)\ge4^{-m}$. For $1\le t<3/2$, monotonicity
+$f_t\ge f_1$ supplies the same lower bound. This proves the first inequality of
+(\hyperref[ap:SE1]{SE1}). In particular $M_3(t)\ge t/96$.
+
+\subsection*{Complete returns at equal gap depth}
+
+Take the complete first-return probability law of (\hyperref[ap:CT3]{CT3}), and grade each
+block by its number $N(w)$ of ones, rather than binary length. Every nonempty return has
+$N(w)\ge1$: a zero-one-count return would have no partner ones either and could not return
+translation $-2$. Write $B(s,z)$ for the primitive binary return series
+with weights at exponent $s$ and a factor $z$ for each one. At $s=q_*$ put
+\[
+B(q_*,z)=\sum_{w\in\mathscr P}\mathbb Q_{\rm bin}(w)z^{N(w)},\qquad
+b=w_{q_*}(1),\qquad B_{\rm zero}(q_*,z)=B(q_*,z)-bz.
+\]
+Thus $B(q_*,1)=1$, $0<b<1$, and $B_{\rm zero}(q_*,z)$ consists of primitive returns starting with zero. The
+generating function of all binary returns, including the empty word, is $(1-B(q_*,z))^{-1}$ for
+$0\le z<1$.
+
+For the inverse-gap operator let
+\[
+V(z)=\sum_{n\ge0}z^n(\mathcal K_{p_*}^n)_{R,R},
+\qquad R(x)=3x+2.
+\]
+There is an exact bijection between its nonempty return paths and binary returns starting with
+one. A pair of positive-gap words of length $n$ returning to $R$ has equal total heights;
+their reversed one positions give the binary pair of Section~\ref{sec:ap7} with first bits both one.
+Conversely that binary pair gives a unique admissible inverse-gap path.
+Figure~\ref{fig:clocks} compares the two stopping rules for the pair
+in Section~\ref{sec:ap7}. The weight of a return of depth $n$ is
+$3^{-n}c^{2p_*}=3^{-n}c^{q_*}$. The first binary bit is the one-step return, after which an
+arbitrary binary return remains. Hence
+\[
+V(z)=1+\frac{bz}{1-B(q_*,z)}.
+\]
+Let $W(s,z)$ count first returns of the inverse-gap operator to $R$ with weights at exponent $s$ and $z$ marking
+positive-gap depth. Write $W(s)=W(s,1)$. The path decomposition gives $V=(1-W(q_*,z))^{-1}$, hence
+\begin{equation}
+\boxed{\quad W(q_*,z)=\frac{bz}{1-B_{\rm zero}(q_*,z)},\qquad W(q_*,1)=1.\quad}
+\tag{SE8}\label{ap:SE8}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\JEClocks
+\caption{\JEClocksCaption}\label{fig:clocks}
+\end{figure}
+
+These are identities of nonnegative path series. They do not sum variable-depth stationary
+density copies, so the reuse of marginal prefixes in Section~\ref{sec:ap22} causes no problem. The
+positive-gap/binary bijection in the reverse direction also follows from
+(\hyperref[ap:JR5]{JR5}): a proposed parity mismatch would introduce a factor two in a carry
+denominator that subsequent steps cannot remove, contradicting the final carry $(1,-2)$.
+Likewise, an inadmissible inverse-gap step introduces a factor three in its translation
+denominator; subsequent inverse-gap steps can only increase that denominator's power of three.
+The final dyadic translation therefore forces every intermediate gap congruence to be
+admissible.
+
+\section{First hits and two crossing barriers}\label{sec:covers}
+\subsection{First hits from the two affine arguments}\label{sec:ap19}
+Write $\mathcal L=\mathcal K_{p_*}$, $p_*=q_*/2$, and let $\mathscr S_o\subseteq\mathscr
+S_\sigma$ be the respective reachable state spaces, including their initial states. All edges
+have their actual positive weights from (\hyperref[ap:BO6]{BO6}); there is no gap or state
+cutoff. Define the weighted first-hit function
+\[
+g(o)=1,\qquad
+g(s)=\sum_{\pi:s\to o\text{ first hit}}w(\pi)\quad(s\ne o).
+\]
+Then
+\begin{equation}
+\boxed{\begin{gathered}
+0\le g(s)<\infty\quad(s\in\mathscr S_\sigma),\qquad
+\mathcal Lg=g,\\
+\varphi\ge0,\quad \varphi\text{ finite},\quad\mathcal L\varphi\le \varphi
+\quad\Longrightarrow\quad
+\varphi(s)=\varphi(o)g(s)\quad(s\in\mathscr S_o).
+\end{gathered}}
+\tag{CR1}\label{ap:CR1}
+\end{equation}
+The source-space identity proved below is $\mathscr S_\sigma=\{\sigma\}\sqcup\mathscr S_o$.
+Consequently the full cone of finite nonnegative supersolutions is exactly
+\[
+\varphi=Cg+a\mathbf1_{\{\sigma\}},\qquad C,a\ge0.
+\]
+The extra term is at the initial source alone.
+
+\subsection*{A direct path proof of rigidity}
+
+The complete positive-time first-return weight at $o$ is one by (\hyperref[ap:SE8]{SE8}). For
+$s\in\mathscr S_o\setminus\{o\}$, choose a positive-weight path from $o$ to $s$ with no
+internal visit to $o$; its weight is $a>0$. Appending the first-hit paths from $s$ to $o$
+gives first returns, so $ag(s)\le1$. Thus $g$ is finite on $\mathscr S_o$. First-step
+decomposition gives $\mathcal Lg=g$ away from $o$, and (\hyperref[ap:SE8]{SE8}) gives the
+equality at $o$.
+
+For any finite nonnegative supersolution $\varphi$, iteration stopped at the first hit of $o$ gives
+\[
+\varphi(s)\ge g(s)\varphi(o).
+\]
+Suppose first that $g(s)>0$. Let $A_s$ be the weight of first hits of $s$ from $o$ before the
+first positive return to $o$, and let $E_s$ be the weight of first returns to $o$ that avoid
+$s$. Every first return either avoids $s$ or splits uniquely at its first visit there:
+\[
+1=E_s+A_sg(s),\qquad 0<A_s<\infty.
+\]
+Stopping the supersolution inequality at the first return to $o$ or first hit of $s$ gives
+\[
+\varphi(o)\ge E_s\varphi(o)+A_s\varphi(s).
+\]
+Subtracting the previous identity times $\varphi(o)$ shows $\varphi(s)\le g(s)\varphi(o)$, proving equality.
+
+If $g(s)=0$, no positive-weight return to $o$ can pass through $s$. All first returns together
+have weight one and are prefix-disjoint from the chosen path of weight $a$ ending at $s$.
+Stopping on this family gives $\varphi(o)\ge \varphi(o)+a\varphi(s)$, so $\varphi(s)=0$. Each stopping inequality
+follows first for a finite subtree and then by monotone convergence; no probabilistic
+normalization away from $o$, almost-sure return assertion, or optional-stopping integrability
+assumption is needed.
+
+\subsection*{An exact forward occupation formula}
+
+Use the unfolded binary carry operator $\mathcal T_{q_*}$ of Section~\ref{sec:ap7}, with $S_1=(1,-2)$ and
+\[
+w_0=2^{-q_*},\qquad b=w_{q_*}(1)=3^{q_*-1}2^{-q_*}.
+\]
+Delete only the bit-one self-loop at $S_1$, retaining every other state and edge. Call the
+resulting operator $\mathcal T^\dagger$, and its occupation kernel
+\[
+U^\dagger(s,t)=\sum_{H\ge0}(\mathcal T^{\dagger H})_{s,t}.
+\]
+For an integer $c$ write $R_c(x)=3x+c$ and $G_c=(1,-c)$. Thus $G_1=G$ is the shift-one target
+and $G_2=S_1$ is the root. The two marked states of Section~\ref{sec:ap14} remain $S_1=(1,-2)$ and
+$S_2=(2,-8)$. Whenever $R_c$ belongs to $\mathscr S_\sigma$,
+\begin{equation}
+\boxed{\qquad g(R_c)=b\,U^\dagger(S_1,G_c).\qquad}
+\tag{CR2}\label{ap:CR2}
+\end{equation}
+This is an identity of path sums, not an identification of the two state lattices or an
+assertion about stationary density copies.
+
+Indeed an inverse-gap path from $R_c$ to $o$ has two positive-gap words $u,v$ of common length
+$n$ and common height $H$. Writing their translations as $A_u/2^H,A_v/2^H$, its affine
+identity is
+\[
+3A_u+c2^H=A_v+2\cdot3^n.
+\]
+The reversed one positions give a binary carry path from $S_1$ to $G_c$, beginning with the
+common bit one. The inverse path weight equals its binary weight $3^{(q_*-1)n}2^{-q_*H}$. The
+initial bit is the loop of weight $b$.
+
+An intermediate inverse visit to $o$ corresponds precisely to a later common one at a binary
+prefix whose carry is $S_1$: that is, another use of the bit-one self-loop. A visit to $S_1$
+followed by zero does not mark an inverse-gap cut. Thus first inverse hits are exactly the
+paths retaining the first loop and deleting every later use of that edge. The lattice
+admissibility argument in Section~\ref{sec:ap18} applies in both directions. For $c=2$, this correspondence
+counts positive first returns rather than the time-zero hit; their total is one, so it still
+gives (\hyperref[ap:CR2]{CR2}).
+
+\subsection*{Finiteness before entrance from the second source}
+
+Formula (\hyperref[ap:CR2]{CR2}) at $c=1$ gives $g(\sigma)=bU^\dagger(S_1,G)$, where $G=(1,-1)$
+is the occupation target already controlled by (\hyperref[ap:RT9]{RT9}). To prove this
+quantity finite, use the full four-state nucleus $\mathcal A^\pm$ and its complete critical
+first-return kernel $K=K(q_*)$. Removing the designated edge changes that kernel to
+\[
+K^\dagger=K-bE_{11}.
+\]
+Its spectral radius is strictly below one. To see this directly, conjugate $K$ by its positive
+Perron vector to obtain a finite irreducible stochastic matrix. Deleting the positive
+self-loop at state 1 makes it substochastic with a positive killing probability reachable from
+every state. Its powers tend to zero geometrically.
+
+The weighted occupation of $G$ during each excursion between nucleus visits is finite by
+(\hyperref[ap:RT9]{RT9}), with the finite swap factors of (\hyperref[ap:RT5]{RT5}). If $v$ is
+the vector of these four excursion costs, then
+\begin{equation}
+U^\dagger(S_1,G)=\big[(I-K^\dagger)^{-1}v\big]_1<\infty.
+\tag{CR3}\label{ap:CR3}
+\end{equation}
+No later excursion or exponent state is omitted here.
+
+For any state reachable from $\sigma$, either a chosen path to it has already visited $o$, in
+which case it belongs to $\mathscr S_o$, or the path has weight $a>0$ and avoids $o$. In the
+latter case, appending first hits gives $ag(s)\le g(\sigma)<\infty$. This proves finiteness on
+all of $\mathscr S_\sigma$. First-step decomposition and (\hyperref[ap:SE8]{SE8}) complete the
+harmonicity assertion in (\hyperref[ap:CR1]{CR1}).
+
+\subsection*{Every proper source descendant is a critical-root descendant}
+
+There is an explicit binary carry path
+\[
+G=(1,-1)\xrightarrow{\ e=00111010000\ }S_1=(1,-2),
+\qquad f=10000000111.
+\]
+Both words have length 11 and four ones. For their chronological affine maps $b_e,b_f$, the
+carry identity is
+\[
+o\,b_e=b_f\,\sigma.
+\]
+Now take any nonempty inverse-gap path from $\sigma$ to a state $s$, so $\sigma g_u=g_v s$ for two
+positive-gap words of the same length. Composition gives
+\[
+o\,(b_e g_u)=(b_f g_v)\,s.
+\]
+In chronological binary order, the two composed words begin with the binary encodings of
+$g_u,g_v$, hence both begin with one. They have equal numbers of ones, so both are
+positive-gap words of the same length, with four gaps added. Their final state is the original
+dyadic $s$; irreversibility of a factor three in the translation denominator forces all
+intermediate inverse gaps to be admissible, as in Section~\ref{sec:ap18}. Thus $s\in\mathscr S_o$.
+
+Conversely $o$ is a descendant of $\sigma$ via $(2,2)$. Finally, any positive-gap transition
+whose new exponent is zero has even integer translation: the integer-state formula
+(\hyperref[ap:BO5]{BO5}) is then $j'=1+(2^rj-1)/3$ with $r\ge1$, and the quotient is odd. Thus
+no nonempty path returns to $\sigma=(0,1)$. This proves the claimed disjoint source-space
+decomposition.
+
+Rigidity now gives $\varphi=Cg$ off $\sigma$; the inequality at $\sigma$ gives $\varphi(\sigma)\ge Cg(\sigma)$.
+Conversely $g$ is harmonic and $\mathcal L\mathbf1_{\{\sigma\}}=0$, so every function in the
+displayed two-parameter cone is a supersolution.
+
+\subsection{A two-barrier estimate with multiplicity}\label{sec:ap21}
+There are finite constants $C_\sigma^{\rm cov},C_o^{\rm cov}$ such that
+\begin{equation}
+\boxed{\quad
+J_R(s,t)=\lambda(U_s\cap R^{-1}U_t)
+\le C_R^{\rm cov}(st)^{-p_*},\qquad
+R\in\{\sigma,o\},\quad s,t\ge1,\quad p_*=q_*/2.
+\quad}
+\tag{KC1}\label{ap:KC1}
+\end{equation}
+In particular $J_\sigma(t,t)=O(t^{-q_*})$. The estimate also holds for the smaller covers
+obtained by restricting each terminal ball to its unit descendants, and uniformly for their
+finite-depth versions. The constants are not numerically evaluated.
+
+\subsection*{Killing inverse visits corresponds to deleting one forward loop}
+
+Keep $\mathcal L=\mathcal K_{p_*}$ and $o(x)=3x+2$. Delete every inverse-gap edge whose
+destination is $o$, writing
+\[
+\mathcal L^\circ(s,t)=\mathcal L(s,t)\mathbf1_{\{t\ne o\}},
+\qquad
+G^\circ_R=\sum_{n\ge0}((\mathcal L^\circ)^n\mathbf1)(R).
+\]
+The starting state may itself be $o$; only positive-time visits are deleted. Then
+\begin{equation}
+\boxed{\qquad G^\circ_\sigma<\infty,\qquad G^\circ_o<\infty.\qquad}
+\tag{KC2}\label{ap:KC2}
+\end{equation}
+The reward here is the constant one, including at terminal inactive states. All gap values,
+endpoint states and path lengths are included.
+
+To prove this, first extend the avoidance correspondence of Section~\ref{sec:ap19} to unequal word heights.
+Start at $R_{c_0}(x)=3x+c_0$, where $c_0=1$ or 2, and take an admissible pair $u,v$ of gap
+length $n\ge1$. Put $H=\max(H_u,H_v)$, $b=|H_u-H_v|$, and
+\[
+S=\frac{c_0 2^H+3\,2^{H-H_u}A(u)-2^{H-H_v}A(v)}{3^n}\in\mathbb Z.
+\]
+The reversed one positions give a binary carry path from $(1,-S)$ to $G_{c_0}=(1,-c_0)$, with
+weight correction
+\[
+w(\pi)=3^{n(q_*-1)}2^{-p_*(H_u+H_v)}
+=2^{p_*b}w_{q_*}(\text{binary path}).
+\]
+At least one first bit is one. This is (\hyperref[ap:CE3]{CE3}) with the terminal target
+changed from $G_1$ to $G_{c_0}$.
+
+An inverse prefix of positive length $j$ ends at $o$ exactly when its two heights agree and
+the corresponding binary time $H-H_{u_{\le j}}$ uses the bit-one self-loop at $S_1=(1,-2)$.
+For the reverse implication, the carry exponent one makes the two remaining one-counts equal;
+the common one at that time supplies an actual positive-gap cut. The carry translation $-2$ is
+precisely the affine identity for the inverse prefix to end at $o$. Thus
+\begin{equation}
+\pi\text{ avoids }o\text{ at every positive inverse time}
+\quad\Longleftrightarrow\quad
+\text{its binary path never uses the bit-one loop at }S_1.
+\tag{KC3}\label{ap:KC3}
+\end{equation}
+Visits to $S_1$ followed by zero are allowed. The endpoint and initial source-prefix cases are
+included in this equivalence.
+
+Use the unfolded forward operator $\mathcal T^\dagger$ from Section~\ref{sec:ap19}, with only this one loop
+deleted. For each target $G_1$ and $S_1$, there is a finite $C^\dagger$ such that
+\begin{equation}
+U^\dagger(s,G_1)+U^\dagger(s,S_1)
+\le C^\dagger H_{q_*}(d),\qquad
+s=(d,z),\quad H_q(d)=\min(1,3^d)^{q-1}.
+\tag{KC4}\label{ap:KC4}
+\end{equation}
+Indeed (\hyperref[ap:RT9]{RT9}), with the swap factors, bounds pre-nucleus occupation of $G_1$
+by a constant times $H_{q_*}(d)$. The hitting potential (\hyperref[ap:TB4]{TB4}) bounds
+entrance mass in the full four-state nucleus by the same form: its four boundary values are
+strictly positive. On that nucleus the complete return kernel is
+$K^\dagger=K(q_*)-w_{q_*}(1)E_{11}$, with spectral radius below one by Section~\ref{sec:ap19}. Its finite
+resolvent sums all later excursions and both target rewards. First-entrance decomposition
+proves (\hyperref[ap:KC4]{KC4}) on the entire lattice. We do not fold the deleted operator:
+deleting the reflected loop too would change the path family.
+
+Both targets lie in the entrance region $\mathcal C$ of Section~\ref{sec:ap10}. The source-prefix
+decomposition is the same for $c_0=1,2$; only the terminal target changes. Its height
+correction $2^{p_*b}$ is retained. Dropping avoidance restrictions during the source prefix
+and before first entrance only increases the sum. Equations
+(\hyperref[ap:KC3]{KC3})--(\hyperref[ap:KC4]{KC4}) give
+\[
+G^\circ_{R_{c_0}}-1
+\le\int_{\mathcal C}U^\dagger(s,G_{c_0})\,d\omega_{p_*}(s)
+\le C^\dagger\int H_{q_*}(d)\,d\omega_{p_*}(s)<\infty.
+\]
+The uniform source estimate after (\hyperref[ap:RT11]{RT11}) bounds the last weighted entrance
+mass by 26,358,080. It includes all carries, height differences and entrance times, proving
+(\hyperref[ap:KC2]{KC2}).
+
+\subsection*{The critical inverse return law has a reciprocal contraction}
+
+Let $\mathscr F_o$ be the complete inverse first-return paths to $o$. Their weights sum to one
+by (\hyperref[ap:SE8]{SE8}). Each return has equal amplifications $c_u=c_v=:c_\pi$; give it
+increment $X=\log c_\pi$ and probability $\mathbb Q_{\rm inv}(\pi)=w(\pi)$. Then
+\begin{equation}
+\boxed{\qquad
+\kappa_{\rm inv}:=\mathbb E e^{-X}<24/25<1.
+\qquad}
+\tag{KC5}\label{ap:KC5}
+\end{equation}
+This law on inverse-gap paths differs from the chronological binary first-return law
+$\mathbb Q_{\rm bin}$ in Section~\ref{sec:ap17}.
+
+The path identity (\hyperref[ap:SE8]{SE8}) holds also with weights at $q'=q_*-1$. Write
+$a=w_{q'}(0)$ and $b'=w_{q'}(1)$. The total binary bit weight $a+b'$ is below one. The binary
+first-return words starting with zero are prefix-free; their total weight $B_{\rm zero}(q',1)$ is at most
+$a$. Consequently
+\[
+\kappa_{\rm inv}=\frac{b'}{1-B_{\rm zero}(q',1)}
+\le\frac{b'}{1-a}
+<\frac{99356930}{103617177}<\frac{24}{25}.
+\]
+The rational bound uses $a<2(15460941)/10^8$ and $b'<(2/3)(99356930)/10^8$, already certified
+across the bracket in Section~\ref{sec:ap15}.
+
+Let $X_i$ be independent copies of this return increment, and put $S_m=\sum_{i=1}^m X_i$,
+$S_0=0$. For every real interval $I$ of width $\ell=\log2$,
+\begin{equation}
+\sum_{m\ge0}\Pr(S_m\in I)\le\frac{2}{1-\kappa_{\rm inv}}<50.
+\tag{KC6}\label{ap:KC6}
+\end{equation}
+At the first visit to $I$, a further visit $k$ steps later requires an increment at most $\ell$.
+Independence and Markov's inequality bound that probability by $e^\ell\kappa_{\rm inv}^k$.
+Summing proves (\hyperref[ap:KC6]{KC6}), also when the first visit never occurs. No lattice
+renewal theorem or asymptotic renewal limit is needed.
+
+\subsection*{One excursion pays only across a short barrier interval}
+
+For an inverse path $\pi$ write $u_j,v_j$ for its paired prefixes and $U_j=c_{u_j}$,
+$V_j=c_{v_j}$, with $U_0=V_0=1$. For thresholds $s,t\ge1$ put $L=\log s$ and
+$\theta=\log(t/s)$. Define
+\[
+M_j^\theta=\max\{\log U_j,\log V_j-\theta\}.
+\]
+The path first crosses one of the two thresholds at its last step $n$ precisely when
+\begin{equation}
+L\in I_\pi^\theta:=[\max_{0\le j<n}M_j^\theta,M_n^\theta).
+\tag{KC7}\label{ap:KC7}
+\end{equation}
+Treat this interval as empty if its upper endpoint does not exceed its lower endpoint. Each
+gap multiplier is at most $3/2$, so every nonempty interval has length at most $\log(3/2)<\ell$.
+This retains the entire pre-crossing history; an endpoint amplification alone would not
+identify the interval.
+
+For $R\in\{\sigma,o\}$ let $\mathscr E_R$ contain all nonempty paths from $R$ with no internal
+visit to $o$, allowing a last-step hit of $o$. The total weights of these excursion prefixes
+are finite:
+\[
+E_o:=\sum_{\pi\in\mathscr E_o}w(\pi)=G^\circ_o,
+\qquad
+E_\sigma:=\sum_{\pi\in\mathscr E_\sigma}w(\pi)=G^\circ_\sigma-1+g(\sigma).
+\]
+Here the first-return mass is one and the first-hit mass from $\sigma$ is $g(\sigma)<\infty$.
+Define the nonnegative excursion forcing
+\[
+F_R^\theta(L)=\sum_{\pi\in\mathscr E_R}
+w(\pi)\mathbf1_{I_\pi^\theta}(L).
+\]
+Since each interval meets at most two bins $[j\ell,(j+1)\ell)$,
+\begin{equation}
+\sum_{j\in\mathbb Z}\sup_{x\in[j\ell,(j+1)\ell)}F_R^\theta(x)
+\le2E_R.
+\tag{KC8}\label{ap:KC8}
+\end{equation}
+The estimate is uniform in the ratio of the two barriers. Combining (\hyperref[ap:KC6]{KC6})
+and (\hyperref[ap:KC8]{KC8}) gives, for every real $L$ and $\theta$,
+\begin{equation}
+\sum_{m\ge0}\mathbb E F_o^\theta(L-S_m)\le100G^\circ_o.
+\tag{KC9}\label{ap:KC9}
+\end{equation}
+Only nonnegative sums are exchanged. In particular finite excursion cost is enough; no uniform
+pointwise boundary domination is used.
+
+\subsection*{Last-return decomposition and the actual cover union}
+
+Let $W_R^{\rm cut}(s,t)$ be the sum of critical inverse weights over all paths that first cross $U_j>s$
+or $V_j>t$ at their last step. These are counted paths, not disjoint 3-adic image sets.
+
+Every such path starting at $o$ splits uniquely into complete first returns, followed by one
+excursion prefix that contains the first crossing. At each completed return both
+amplifications have the same factor, so the remaining log barrier is $L-S_m$, with $\theta$
+unchanged. Dropping the restrictions that earlier returns and their internal prefixes stayed
+below the barriers gives
+\[
+W_o^{\rm cut}(s,t)\le\sum_{m\ge0}\mathbb E F_o^\theta(L-S_m)
+\le100G^\circ_o.
+\]
+For $\sigma$, either no root visit precedes the crossing, or there is an initial first hit of
+$o$ followed by the same decomposition. The first-hit measure has total weight $g(\sigma)$; its
+amplification only translates $L$, and (\hyperref[ap:KC9]{KC9}) is uniform in that
+translation. Thus
+\begin{equation}
+\boxed{\begin{aligned}
+W_o^{\rm cut}(s,t)&\le100G^\circ_o,\\
+W_\sigma^{\rm cut}(s,t)&\le G^\circ_\sigma-1+g(\sigma)+100g(\sigma)G^\circ_o.
+\end{aligned}}
+\tag{KC10}\label{ap:KC10}
+\end{equation}
+The decomposition is applied to finite paths and then summed by Tonelli. It assumes neither
+eventual return nor eventual crossing for every infinite inverse path.
+
+Finally apply the paired cover recursion (\hyperref[ap:BO5]{BO5})--(\hyperref[ap:BO7]{BO7}),
+stopping at the first of the two crossings. At a terminal path of gap length $n$ the updated
+thresholds are $s_n=s/U_n$, $t_n=t/V_n$ and at least one is below one. The marginal cover
+estimate gives $J_{R_n}(s_n,t_n)\le3(s_nt_n)^{-p_*}$. Its contribution is bounded by
+\[
+3^{-n}J_{R_n}(s_n,t_n)
+\le3(st)^{-p_*}\,3^{-n}(U_nV_n)^{p_*}
+=3(st)^{-p_*}w(\pi).
+\]
+Finite-depth induction, followed by monotone convergence, proves
+$J_R(s,t)\le3(st)^{-p_*}W_R^{\rm cut}(s,t)$. Together with (\hyperref[ap:KC10]{KC10}) this proves
+(\hyperref[ap:KC1]{KC1}), for example with
+\[
+C_o^{\rm cov}=300G^\circ_o,\qquad
+C_\sigma^{\rm cov}=3\bigl(G^\circ_\sigma-1+g(\sigma)+100g(\sigma)G^\circ_o\bigr).
+\]
+The smaller covers and finite-depth covers are subsets, so inherit the same constants.
+
+\section{Integrability of the residual product}\label{sec:residual}
+\subsection{Paired densities and the residual product}\label{sec:ap22}
+Put
+\[
+P_R(y)=h(y)h(Ry),\quad D_R(y)=\min(h(y),h(Ry)),\quad
+o(y)=3y+2,\quad \alpha=q_*-2\in(0,1).
+\]
+Both $P_\sigma$ and $P_o$ are integrable. For the latter, the paired gap $(2,2)$ gives
+$P_\sigma(\gamma_2z)\ge(9/16)P_o(z)$, hence $\int P_o\le(16/3)\int P_\sigma<\infty$. The same copy
+transfers $D_\sigma\in L^{5/2}$ to $D_o\in L^{5/2}$.
+
+\subsection*{Stop pairs of addresses, not either marginal list}
+
+Let $\mathcal H_o$ be all positive inverse first returns to $o$, and $\mathcal H_\sigma$ all
+inverse first hits of $o$ from $\sigma$. A member $\pi=(u,v)$ has common gap length $n_\pi$,
+equal heights, and common amplification $c_\pi$. It satisfies $R\circ g_u=g_v\circ o$. Define,
+on $I_\pi=g_u\mathbb Z_3$,
+\[
+P_\pi(y)=c_\pi^2P_o(g_u^{-1}y),\qquad
+D_\pi(y)=c_\pi D_o(g_u^{-1}y),
+\]
+and extend both by zero off that ball. Then
+\begin{equation}
+\boxed{\quad
+P_R=Z_R+\sum_{\pi\in\mathcal H_R}P_\pi,\qquad
+Z_R\ge0,\qquad D_R\ge D_\pi\text{ on }I_\pi.
+\quad}
+\tag{PD1}\label{ap:PD1}
+\end{equation}
+For the first assertion, multiply the two exact gap expansions and stop their paired tree at
+its first hit of $o$. At each finite gap depth the retained pair cylinders are prefix-disjoint
+in the product of the two address spaces. The unretained terms are nonnegative. Monotone
+convergence gives the sum in (\hyperref[ap:PD1]{PD1}), which is dominated by the integrable
+$P_R$; its remainder defines $Z_R$. The second assertion uses the individual branch inequality
+in each marginal, one pair at a time. No sum of marginal minima is used.
+
+This distinction is necessary even for inverse first returns. Besides the return
+$(u,v)=((1),(1))$, the binary word \nolinkurl{1000111010000} gives
+\[
+u=(5,2,1,1,4),\qquad v=(1,1,1,8,2).
+\]
+Its partner address extends $(1)$. Conversely, the word
+\nolinkurl{1000111010111101110001000001} gives a return whose base address extends $(1)$ and
+whose partner first gap is five. Both words can be checked by (JR4) or with
+\nolinkurl{verify-collision-paired-defect.py}. Thus neither marginal list is a prefix code.
+Figure~\ref{fig:addresses} compares the paired prefixes with their
+image balls. For a base word $u$ of length $n$, the centre modulo $3^n$
+is $2^{-H(u)}A(u)$ by Section~\ref{sec:ap7}.
+
+\begin{figure}[htbp]
+\centering
+\JEAddresses
+\caption{\JEAddressesCaption}\label{fig:addresses}
+\end{figure}
+
+
+The residual has positive mass at the root. Writing $W(2)=\sum_{\pi\in\mathcal H_o}
+3^{-n_\pi}c_\pi^2$, critical normalization and (\hyperref[ap:KC5]{KC5}), followed by
+Jensen, give
+\begin{equation}
+W(2)=\mathbb E_{\mathbb Q_{\rm inv}}c^{-\alpha}
+\le\kappa_{\rm inv}^{\alpha}<1,
+\qquad
+\int Z_o=(1-W(2))\int P_o>0.
+\tag{PD2}\label{ap:PD2}
+\end{equation}
+Here $\mathbb Q_{\rm inv}(\pi)=3^{-n_\pi}c_\pi^{q_*}$ is the complete critical inverse-return
+probability law. The first-hit sum at exponent two is also finite, by integrating
+(\hyperref[ap:PD1]{PD1}) for $\sigma$ and using $\int P_o>0$. Critical first-hit mass is
+$g(\sigma)<\infty$ by Section~\ref{sec:ap19}.
+
+\subsection*{The explicit nonnegative source}
+
+For $R=\sigma,o$ define the extended nonnegative number
+\begin{equation}
+\boxed{\quad
+\mathfrak D_R=
+\int Z_R D_R^{\alpha}\,d\lambda+
+\sum_{\pi\in\mathcal H_R}
+\int_{I_\pi}P_\pi\bigl(D_R^{\alpha}-D_\pi^{\alpha}\bigr)\,d\lambda.
+\quad}
+\tag{PD3}\label{ap:PD3}
+\end{equation}
+This definition never subtracts two infinite moments. The first term charges the residual
+product mass; the second charges the increase of the minimum above each returned copy. Both
+are needed.
+
+Set $A_R(t)=\int P_R\mathbf1_{\{D_R>t\}}\,d\lambda$. The exact identity
+(\hyperref[ap:PD1]{PD1}) yields
+\begin{equation}
+\begin{split}
+A_R(t)&=e_R^P(t)+\sum_{\pi\in\mathcal H_R}
+3^{-n_\pi}c_\pi^2 A_o(t/c_\pi),\\
+e_R^P(t)&=\int Z_R\mathbf1_{\{D_R>t\}}\,d\lambda
++\sum_{\pi\in\mathcal H_R}
+\int_{I_\pi}P_\pi\mathbf1_{\{D_\pi\le t<D_R\}}\,d\lambda\ge0,\\
+\alpha\int_0^\infty t^{\alpha-1}e_R^P(t)\,dt&=\mathfrak D_R.
+\end{split}
+\tag{PD4}\label{ap:PD4}
+\end{equation}
+All sums and integrals here are positive; the last equality is layer cake and Tonelli. In
+particular $e_R^P$ is not assumed monotone.
+
+For $\beta=1/5$, write $P_RD_R^\beta=\max(h,h\circ R)D_R^{1+\beta}$.
+The maximum belongs to $L^{25/13}$ by the scalar weak-$L^2$ bound and the
+affine change of variables. The minimum belongs to $L^{5/2}$ by \cite[Theorem~S.1]{Energy} and Section~\ref{sec:ap28} (the
+single-copy bound for the minimum uses only the affine identities). Since
+$(1+\beta)/(5/2)+1/(25/13)=1$, Hölder gives
+$\int P_RD_R^\beta<\infty$. Hence $A_R(t)\ll_R t^{-\beta}$ at every $t>0$.
+
+\subsection{Rectangular tails and mixed moments}\label{sec:ap23}
+\begin{theorem}[exact moment range]\label{thm:mixedmoments}
+Let $R\in\{\sigma,o\}$ and $p_*=q_*/2$. For $1<\chi<p_*$ and $x,y\ge1$,
+\begin{equation}
+\boxed{\quad
+\sup_{n\in\mathbb N\cup\{\infty\}}
+\lambda\{h_n>x,\ h_n\circ R>y\}
+\le C_{\chi,R}(xy)^{-\chi},\qquad h_\infty=h.
+\quad}
+\tag{PM1}\label{ap:PM1}
+\end{equation}
+For $s>0$ the product $P_{R,n}=h_n(h_n\circ R)$ satisfies
+\begin{equation}
+\boxed{\quad
+P_R\in L^s
+\quad\Longleftrightarrow\quad
+\sup_n\int P_{R,n}^s<\infty
+\ \Longleftrightarrow\ 0<s<p_*.
+\quad}
+\tag{PM2}\label{ap:PM2}
+\end{equation}
+More generally, for $a,b\ge0$, omitting factors of exponent zero,
+\begin{equation}
+\boxed{\quad
+\int P_R^a D_R^b<\infty
+\quad\Longleftrightarrow\quad
+\sup_n\int P_{R,n}^aD_{R,n}^b<\infty
+\quad\Longleftrightarrow\quad 2a+b<q_* .
+\quad}
+\tag{PM3}\label{ap:PM3}
+\end{equation}
+The mixed moments converge to the limiting integral in this range and
+tend to infinity at and above the boundary. In particular, the
+product-weighted minimum has finite moments precisely for $0\le b<q_*-2$.
+\end{theorem}
+
+\begin{proof}
+Write $C_{\rm wk}=\sup_{t>0}t^2\lambda\{h>t\}<\infty$. Conditional expectation gives
+\[
+\sup_n\sup_{t>0}t^2\lambda\{h_n>t\}\le4C_{\rm wk}=:C_{\rm fin}.
+\]
+Indeed, for $A=\{h_n>t\}$, $t\lambda(A)\le\int_A h\le2\sqrt{C_{\rm wk}\lambda(A)}$; the second
+inequality follows by integrating $\min(\lambda(A),C_{\rm wk}u^{-2})$ in $u$. Preimages under either
+$R$ cost at most a factor three. Let $K_m=4^mC_m$ be the uniform finite-depth stopped-moment
+constant from (\hyperref[ap:SE1]{SE1}), also valid for the limiting stopped density.
+
+For fixed $\chi\in(1,p_*)$, choose
+\begin{equation}
+\theta=\chi/p_*,\quad K=\chi/(2-\chi)>1,\quad
+m\ge2+\frac{2K-2}{1-\theta},\quad
+\xi_m=2+(1-\theta)(m-2)\ge2K=\chi(K+1).
+\tag{PM4}\label{ap:PM4}
+\end{equation}
+If $x>y^K$, the first scalar tail gives $\lambda\{h_n>x,h_n\circ R>y\}\le C_{\rm fin}x^{-2} \le
+C_{\rm fin}(xy)^{-\chi}$. If $y>x^K$, use the second marginal, with constant $3C_{\rm fin}$.
+
+In the remaining region $\max(x,y)\le\min(x,y)^K$, use barriers $x^\theta,y^\theta$. Equality
+between the full and stopped densities off their covers gives the pointwise event inclusion
+\[
+\{h_n>x,h_n\circ R>y\}
+\subseteq
+(U_{n,x^\theta}\cap R^{-1}U_{n,y^\theta})
+\cup\{G_{n,x^\theta}>x\}
+\cup R^{-1}\{G_{n,y^\theta}>y\}.
+\]
+The limiting version uses $f_t$ instead of $G_{n,t}$. By (\hyperref[ap:KC1]{KC1}),
+(\hyperref[ap:SE1]{SE1}) and Markov,
+\[
+\lambda\{h_n>x,h_n\circ R>y\}
+\le C_R^{\rm cov}(xy)^{-\chi}+K_m(x^{-\xi_m}+3y^{-\xi_m})
+\le(C_R^{\rm cov}+4K_m)(xy)^{-\chi}.
+\]
+The last inequality follows from $xy\le\min(x,y)^{K+1}$ and
+$\xi_m\ge\chi(K+1)$ in (\hyperref[ap:PM4]{PM4}).
+Taking $C_{\chi,R}=\max(3C_{\rm fin},C_R^{\rm cov}+4K_m)$ proves (\hyperref[ap:PM1]{PM1}).
+
+All constants here are finite but unevaluated. For example, replace the cover power $p_*$ by
+the certified smaller power $26933/20000$, and take
+\[
+\chi=160799/120000>4/3,\quad
+\theta=160799/161598,\quad K=160799/79201,\quad m=419.
+\]
+These values verify (\hyperref[ap:PM4]{PM4}) exactly and give uniform bounds
+for the integrals of $P_{R,n}^{4/3}$ and $P_{R,n}D_{R,n}^{2/3}$.
+
+For the moments put $M_{R,n}=\max(h_n,h_n\circ R)$. On the cells $2^j<M_{R,n}\le2^{j+1}$,
+$2^k<D_{R,n}\le2^{k+1}$ with $j\ge k\ge0$, (\hyperref[ap:PM1]{PM1}), used in both
+orientations, bounds the measure by $2C_{\chi,R}2^{-\chi(j+k)}$. Thus
+\begin{equation}
+\sup_n\int M_{R,n}^uD_{R,n}^v<\infty
+\quad\text{if }u,v\ge0,\quad u<\chi,\quad u+v<2\chi.
+\tag{PM5}\label{ap:PM5}
+\end{equation}
+On $D_{R,n}\le1$ use $1+M_{R,n}^u$ and the scalar bound since $u<2$.
+On the other cells summing in $j$ first gives a constant times
+$\sum_{k\ge0}2^{(u+v-2\chi)k}$. For $0<s<p_*$ choose $\chi>s$ and
+take $u=v=s$ to bound the product moment in (\hyperref[ap:PM2]{PM2}).
+
+At every depth $D^{2a+b}\le P^aD^b\le P^{a+b/2}$ since $D^2\le P$.
+For $2a+b\ge q_*$, $\int D_R^{2a+b}=\infty$ by
+Section~\ref{sec:ap16} at $o$ and (\hyperref[ap:DC2]{DC2}) at $\sigma$.
+Since $h_n\to h$ almost everywhere and $R$ is nonsingular, Fatou
+gives divergence as $n\to\infty$. Below the boundary the product
+bound controls $P_{R,n}^{a+b/2}$ in $L^{1+\delta}$ for some $\delta>0$.
+This proves (\hyperref[ap:PM2]{PM2})--(\hyperref[ap:PM3]{PM3}) and convergence by
+uniform integrability. In particular,
+\[
+\int|P_{R,n}-P_R|^s\longrightarrow0\quad(0<s<p_*),\qquad
+\int P_{R,n}D_{R,n}^\beta\longrightarrow\int P_RD_R^\beta
+\quad(0\le\beta<q_*-2).\qedhere
+\]
+\end{proof}
+
+\subsection*{The inverse-gap drift}
+
+For $2<q<q_*$ define the now finite quantities
+\[
+\mathcal M_R(q)=\int P_RD_R^{q-2},\quad
+W(q)=\sum_{\pi\in\mathcal H_o}3^{-n_\pi}c_\pi^q,\quad
+H(q)=\sum_{\pi\in\mathcal H_\sigma}3^{-n_\pi}c_\pi^q.
+\]
+Let $\mathfrak D_R(q)$ denote (\hyperref[ap:PD3]{PD3}) with exponent $q-2$ in place of
+$\alpha$. Integrating the positive defect identity is now legitimate with finite moments and
+gives
+\begin{equation}
+\boxed{\quad
+\mathfrak D_o(q)=(1-W(q))\mathcal M_o(q),\qquad
+\mathfrak D_\sigma(q)=\mathcal M_\sigma(q)-H(q)\mathcal M_o(q).
+\quad}
+\tag{PM6}\label{ap:PM6}
+\end{equation}
+The differences on the right are nonnegative. Critical normalization and
+(\hyperref[ap:KC5]{KC5}) imply $W(q)<1$ throughout this interval.
+
+To prove analyticity of $W(q)=W(q,1)$ near $q_*$, mark gap depth by $z$ as in
+(\hyperref[ap:SE8]{SE8}). Then $W(q,z)=b(q)z/(1-B_{\rm zero}(q,z))$, where $b(q)=w_q(1)$.
+For each binary return of length $H$, the power of $z$ counts the ones and is at most $H$.
+Also $|\log c|\le H\log 2$. The binary length has an exponential
+moment under the primitive binary return law at $q_*$ by
+(\hyperref[ap:CT3]{CT3}). Thus the series for $B_{\rm zero}$ converges near $(q_*,1)$, and
+$B_{\rm zero}(q_*,1)=1-b(q_*)<1$. This also proves an exponential length moment for the inverse return
+law. In particular,
+\begin{equation}
+\mu:=W'(q_*)=\mathbb E_{\mathbb Q_{\rm inv}}\log c
+\ge-\log\kappa_{\rm inv}>0,\qquad
+1-W(q)=\mu(q_*-q)+O((q_*-q)^2).
+\tag{PM7}\label{ap:PM7}
+\end{equation}
+Proposition~\ref{prop:jointdrift} below encloses this inverse-return drift $\mu$.
+
+\subsection{Localization by the ratio of densities}\label{sec:ap24}
+The rectangular estimate at the single fixed power $\chi=4/3$ already controls a whole part of
+the critical source. Write $D=D_R$, $M=M_R=\max(h,h\circ R)$, $P=P_R=MD$ and $\alpha=q_*-2$,
+for either $R=\sigma$ or $R=o$. Define the balanced region
+\[
+\Omega_R=\{D_R\ge1,\ M_R\le D_R^{11/10}\}.
+\]
+For $t\ge1$,
+\begin{equation}
+\boxed{\begin{aligned}
+\lambda\{D>t,\ M>D^{11/10}\}&\ll_R t^{-14/5},\\
+A_R^{\rm out}(t):=\int P\,
+  \mathbf1_{\{D>t,\ M>D^{11/10}\}}&\ll_R t^{-7/10},\\
+\int_{\{D>t,\ M>D^{11/10}\}}PD^\alpha
+ &\ll_R t^{-(27/10-q_*)}.
+\end{aligned}}
+\tag{BP1}\label{ap:BP1}
+\end{equation}
+All three bounds hold uniformly for the finite-depth densities as well. Their constants have
+not been evaluated. The strict gain in the last line is certified: $27/10-q_*>4/625$, by
+Section~\ref{sec:ap15}.
+
+\subsection*{A fixed rectangular exponent gives a strict gain}
+
+The first event in (\hyperref[ap:BP1]{BP1}) is contained in the union of the two oriented
+rectangles with thresholds $t^{11/10}$ and $t$. Apply (\hyperref[ap:PM1]{PM1}) with
+$\chi=4/3$; its power is $(4/3)(1+11/10)=14/5$.
+
+For the product-weighted bound, partition $D>1$ into $2^k<D\le2^{k+1}$ and $M$ into
+$2^j<M\le2^{j+1}$, where $j\ge k\ge0$. On each cell (\hyperref[ap:PM1]{PM1}) gives
+\[
+\int_{\rm cell}P\ll_R
+2^{j+k}2^{-(4/3)(j+k)}=2^{-(j+k)/3}.
+\]
+The restriction $M>D^{11/10}$ implies $j>(11/10)k-1$. Summing first in $j$ and then in
+$k\ge\lfloor\log_2t\rfloor$ gives $A_R^{\rm out}(t)\ll_R t^{-(1/3)(1+11/10)}=t^{-7/10}$. These
+use one fixed subcritical rectangular constant, so no limiting control of
+(\hyperref[ap:PM1]{PM1})'s constants is required.
+
+Layer cake for the product measure restricted to $M>D^{11/10}$ gives
+\[
+\int_{\{D>t,\ M>D^{11/10}\}}PD^\alpha
+=t^\alpha A_R^{\rm out}(t)
+ +\alpha\int_t^\infty s^{\alpha-1}A_R^{\rm out}(s)\,ds.
+\]
+Since $\alpha<7/10$, this is bounded by a constant times $t^{-(7/10-\alpha)}$, proving the
+third line. The part $D\le1$ has finite cost because $\int P<\infty$. The same proof uses the
+uniform versions of (\hyperref[ap:PM1]{PM1}) and (\hyperref[ap:PM3]{PM3}) at finite depth.
+
+\subsection{A strict gain for the residual product}\label{sec:ap26}
+The residual part of (\hyperref[ap:PD3]{PD3}) is finite, with room above its critical weight.
+There is an $\varepsilon>0$ such that, for $R=\sigma,o$,
+\begin{equation}
+\boxed{\qquad
+\int Z_R D_R^{\alpha+\varepsilon}<\infty,
+\qquad \alpha=q_*-2.
+\qquad}
+\tag{RP1}\label{ap:RP1}
+\end{equation}
+The same bound holds uniformly for the finite-depth residuals defined below. Neither
+$\varepsilon$ nor the moment constants are numerically enclosed. The proof combines a strict
+exponent gain for paths avoiding the root with sharp stopped moments and a narrower version of
+Section~\ref{sec:ap24}'s imbalance estimate. It controls the entire residual, including its contribution on
+balanced peaks. Lemma~\ref{lem:jointgain} below bounds the returned-copy gain in
+(\hyperref[ap:PD3]{PD3}).
+
+\subsection*{Removing the return loop leaves room above the critical exponent}
+
+For variable $q$, write $\mathcal K_{q/2}^{\circ}$ for the inverse gap kernel with every edge
+into $o$ deleted. There exists $q_h\in(q_*,2.6936)$ such that
+\begin{equation}
+G^\circ_R(q_h):=\sum_{n\ge0}
+ ((\mathcal K_{q_h/2}^{\circ})^n\mathbf1)(R)<\infty,
+\qquad R=\sigma,o.
+\tag{RP2}\label{ap:RP2}
+\end{equation}
+Indeed the unfolded complete first-return matrix $K^\dagger(q)=K(q)-w_q(1)E_{11}$ has spectral
+radius strictly below one at $q_*$ by Section~\ref{sec:ap19}. Section~\ref{sec:ap15} proves continuity, in fact
+analyticity, of $K(q)$ across a neighbourhood of $q_*$. The strict inequality therefore
+persists for some $q_h>q_*$ within the certified bracket. The other inputs to the proof of
+(\hyperref[ap:KC2]{KC2}) hold throughout that bracket: (\hyperref[ap:RT9]{RT9}) bounds
+pre-nucleus target occupation, (\hyperref[ap:TB4]{TB4}) bounds entrance in the four-state
+nucleus, and the estimate after (\hyperref[ap:RT11]{RT11}) bounds the weighted source mass by
+26,358,080. The finite resolvent of $K^\dagger(q_h)$ consequently proves
+(\hyperref[ap:KC4]{KC4}) at $q_h$. The same unequal-height path correspondence and entrance
+summation give (\hyperref[ap:RP2]{RP2}). This includes all exponents, translations, gap values
+and later excursions. Only the designated loop is deleted, not its reflection.
+
+Fix barriers $s,t\ge1$. Let $\mathscr B_R(s,t)$ consist of finite paired paths that avoid $o$
+at every positive gap time and first cross either amplification barrier at their final time.
+If such a path $\pi=(u,v)$ has length $n$, endpoint $R_\pi$, and amplifications $U=c_u$,
+$V=c_v$, put
+\[
+V_R(s,t)=\bigcup_{\pi\in\mathscr B_R(s,t)}
+g_u\bigl(U_{s/U}\cap R_\pi^{-1}U_{t/V}\bigr).
+\]
+As in Section~\ref{sec:ap8}, $U_x$ is the amplification-crossing cover for $x\ge1$ and all of $\mathbb Z_3$
+for $x<1$. At least one endpoint threshold is below one. The marginal-cover bound and the
+factor-three bound for affine pullback therefore give, since $1<q_h/2<2$,
+\begin{equation}
+\begin{aligned}
+\lambda V_R(s,t)
+&\le 3(st)^{-q_h/2}
+ \sum_{\pi\in\mathscr B_R(s,t)}3^{-n}(UV)^{q_h/2}\\
+&\le 3G^\circ_R(q_h)(st)^{-q_h/2}.
+\end{aligned}
+\tag{RP3}\label{ap:RP3}
+\end{equation}
+The future crossing of the other barrier is unrestricted after this first crossing. The
+estimate is stronger than (\hyperref[ap:KC1]{KC1}) only for this root-avoiding family; it is
+not a supercritical bound for the full two-barrier cover. Finite-depth versions are smaller
+unions.
+
+\subsection*{The residual keeps this stronger cover estimate}
+
+For all $s,t\ge1$, the complete residual satisfies
+\begin{equation}
+\boxed{\quad
+Z_R\le P_R\mathbf1_{V_R(s,t)}
+       +(h\circ R)f_s+h(f_t\circ R).
+\quad}
+\tag{RP4}\label{ap:RP4}
+\end{equation}
+To see this without making either marginal return list into a prefix code, expand both
+stationary densities through $N$ gap steps and retain precisely the paired prefixes with no
+positive hit of $o$. Their product subdensity $Z_{R,N}^{\rm stat}$ decreases to $Z_R$. If both
+marginal amplifications cross their barriers by time $N$, the first of the two crossing times
+is an admissible path in $\mathscr B_R(s,t)$, and the point belongs to $V_R(s,t)$. The sum of
+these terms is at most $P_R\mathbf1_{V_R(s,t)}$. Every remaining pair has at least one
+marginal that has not crossed by time $N$. Dropping the no-hit restriction bounds these terms
+by $(h\circ R)f_{s,N}^{\rm stat}+h(f_{t,N}^{\rm stat}\circ R)$. Here $f_{s,N}^{\rm stat}$
+retains the stationary marginal addresses that survive the barrier through $N$: it is the sum
+of $c_u h(g_u^{-1}y)\mathbf1_{I_u}(y)$ over those prefixes. These subdensities decrease to the
+density $f_s$ of the addresses that never cross the barrier. Letting $N\to\infty$ proves
+(\hyperref[ap:RP4]{RP4}). All sums are nonnegative, and only paired prefixes are partitioned.
+
+For clarity, the analogous finite-law residual is
+\[
+\begin{aligned}
+Z_{R,N}&=P_{R,N}-
+ \sum_{\substack{\pi\in\mathcal H_R\\n_\pi\le N}}
+ P_{\pi,N}\ge0,\\
+P_{R,N}&=h_N(h_N\circ R),\qquad
+D_{R,N}=\min(h_N,h_N\circ R),\\
+P_{\pi,N}(y)&=c_\pi^2
+ P_{o,N-n_\pi}(g_u^{-1}y)\mathbf1_{I_\pi}(y).
+\end{aligned}
+\]
+This uses the complete first-hit family through gap depth $N$, with no height cutoff. The
+finite address expansion gives (\hyperref[ap:RP4]{RP4}) with $h_N,D_{R,N},G_{N,s},G_{N,t}$ in
+place of their stationary versions. No convergence of these finite-law residuals is needed for
+the proof.
+
+\subsection*{Narrow imbalance and sharp stopping close the residual integral}
+
+First extend Section~\ref{sec:ap24}'s unequal-peak estimate. For any $\eta>0$ and $1<\chi<q_*/2$, the
+rectangular bound (\hyperref[ap:PM1]{PM1}), summed over the ordered dyadic cells
+$D_R\asymp2^j$, $M_R\asymp2^k$ with $k\ge(1+\eta)j-O(1)$, gives
+\begin{equation}
+\int P_R\mathbf1_{\{D_R>t,\ M_R>D_R^{1+\eta}\}}
+\ll t^{-b},\qquad b=(\chi-1)(2+\eta),\qquad t\ge1.
+\tag{RP5}\label{ap:RP5}
+\end{equation}
+The estimate is uniform in finite depth. Thus one can narrow the balanced region to any fixed
+positive $\eta$, by choosing $\chi$ sufficiently close to $q_*/2$. No bound on the growth of
+its constant as $\chi$ approaches the endpoint is used.
+
+Here are compatible parameters for the full argument. Set
+\begin{equation}
+\begin{gathered}
+\theta=\tfrac12(1+q_*/q_h),\qquad
+\delta=1-\theta>0,\qquad \eta=\delta/4,\\
+q_\ell=q_*-\delta/4,\qquad
+\varepsilon=\alpha\delta/32,\qquad
+\chi=1+\frac{\alpha(1+\eta/4)}{2+\eta}.
+\end{gathered}
+\tag{RP6}\label{ap:RP6}
+\end{equation}
+Then $1<\chi<q_*/2$, $b=\alpha+2\varepsilon$, and $\theta q_h-q_*=q_h\delta$. Choose a fixed
+$m>2$ so large that $(q_\ell-2\theta)/m<\delta/4$. All these choices are possible; the
+certified bracket gives $0<\alpha<1$ and $q_h>2$. By (\hyperref[ap:RP5]{RP5}) and layer cake,
+the contribution to (\hyperref[ap:RP1]{RP1}) where $D_R>1$, $M_R>D_R^{1+\eta}$ is finite.
+Where $D_R\le1$ it is bounded by the integrable $P_R$.
+
+It remains to sum the balanced annuli
+\[
+E_j=\{t<D_R\le2t,\ M_R\le D_R^{1+\eta}\},\qquad t=2^j\ge1.
+\]
+Use (\hyperref[ap:RP4]{RP4}) with both barriers equal to $t^\theta$. On $E_j$,
+$P_R\le(2t)^{2+\eta}$. The cover term in the weighted integral is, by
+(\hyperref[ap:RP3]{RP3}), at most
+\begin{equation}
+C t^{q_*+\varepsilon+\eta-\theta q_h}
+=C t^{\varepsilon+\delta/4-q_h\delta},
+\tag{RP7}\label{ap:RP7}
+\end{equation}
+which is summable over $j$. For either stopped term use $M_R\le(2t)^{1+\eta}$, the subcritical
+tail $\lambda\{D_R>t\}\ll t^{-q_\ell}$, Hölder, and the sharp stopped bound
+$\|f_{t^\theta}\|_m\ll_m t^{\theta(1-2/m)}$ from Section~\ref{sec:ap18}. Affine pullback costs at most
+$3^{1/m}$. Its contribution is at most
+\begin{equation}
+\begin{aligned}
+C t^{\alpha+\varepsilon+1+\eta
+       +\theta(1-2/m)-q_\ell(1-1/m)}
+&=C t^{q_*-q_\ell+\varepsilon+\eta+\theta-1
+                   +(q_\ell-2\theta)/m}\\
+&\le C t^{\varepsilon-\delta/4}.
+\end{aligned}
+\tag{RP8}\label{ap:RP8}
+\end{equation}
+This also sums, since $\varepsilon<\delta/32$. Equations (\hyperref[ap:RP5]{RP5}),
+(\hyperref[ap:RP7]{RP7}) and (\hyperref[ap:RP8]{RP8}) prove (\hyperref[ap:RP1]{RP1}). Their
+inputs are uniform for $h_N,G_{N,t}$, so the same argument proves $\sup_N\int
+Z_{R,N}D_{R,N}^{\alpha+\varepsilon}<\infty$. The possibly large fixed $m$ and its unevaluated
+constant cause no problem: no limit in $m$ or $\chi$ is taken.
+
+\section{Return heights, affine copies and the pair potential}\label{sec:potential}
+\subsection{An exponential moment for return height}\label{sec:ap27}
+For $R=\sigma,o$, let $H_\pi$ be the common binary height of the two words in
+$\pi\in\mathcal H_R$, and put
+\[
+T_R(q,z)=\sum_{\pi\in\mathcal H_R}
+ 3^{-n_\pi}c_\pi^q z^{H_\pi}.
+\]
+There are $q_h\in(q_*,2.6936)$ and $z_h>1$ such that
+\begin{equation}
+\boxed{\qquad T_R(q,z_h)<\infty
+\quad(5/3\le q\le q_h),\qquad R=\sigma,o.\qquad}
+\tag{RW1}\label{ap:RW1}
+\end{equation}
+Neither parameter is numerically enclosed. The assertion includes all gap values, all word
+heights and all later binary excursions.
+
+To prove it near $q_*$, mark binary length in the deleted-loop operator of Section~\ref{sec:ap19} by $z$. Its
+complete nucleus return matrix is
+\[
+K^\dagger(q,z)=K_q(z)-z w_q(1)E_{11}.
+\]
+The geometric return tail (\hyperref[ap:TB2]{TB2}) makes this matrix continuous near
+$(q_*,1)$, and its spectral radius there is strictly below one. Choose $q_h>q_*$ and $z_1>1$
+sufficiently close to these values that the spectral radius remains below one and
+$z_1(999/1000)<1$. The occupation reward at $G=(1,-1)$ before a nucleus return also has a
+length moment: unfold the potential in (\hyperref[ap:TB4]{TB4}) and use $Q_q^H
+B_{\rm hit}\le(999/1000)^H B_{\rm hit}$. Its value at $G$ is positive, since the connector in Section~\ref{sec:ap19} leads from
+$G$ to the nucleus with positive weight. Thus $\mathbf1_G\le B_{\rm hit}/B_{\rm hit}(G)$ bounds this reward by a
+geometric series. The reward at $S_1$ is a nucleus reward. The finite resolvent of
+$K^\dagger(q_h,z_1)$ sums all subsequent excursions and both rewards.
+
+The first-hit word correspondence (\hyperref[ap:CR2]{CR2}), now with both marks, gives
+\begin{equation}
+T_{R_c}(q,z)=z w_q(1)
+ U^\dagger_{q,z}(S_1,(1,-c)),\qquad c=1,2.
+\tag{RW2}\label{ap:RW2}
+\end{equation}
+In particular $T_R(q_h,z_1)<\infty$. This extends the root length moment from
+(\hyperref[ap:PM7]{PM7}) to the initial first-hit law as well.
+
+At $q_b=5/3$, the sum of the two binary bit weights satisfies
+\[
+w_{q_b}(0)+w_{q_b}(1)
+=\frac{1+3^{2/3}}{2^{5/3}}<\frac{37}{38}.
+\]
+Indeed $3^{2/3}<25/12$ and $2^{5/3}>19/6$, by cubing. For $z_b=75/74$, the total marked bit
+weight is below $75/76$. The sum over all binary words, which contains either first-hit
+family, is at most 76. Hence $T_R(5/3,z_b)\le76$. Choose $z_h=\min(z_1,z_b)>1$. Each summand
+is log-affine in $q$; Hölder interpolation between $5/3$ and $q_h$ proves
+(\hyperref[ap:RW1]{RW1}), in particular $T_R(2,z_h)<\infty$.
+
+\subsection{Transfer of divergence between the two arguments}\label{sec:ap28}
+Use the chronological binary maps of (\hyperref[ap:CM3]{CM3}) and the connector words
+$e=00111010000$, $f=10000000111$. Their exact maps are
+\[
+B(x)=b_e(x)=\frac{81x+292}{2048},\qquad
+C(x)=b_f(x)=\frac{81x+4891}{2048},\qquad
+oB=C\sigma.
+\]
+Both have four ones, common density coefficient $c=81/2048$, and Haar Jacobian $1/81$. The
+binary expansion gives
+\begin{equation}
+\begin{aligned}
+h(Bx)&\ge c h(x),& h(oBx)&\ge c h(\sigma x),\\
+P_o(Bx)&\ge c^2P_\sigma(x),&D_o(Bx)&\ge cD_\sigma(x).
+\end{aligned}
+\tag{DC1}\label{ap:DC1}
+\end{equation}
+The initial zero in $e$ is allowed in the binary density expansion. It is not a positive-gap
+return to $\sigma$; the source-space statement of Section~\ref{sec:ap19} is unchanged.
+
+For comparison, $\sigma \gamma_2=\gamma_2o$ gives the reverse density copy, with coefficient $d=3/4$ and
+Jacobian $1/3$. Thus, for every $t>0$,
+\begin{equation}
+\boxed{\begin{aligned}
+A_\sigma(t)&\le81c^{-2}A_o(ct),&
+A_o(t)&\le3d^{-2}A_\sigma(dt),\\
+\lambda\{D_\sigma>t\}&\le81\lambda\{D_o>ct\},&
+\lambda\{D_o>t\}&\le3\lambda\{D_\sigma>dt\}.
+\end{aligned}}
+\tag{DC2}\label{ap:DC2}
+\end{equation}
+These are lower bounds on the parent integrals over the image of a single copy, rearranged as
+upper bounds for the child quantities. They neither sum marginal return prefixes nor change a
+complete return family.
+
+\subsection{The folded potential for the three-address estimate}\label{sec:ap33}
+Set $J=[2.6933,2.6936]$. Use the folded pair operator and hitting potential $B_{\rm hit}$ from Section~\ref{sec:ap15},
+with $\mathcal A=\{(1,-2),(2,-8)\}$ and its rational majorant weights $\widehat
+w=(154765,994564)/10^6$. The witness (\nolinkurl{collision-triple-occupation.json}) defines a
+nonnegative folded potential $p$, even on the zero-exponent axis, such that for every $q\in
+J$,
+\begin{equation}
+\begin{gathered}
+p(0,0)=0,\qquad p(S_1)=5,\quad p(S_2)=37,\qquad 0\le p\le74B_{\rm hit}\le370,\\
+\mathcal T_q^{\rm fold}p\le
+\begin{cases}
+\eta p,&s\notin\mathcal A,\\
+\Lambda p,&s\in\mathcal A,
+\end{cases}
+\qquad \eta=\frac{999}{1000},\quad\Lambda=\frac{2501}{2500}.
+\end{gathered}
+\tag{TC1}\label{ap:TC1}
+\end{equation}
+Here $\mathcal T_q$ has the actual binary weights $w_q(e)=3^{(q-1)e}2^{-q}$. The finite
+correction is $p_{\rm raw}=74B_{\rm hit}-\mathsf C/2^{32}$ on 62,953 states of the graph in the box
+$d\le12$, $|z|\le10000$, with $\mathsf C=0$ elsewhere. Every correction is nonnegative and at
+most $74B_{\rm hit}$. The checker verifies $\widehat{\mathcal T}p_{\rm raw}\le p_{\rm raw}$ at all
+62,951 non-nucleus graph states. Outside that graph, successor values have only decreased, so
+the inequality for $74B_{\rm hit}$ from Section~\ref{sec:ap15} applies. Paths can leave the graph.
+
+Set $p(0,z)=\min\{p_{\rm raw}(0,z),p_{\rm raw}(0,-z)\}$ and leave the other values unchanged.
+This preserves the inequalities. At odd zero-exponent states the two folded children
+interchange under $z\mapsto-z$ and both have weight $\widehat w(0)$. At even states use
+positivity and the minimum of the two inequalities; at positive exponents successor values
+only decrease. Section~\ref{sec:ap15}'s weight comparison then gives the factor $\eta$ off the nucleus. On
+the nucleus, uniform upper weights $(15460941,99356930)/10^8$ give the exact row ratios
+\[
+\frac{268528604101129571}{268435456000000000},\qquad
+\frac{7948637970639805957}{7945689497600000000},
+\]
+both below $\Lambda$. The construction uses 700 monotone integer updates. The final
+inequalities, the extension outside the graph and the zero-axis argument prove (\hyperref[ap:TC1]{TC1}).
+
+For the cut in Lemma~\ref{lem:earlysplit}, the checker verifies the two starting values
+$p(1,-2)=5$ and $p(1,-1)=117675631/536870912>1/5$
+for $o$ and $\sigma$, respectively.

@@ -1,0 +1,4 @@
+# Keep the bytes covered by each release's SHA256SUMS intact on checkout.
+* text=auto eol=lf
+*.pdf binary
+*.zip binary

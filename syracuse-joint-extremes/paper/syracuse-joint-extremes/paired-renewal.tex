@@ -1,0 +1,984 @@
+\section{Joint exceedances at the critical exponent}\label{sec:joint}
+
+We retain the product error $e_R^P$ from \eqref{ap:PD4}.
+Throughout this section $R$ is either $\sigma$ or $o$, and $q=q_*$
+unless an exponent is explicitly varied. Thus $K_1=K_\sigma$,
+$K_2=K_o$ and likewise $C_1=C_\sigma$, $C_2=C_o$ for the
+product-weighted constants. Write
+\[
+ a=h(y),\quad b=h(Ry),\quad D=\min(a,b),\quad P=ab .
+\]
+Subscripts $R$ and $N$ distinguish the argument and the finite-depth law
+when needed. The measure $P\,d\lambda$ weights a point by the product of
+its two densities. A return contributes differently to the tails under
+this measure and under Haar probability.
+
+\subsection{First returns and the estimates used below}
+Write $b_0(x)=x/2$ and $b_1(x)=(3x+1)/2$, so
+$\gamma_k=b_0^{k-1}\circ b_1$. In \emph{stationary address order}
+the outermost map comes first. In \emph{chronological order} the first
+bit acts first, so $b_{e_1\ldots e_H}=b_{e_H}\circ\cdots\circ b_{e_1}$.
+Thus the two descriptions of a binary word reverse one another.
+
+For a word $u=(u_1,\ldots,u_n)$ of $n$ gaps let
+$g_u=\gamma_{u_1}\circ\cdots\circ\gamma_{u_n}$, $H_u=\sum_i u_i$
+and $c_u=3^n2^{-H_u}$. Pair $u,v$ at equal gap depth $n$, so both
+maps have Haar Jacobian $3^{-n}$. Require that some $y\in g_u\Z_3$
+satisfy $Ry\in g_v\Z_3$. Stop at the first positive gap depth at which
+$g_v^{-1}Rg_u=o$, testing prefixes in stationary address order.
+Write $\mathcal H_R$ for these first hits. Equality of the slopes
+$3\cdot2^{H_v-H_u}=3$ forces equal binary lengths at a hit.
+For $\pi=(u,v)$ denote the common length, coefficient and gap depth
+by $H_\pi,c_\pi,n_\pi$ and put $I_\pi=g_u\Z_3$.
+Let $A_\pi,B_\pi$ be the two branch densities there,
+$d_\pi=\min(A_\pi,B_\pi)$ and $P_\pi=A_\pi B_\pi$, extended by zero.
+Multiplication of the two positive address expansions gives
+\begin{equation}\label{eq:jointdecomp}
+ P=Z_R+\sum_{\pi\in\mathcal H_R}P_\pi,\quad Z_R\ge0,\qquad
+ (d_\pi,P_\pi)(g_u x)=(c_\pi D_o(x),c_\pi^2 P_o(x)).
+\end{equation}
+We call the rescaled pair $(d_\pi,P_\pi)$ on $I_\pi$ a \emph{copy}
+and $A_\pi,B_\pi$ its two designated marginal branches.
+The decomposition holds because the stopped prefixes are disjoint in the \emph{pair} of address
+spaces. Different pairs can use the same marginal prefix. At depth $N$
+retain $n_\pi\le N$ and take the child densities at $N-n_\pi$.
+
+We collect the four inputs to the proof of Theorem~\ref{thm:introjoint}.
+The tags below refer to the proofs in Sections~2--7. The original
+pair of affine maps stays fixed even when the internal carry states
+vary.
+
+\begin{enumerate}
+\item Use the binary carry $(d,z)$ for the map $x\mapsto3^dx-z$,
+with bit weights $w_q(e)=3^{(q-1)e}2^{-q}$ as in
+Section~\ref{sec:ap10}. Fold negative exponents by swapping the
+coordinates, including the weight change in that section. The $ij$
+entry of $M(q)$ sums folded path weights from $S_i$ to $S_j$ up to
+the first positive visit to $\{S_1,S_2\}$, where
+$S_1=(1,-2),\,S_2=(2,-8)$ (\S3, \hyperref[ap:RT4]{RT4}). On $[8/3,27/10]$ its Perron root crosses one at a unique
+$q=q_*$ in $(2.6933,2.6936)$. Both limiting minima have infinite
+$q$th moment (\S\S3--4, \hyperref[ap:RT1]{RT1}--3, \hyperref[ap:TB1]{TB1}, \hyperref[ap:CM1]{CM1}, and \S7, \hyperref[ap:DC2]{DC2}).
+Indeed \hyperref[ap:DC2]{DC2} compares the tails at thresholds differing by fixed
+factors, so the divergence in \hyperref[ap:CM1]{CM1} transfers by layer cake.
+For $\pi\in\mathcal H_R$ put $m_\pi=3^{-n_\pi}c_\pi^q$.
+The root masses on $\mathcal H_o$ sum to one. Write
+$g_R=\sum_{\mathcal H_R}m_\pi$, so $g_o=1$ and $0<g_\sigma<\infty$.
+With expectation under the root masses, $\mu=\E\log c_\pi>0$,
+$\E c_\pi^{-1}<24/25$ and $m=\E n_\pi<\infty$.
+For some $z_0>1$ and $q_h>q$ one has
+\begin{equation}\label{eq:jointheight}
+ \sum_{\mathcal H_R}3^{-n_\pi}c_\pi^s z_0^{H_\pi}<\infty
+ \qquad(5/3\le s\le q_h).
+\end{equation}
+These are the complete inverse-gap laws (\S\S4--7,
+\hyperref[ap:SE8]{SE8}, \hyperref[ap:CR1]{CR1}, \hyperref[ap:KC5]{KC5}, \hyperref[ap:PM7]{PM7}, \hyperref[ap:RW1]{RW1}). Here $n_\pi\le H_\pi$ and
+$\mu\ge-\log\E c_\pi^{-1}>0$.
+\item A word first crosses $\Theta\ge1$ when $c_u>\Theta$ and all proper gap
+prefixes have coefficient at most $\Theta$. For pairs stopped at the first
+of their two crossings, of common gap depth $n$ and current
+coefficients $U,V$, the sum of $3^{-n}(UV)^{q/2}$ is bounded
+independently of $\Theta$ (\S5, \hyperref[ap:KC10]{KC10}). This counts paths with their
+multiplicities.
+\item Put $\alpha=q-2$. Uniformly in $N$, including $N=\infty$,
+$P_{R,N}$ is bounded in $L^{4/3}$, and
+$\int P_{R,N}D_{R,N}^{\,s}$ is bounded for $0\le s<\alpha$.
+For any fixed $\eta>0$ there is $\delta>0$ such that
+\[
+ \int Z_{R,N}D_{R,N}^{\,\alpha+\delta}
+ +\int_{\{\max(a,b)>D^{1+\eta},\,D>1\}}P D^{\alpha+\delta}\ll1 .
+\]
+Here and in the sequel a finite-depth integrand uses finite-depth
+densities in every factor. These facts follow from rectangular cover
+estimates and the strictly subcritical kernel killed at the root
+(\S\S4 and~6, \hyperref[ap:SE1]{SE1}, \hyperref[ap:PM1]{PM1}--3, \hyperref[ap:RP1]{RP1}--8).
+Indeed $4/3<q/2$. For the second integral take $1<\chi<q/2$ so close
+to $q/2$ that $(\chi-1)(2+\eta)>\alpha$, then use \hyperref[ap:RP5]{RP5} and layer
+cake. Choose $\delta$ within this margin and the gain of \hyperref[ap:RP1]{RP1}.
+\item For $\varsigma=q-1$ there is a folded pair potential $0\le p\le370$.
+Under the pair operator it contracts by $999/1000$ away from $S_1,S_2$
+and grows by at most $\Lambda=2501/2500$ there (\S7, \hyperref[ap:TC1]{TC1}).
+Its values at $o,\sigma$ are $5$ and $117675631/536870912$.
+The proof uses the rational drift inequalities, zero-axis symmetry and exterior extension in \S7.
+\end{enumerate}
+
+\begin{table}[htbp]
+\caption{Principal checks in \texttt{scripts/verify-collision-}\emph{name}\texttt{.py}}
+\label{tab:certificates}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Check & Finite calculation & Analytical use \\
+\midrule
+\texttt{carry-entrance} & Source bounds & Entrance sum (\S2.3) \\
+\texttt{joint-eight-thirds} & Potential at $8/3$ & Subcriticality (\S3.1) \\
+\texttt{joint-return} & Returns at $27/10$ & Supercriticality (\S3.1) \\
+\texttt{return-threshold} & Stopped potential, \hyperref[ap:RT12]{RT12} & Two-state crossing (\S3.1) \\
+\texttt{threshold-bracket} & Excursion bounds & Return laws and covers (\S\S3--6) \\
+\texttt{triple-occupation} & Pair potential \hyperref[ap:TC1]{TC1} & Tails and critical moments (\S\S8.2--8.4) \\
+\texttt{tail-ratio} & Three-state bounds & Exponent and constants (\S\S8.5--8.7) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the ratio, Section~\ref{sec:jointratio} uses the path identity \hyperref[ap:CR2]{CR2},
+the swap relation \hyperref[ap:RT5]{RT5} and the hitting potential \hyperref[ap:TB3]{TB3}.
+The drift in Section~\ref{sec:jointdrift} uses \hyperref[ap:TB2]{TB2} and \hyperref[ap:SE8]{SE8}.
+Section~\ref{sec:absolutejoint} uses the chronological law \hyperref[ap:CT3]{CT3} and
+\hyperref[ap:CT5]{CT5}, \hyperref[ap:TB3]{TB3} and the branch inequality \hyperref[ap:CM4]{CM4}.
+
+\subsection{A crossing estimate for three addresses}\label{sec:jointcross}
+Let $R_0(y)=y$, $R_1(y)=Ry$ and $R_2=R_l$ with $l\in\{0,1\}$.
+Let $\mathcal W(x,\Theta)$ consist of first-crossing words $w$ from
+Input 2 with $x\in g_w\Z_3$. Write $w[j]$ for outer bit $j$,
+numbered from one. We need the set
+\[
+ E(\Theta,K)=
+ \left\{y\,\middle|\,
+ \begin{aligned}
+ &\exists\, w_i\in\mathcal W(R_i y,\Theta)\ (i=0,1,2),\\
+ &\exists\,1\le j\le\min(K,H_{w_l},H_{w_2})\ \text{such that}\\
+ &w_l[i]=w_2[i]\ (1\le i<j),\qquad w_l[j]\ne w_2[j]
+ \end{aligned}
+ \right\}.
+\]
+
+\begin{lemma}[early splits]\label{lem:earlysplit}
+With $\kappa_{\rm split}=10^{-6}$ and $\epsilon=1/40000000$, uniformly in $R$ and $l$,
+\[
+ \lambda E(\Theta,\lfloor\kappa_{\rm split}\log \Theta\rfloor)\ll \Theta^{-q-\epsilon}
+ \qquad(\Theta\ge2).
+\]
+\end{lemma}
+\begin{proof}
+First consider just the two different arguments. If their first-crossing
+gap depths differ by at least $k\ge1$, stop both at the earlier depth
+$n$. In order of crossing write their current coefficients as $U>\Theta$,
+$V\le \Theta$, and put $s=\Theta/V$. Under the scalar tilted law of
+\cite[Lemma~4.2]{Energy}, $\mathbb Q_2(b)=3\cdot4^{-b}$, a continuation $w$ first crossing $s$ costs
+$3^{-|w|}\le s^{-2}\mathbb Q_2(w)$ in Haar measure. A later crossing
+at least $k$ gaps away therefore costs at most
+\[
+ s^{-2}\mathbb Q_2(c_{w|k-1}\le s)
+ \le s^{-3/2}\gamma^{k-1}
+ \le s^{-q/2}\gamma^{k-1},\qquad \gamma<19/20 .
+\]
+Here $\gamma=\E_{\mathbb Q_2}c_{w|1}^{-1/2}$ as in the proof of~\cite[Lemma~S.2]{Energy}.
+After $n$ common gaps the Jacobian of the relative map remains
+$1/3$ since the two words have equally many factors of three.
+The price of either orientation is at most
+$3\Theta^{-q}\gamma^{k-1}3^{-n}(UV)^{q/2}$.
+Input 2 bounds their sum by $O(\Theta^{-q}\gamma^{k-1})$.
+
+For the remaining triples set $H=\max H_i$, $\ell_i=H-H_i$,
+$v=\max n_i-\min n_i$. All crossing coefficients are in $(\Theta,3\Theta/2]$,
+so $\ell_i\le2(v+1)$. Pad each binary word at its inner end by $\ell_i$ zeros.
+Its map becomes $\bar g_i(x)=3^{n_i}2^{-H}x+Y_i$, with
+$0\le Y_i\le H\Theta/2$ from the real prefix sum: a one adds half of the
+current coefficient and a zero leaves the translation unchanged.
+The initial maps $A_i=\bar g_i^{-1}R_i\bar g_0=3^{d_i}x-z_i$ have
+$|d_i|\le v+1$ and $|z_i|\ll (H+1)2^{\ell_i}$.
+Indeed for $R_i(x)=3^{a_i}x+b_i$ one has
+$-z_i=2^H3^{-n_i}(3^{a_i}Y_0+b_i-Y_i)$.
+Each relative translation has only powers of three in its denominator.
+Compatibility supplies a point in $\Z_3^2$ on the relative graph, so
+for a relative exponent $d$, $3^{\max(0,-d)}z$ is integral.
+In particular there are $O((H+1)^2\,12^{2(v+1)})$ initial triples
+for fixed lengths. The two partner bits are determined at every step
+by the carry parity rule. Reading inner to outer gives a single
+length-$H$ path from the initial maps to $(R_i)$, of weight
+$3^{-n_0}(c_{u_0}2^{-\ell_0})^q$. Its common ball has Haar measure
+at most $3^{-n_0}$, hence costs at most $\Theta^{-q}2^{q\ell_0}$ per unit
+of path weight. The lengths, initial maps and base bits recover all
+three words.
+
+Extend $p$ to negative exponents by
+$p(d,z)=3^{d\varsigma}p(-d,-3^{-d}z)$. Write $F_{ij}$ for its value
+on $A_jA_i^{-1}$ times $3^{d_i\varsigma}$, and
+$V^0=(F_{01}F_{02}F_{12})^{1/3}$. Swapping makes $F_{ij}=F_{ji}$.
+If $e_i$ are the three bits then
+$d_i'=d_i+e_i-e_0$ and
+$w_q(e_0)3^{d_i'\varsigma}=3^{d_i\varsigma}w_q(e_i)$.
+Input 4 hence gives $\mathcal T F_{ij}\le\Lambda F_{ij}$ for the
+same triple operator $\mathcal T$ on the two base bits. If one pair is
+off the stopping states and their reflections, H\"older gives
+$\mathcal T V^0\le\theta V^0$, where
+$(999\Lambda^2/1000)^{1/3}<\theta=19999/20000$.
+When all coordinates are distinct and all pairs are stopping states,
+they are consecutive powers $(x,ox,o^2x)$ up to relabelling and change
+of base. Bit one fixes this configuration. Bit zero leads to
+$(x,3x+1,9x+4)$, where either next bit merges two coordinates.
+Set $V=0$ on coincident triples, $V=V^0/1000$ on the relabelled
+zero-bit successors, and $V=V^0$ elsewhere. A coincidence persists.
+Since $w_q(1)+\Lambda/1000<\theta$, all rows satisfy
+$\mathcal T V\le\theta V$.
+
+Cut at time $H-j$ immediately before the duplicate pair merges
+(Figure~\ref{fig:cut}).
+Its relative map there is $\sigma$ or its inverse: cancelling the
+common $j-1$ outer bits leaves $b_0^{-1}b_1=\sigma$, as defined above. The corresponding $F_{ij}$ is at least
+$9^{-j}/5$ since terminal exponents are zero or one.
+The other two pairs end at $R$ or its inverse with terminal
+$F_{ij}\ge1/5$. Following the actual suffix in
+$\mathcal T F_{ij}\le\Lambda F_{ij}$ gives $F_{ij}\ge16^{-j}/5$
+at the cut for each of these pairs, using $w_q(e)\ge1/8$ and $\Lambda<2$.
+All three coordinates are still distinct there: the duplicate merges
+at the next step, and a cross-argument coincidence would persist to
+the terminal maps. Thus $V\ge16^{-j}/5000$ at the cut.
+At the source $V\le370\,3^{2(v+1)}$. Iterating contraction to the
+cut and summing over all suffixes costs at most
+$5000\,32^j\theta^{H-j}V(\mathrm{source})$.
+
+\begin{figure}[htbp]
+\centering
+\JECut
+\caption{\JECutCaption}\label{fig:cut}
+\end{figure}
+
+For $v\le v_0$ and $j\le K$ the length tuples number at most
+$(1+H)^6$. The preceding bounds give, at fixed $H$,
+\[
+ C \Theta^{-q}(1+H)^8\theta^H e^{20(v_0+1)}(32/\theta)^K .
+\]
+Here $12^2\,3^2\,2^6<e^{20}$. Sum over $H>\log \Theta/\log(3/2)$,
+absorbing the polynomial in $\theta^{-H/2}$. Take
+$v_0=\kappa_{\rm split}\log \Theta$ and $K=\lfloor\kappa_{\rm split}\log \Theta\rfloor$.
+The loss $(20+\log(32/\theta))\kappa_{\rm split}<24\cdot10^{-6}$ is less than
+$-\log\theta/(4\log(3/2))$. If $v>v_0$, some different-argument pair
+has delay at least $v_0/2$. Its bound gains the power
+$-\kappa_{\rm split}\log\gamma/2>\epsilon$.
+\end{proof}
+
+\subsection{The two defects}\label{sec:jointgain}
+For $P>0$ set $l_\pi=P_\pi/P$ and define
+\begin{align}
+ L_R&= Z_R D^\alpha+
+       \sum_\pi P_\pi(D^\alpha-d_\pi^\alpha),\label{eq:jointL}\\
+ \mathcal J_R&=\sum_\pi (1-l_\pi)d_\pi^q .\label{eq:jointJ}
+\end{align}
+Both vanish where $P=0$. The second quantity charges every returned
+ball in which the Haar tail counts a point, even when its product
+weight is small.
+
+\begin{lemma}[integrable defects]\label{lem:jointgain}
+For some $\tau>0$, $\int(1+D^\tau)(L_R+\mathcal J_R)\,d\lambda\ll1$.
+The bound is uniform in finite depth for both arguments.
+\end{lemma}
+\begin{proof}
+The integrands without the extra factor are bounded by $2PD^\alpha$.
+Input 3 handles $D\le4$, the residual, and $\max(a,b)>D^{1+\eta}$,
+for any fixed $\eta>0$. On the rest, take $\ell$ large enough that
+$D^{\alpha+\tau}\le z_0^{H_\pi}$ when $H_\pi\ge \ell\log D$, initially
+allowing $\tau\le1$. Equation~\eqref{eq:jointheight} at exponent two
+and the bounded integral of $P_o$ pay for these terms.
+
+At each fixed gap length the hit words form a matching. Given $u$ the
+identity $Rg_u=g_vo$ determines the height, numerator and hence the
+word $v$; conversely it determines $u$ from $v$ by the same injectivity.
+Thus the sum of $P_\pi$ at lengths at most $\ell\log D$ with
+$d_\pi\le D^{1-\xi}$ is at most
+$\ell\log D\,D^{1-\xi}(a+b)\le2\ell\log D\,P D^{-\xi}$.
+This has finite integral after multiplying by $D^{\alpha+\tau}$
+for $\tau<\xi/2$, by Input 3. For the remaining copies we may
+shorten the height bound to $H_\pi<\delta_H\log D$ for any prescribed
+$\delta_H>0$. Indeed choose $\xi,s,\tau>0$ small enough that
+$s<\alpha$ and
+$\alpha+\tau-(1-\xi)(\alpha-s)<\delta_H\log z_0$. On the discarded range
+$D^{\alpha+\tau}\le d_\pi^{\alpha-s}z_0^{H_\pi}$. Changing variables
+in each copy now costs at most
+$\int P_o D_o^{\alpha-s}\sum_\pi3^{-n_\pi}c_\pi^{q-s}z_0^{H_\pi}$.
+
+At each bit on the way to a designated branch, call the unused
+alternative its \emph{sibling} at that bit.
+Each marginal branch loss $a-A_\pi$ or $b-B_\pi$ is the sum of the
+at most $H_\pi$ sibling densities encountered by following its binary
+prefix. This telescopes the two positive branches, also for a finite
+tail with its own remaining number of gaps. If every such sibling is
+at most $D^{1-\zeta}$, then $D-d_\pi\le H_\pi D^{1-\zeta}$ and
+\[
+ 1-l_\pi\le(a-A_\pi)/a+(b-B_\pi)/b\le2H_\pi D^{-\zeta}.
+\]
+The inequalities
+\[
+ D^\alpha-d_\pi^\alpha\le D^{\alpha-1}(D-d_\pi),
+ \qquad d_\pi^q\le P_\pi D^\alpha
+\]
+bound the sum by $O(\log D\,P D^{\alpha+\tau-\zeta})$ after
+multiplication by $D^\tau$. Input 3 gives integrability for $\tau<\zeta/2$.
+Using the full sibling on the larger marginal here controls
+\eqref{eq:jointJ} even if the two minima are equal.
+
+It remains to treat points where both designated branches exceed
+$D^{1-\xi}$ and one of their siblings exceeds $D^{1-\zeta}$.
+Choose $\nu,\eta>0$ with $\nu<1/2$ and
+$(1-\nu)(q+\epsilon)>q+\eta$. In the preceding choices take
+$2\delta_H<\kappa_{\rm split}(1-\nu)$, $2\delta_H\log(3/2)<1-\nu$, and
+$\xi_*=\max(\xi,\zeta)<\nu$. On $t<D\le2t$, $t\ge4$ dyadic, put
+$\Theta=t^{1-\nu}$. Call this shell balanced when restricted to
+$\max(a,b)\le D^{1+\eta}$. In each marginal take the subdensity
+of addresses whose coefficient has never exceeded $\Theta$, through
+the available gap depth. Drop the points where either such subdensity
+exceeds $t^{1-\xi_*}/2$. The stopped bound~\cite[Lemma~S.2]{Energy} with $m=r\ge2$
+and $\epsilon=1$ bounds their measure by
+$O_r(\Theta^{r-1}t^{-r(1-\xi_*)})$, including the Haar preimage factor
+three. The infinite-depth stopped submeasure is
+dominated at each residue level by its finite-depth survivor measure,
+so the same moment bound follows by conditional expectation and Fatou.
+Take $r$ so large that the exceptional measure decays faster
+than $t^{-q-\eta}$. At every other contributing point each of the
+three branches has positive subdensity from crossing addresses, hence
+lies in one of their crossing balls almost everywhere. All prescribed
+prefixes have multiplier at most $(3/2)^{H_\pi}<\Theta$, so the two words
+at the repeated argument first differ at a bit $j\le H_\pi\le\kappa_{\rm split}\log \Theta$.
+Lemma~\ref{lem:earlysplit} bounds the measure by $O(\Theta^{-q-\epsilon})$.
+On the balanced shell the total integrand is $O(t^{q+\eta+\tau})$.
+Both shell sums converge after decreasing $\tau$ within the strict
+margins above. The argument uses the full family and all its
+multiplicities. At finite depth a crossing address must simply cross
+before the depth ends.
+\end{proof}
+
+\subsection{Renewal and the constants}
+Put $\mathfrak D_R=\int L_R\,d\lambda$. For $t>0$ let
+\[
+ F_R(t)=\lambda\{D_R>t\},\qquad
+ A_R(t)=\int_{\{D_R>t\}}P_R\,d\lambda .
+\]
+Define the signed Haar forcing and the positive product forcing by
+\begin{align*}
+ e_R(t)&=F_R(t)-\sum_{\pi\in\mathcal H_R}3^{-n_\pi}F_o(t/c_\pi),\\
+ e_R^P(t)&=A_R(t)-\sum_{\pi\in\mathcal H_R}3^{-n_\pi}c_\pi^2 A_o(t/c_\pi).
+\end{align*}
+Let $I_R=\int_0^\infty t^{q-1}e_R(t)\,dt$.
+
+\begin{theorem}[joint tail and depth constants]\label{thm:jointlimits}
+With the means $\mu,m$ from Input 1, put
+$K_R=g_R I_o/\mu$ and $C_R=g_R\mathfrak D_o/(\alpha\mu)$.
+Then $t^q F_R(t)\to K_R>0$ and $t^\alpha A_R(t)\to C_R>0$ as
+$t\to\infty$. At finite depth,
+\begin{align*}
+\lim_{N\to\infty}\frac1N\int D_{R,N}^{q}\,d\lambda
+ &=(\mu/m)qK_R,\\
+\lim_{N\to\infty}\frac1N\int P_{R,N}D_{R,N}^{\alpha}\,d\lambda
+ &=(\mu/m)\alpha C_R .
+\end{align*}
+The moments $\int D_R^s$ and $\int P_R D_R^{s-2}$ have simple-pole
+asymptotics as $s\uparrow q$. Their respective residues, defined by
+multiplication by $q-s$, are $qK_R$ and $\alpha C_R$.
+The upper bounds $A_{R,N}(t)\ll t^{-\alpha}$ and
+$F_{R,N}(t)\ll t^{-q}$ hold uniformly in $N$.
+\end{theorem}
+\begin{proof}
+For the product forcing \eqref{eq:jointdecomp} gives a residual on
+$D>t$ and the copy weights $P_\pi$ on $d_\pi\le t<D$.
+Thus $e_R^P\ge0$ and $\alpha\int t^{\alpha-1}e_R^P=\mathfrak D_R$.
+For Haar the pointwise defect is $\mathbf1_{D>t}-\sum_\pi\mathbf1_{d_\pi>t}$.
+At each $t>0$ the count is bounded by $P/t^2$, since
+$d_\pi^2\le P_\pi$ and the copy products sum to at most $P$.
+Insert $1=Z_R/P+\sum_\pi l_\pi$ on $\{P>0\}$. After integration
+against $s t^{s-1}$, its absolute value costs at most
+\[
+ (Z_R/P)D^s+\sum_\pi l_\pi(D^s-d_\pi^s)
+                 +\sum_\pi(1-l_\pi)d_\pi^s .
+\]
+At $s=q+\tau$ this is at most
+$C D^\tau(L_R+\mathcal J_R)$: use $P\ge D^2$ and
+$1-v^s\le(s/\alpha)(1-v^\alpha)$ for $0\le v\le1$.
+At $s=q-\tau>2$ the parent and all copies are separately integrable
+by the subcritical moment and \eqref{eq:jointheight}, decreasing
+$\tau$ if necessary. Consequently
+the Mellin integral of $e_R$ is absolutely convergent and differentiable
+in an open interval about $q$. The overlap estimate is essential here.
+At $s=q$ both terms defining $e_R$ have infinite Mellin integral
+separately, by critical divergence in Input~1 and $g_R>0$.
+
+For either tail use the log transform $\mathcal L_R(x)=e^{\omega x}T_R(e^x)$
+with $(T,\omega)=(F,q)$ or $(A,\alpha)$, and similarly $f_R$ for its
+forcing. Then $\mathcal L_R=f_R+\nu_R*\mathcal L_o$, with
+$\nu_R=\sum_\pi m_\pi\delta_{\log c_\pi}$.
+At the root the renewal measure is $U=\sum_{j\ge0}\nu_o^{*j}$.
+For small $\delta>0$, subcritical moments give
+$\mathcal L_o(x)\ll e^{\delta x}$ and $\E c_\pi^{-\delta}<1$, hence the
+remainder $\nu_o^{*j}*\mathcal L_o(x)$ vanishes, also on bounded intervals.
+The law has positive mean and an exponential moment of the absolute
+increment by \eqref{eq:jointheight}. For the pairs $((1),(1))$,
+$((5,2,1,1,4),(1,1,1,8,2))$ and $((5,1,2,1,1,4),(1,1,2,1,7,2))$,
+the update $A\mapsto\gamma_j^{-1}A\gamma_i$ at successive gaps $(i,j)$
+first returns to $o$ at the last gap. The multipliers are $3/2$,
+$3^5/2^{13}$ and their product $3^6/2^{14}$. Thus support differences
+include $\log(3/2)$ and $\log(3^5/2^{13})$. Their ratio is irrational by
+unique factorisation (exponent determinant $-8$), excluding every
+translated lattice.
+
+For $\ell>0$ smooth by integrating over $[x-\ell,x]$. The smoothed forcing
+is directly Riemann integrable: it is continuous and the sum of its
+unit-bin suprema is bounded by a fixed multiple of $\|f_o\|_1$.
+The key renewal theorem on the real line, applied to the positive and
+negative parts as in the implicit renewal argument of
+\cite[p.~3219, Case~(a)]{JOC}, gives the limit
+$\ell\int f_o/\mu$ for the smoothed $\mathcal L_o$. These averages are uniformly
+bounded: occupation of any unit interval is bounded by
+$e\sum_{j\ge0}(\E c_\pi^{-1})^j$, by the first visit and Markov's
+inequality. At $\sigma$ the smoothed $f_\sigma$ tends to zero, and
+dominated convergence through $\nu_\sigma$ multiplies the root limit
+by $g_\sigma$. Monotonicity of $T_R$ squeezes $\mathcal L_R(x)$ between the
+adjacent interval integrals divided respectively by
+$(e^{\omega \ell}-1)/\omega$ and $(1-e^{-\omega \ell})/\omega$.
+Let $\ell\downarrow0$. This proves both tail limits with the displayed
+constants.
+
+The sign of the Haar constant deserves care. Write
+$W(s)=\sum_{\mathcal H_o}3^{-n_\pi}c_\pi^s$.
+Then $1-W(s)=\mu(q-s)+O((q-s)^2)$. For $s<q$ near $q$,
+\[
+ \int_0^\infty t^{s-1} e_o(t)\,dt
+     =\frac{1-W(s)}s\int D_o^s\,d\lambda .
+\]
+If $I_o=0$, differentiability of the left side implies bounded moments
+as $s\uparrow q$, contradicting strong critical divergence by Fatou.
+The tail limit is nonnegative, so $I_o>0$.
+Since $0<\alpha<1$, concavity gives
+$\E c_\pi^{-\alpha}\le(\E c_\pi^{-1})^\alpha<1$.
+Thus $\int Z_o=(1-\E c_\pi^{-\alpha})\int P_o>0$, and
+$D_o>0$ where $Z_o>0$, so $\mathfrak D_o>0$. Layer cake applied to
+the two tail limits gives the stated moment residues.
+
+For the depth limits use either observable $D^q$ or $PD^\alpha$.
+Write $M_N$ for its root integral and $d_N$ for the integral of the
+parent observable minus all its returned copies. In the weighted case
+this difference is $L_{o,N}$. In the Haar case it is
+$D_{o,N}^q-\sum_\pi d_{\pi,N}^q$, bounded in absolute value by
+$C(L_{o,N}+\mathcal J_{o,N})$ by the level-set estimate above at $s=q$.
+Cut off continuously at $K<D_{o,N}<2K$, retaining values below $K$.
+Lemma~\ref{lem:jointgain} puts the discarded integral at $O(K^{-\tau})$.
+On the cutoff each parent or fixed copy converges in integral by
+martingale convergence, nonsingularity and the $L^{4/3}$ bound for the
+products. Each remaining copy is bounded there by $(2K)^\alpha P_{\pi,N}$
+for either observable. Their total integral costs at most
+$(2K)^\alpha\sup_n\int P_{o,n}$ times the corresponding tail of
+$\sum_\pi3^{-n_\pi}c_\pi^2$. Thus $d_N$ converges to $qI_o$ or
+$\mathfrak D_o$ respectively, using Fubini for the signed forcing.
+Changing variables in the returned observables gives
+$M_N=d_N+\sum_\pi m_\pi M_{N-n_\pi}$, with negative depths zero.
+The renewal masses of the positive integer increments $n_\pi$ satisfy
+$u_j\le1$ and $\sum_{j\le N}u_j\sim N/m$ by the elementary renewal
+theorem. Convolving with $d_N$ gives the root slope $\lim d_N/m$.
+At $\sigma$ the forcing integrals are uniformly bounded by the same
+lemma. Dividing its first-hit equation by $N$ and using the root
+linear bound for dominated convergence multiplies this slope by $g_\sigma$.
+
+Finally let $f_{o,N}^P(x)=e^{\alpha x}e_{o,N}^P(e^x)$.
+Its integrals over $[z-1,z]$ are bounded uniformly by
+$C\min(e^{\alpha z},e^{-\tau z})$: at negative $z$ use $\sup\int P_{o,N}$,
+and at positive $z$ use layer cake in \eqref{eq:jointL} and
+Lemma~\ref{lem:jointgain}. Iterate finite renewal with both marks
+$(\log c_\pi,n_\pi)$ and negative depths zero. Summing this common
+envelope against the unit-interval occupation bound proves a uniform
+bound on the smoothed product tail. Monotonicity removes the smoothing.
+At $\sigma$ the same forcing envelope and finite first-hit mass give
+the same bound after one first-hit decomposition.
+The Haar bound follows from $P_{R,N}\ge D_{R,N}^2$.
+\end{proof}
+
+\subsection{A numerical enclosure for the ratio}\label{sec:jointratio}
+The common integral $I_o$ cancels from $K_\sigma/K_o$. To compute
+the remaining first-hit mass, add $G=(1,-1)$ to the two marks of
+$M(q)$ in Input~1. Stop the folded binary carry at its first positive
+visit to $\{S_1,S_2,G\}$. In that order the three-state return matrix
+$\mathsf M_3=(m_{ij})$ has first row $(w_q(1),0,w_q(0))$.
+
+\begin{corollary}[relative joint tail constants]\label{cor:tailratio}
+The two tail laws satisfy
+\[
+ 0.15459429 < K_\sigma/K_o=C_\sigma/C_o < 0.15460462 .
+\]
+Their common exponent satisfies $2.693495<q_*<2.693549$.
+\end{corollary}
+\begin{proof}
+Use the unfolded chain first. Write $U^\dagger$ for occupation after
+deleting only the bit-one loop at $S_1$. The inverse-word correspondence
+(\hyperref[ap:CR2]{CR2}) gives $w_q(1)U^\dagger(S_1,S_1)=1$ and
+$w_q(1)U^\dagger(S_1,G)=g_\sigma$. Mark all three states and their coordinate
+swaps, and call their unfolded first-return matrix $\widetilde{\mathsf M}_3$. Its marked states
+communicate: the original four do by (\hyperref[ap:RT5]{RT5}), the zero bit leads from
+$S_1$ to $G$, and from $G$ the folded word $00111$ reaches $S_1$.
+Swapping gives the reflected paths. Hence each marked state has a
+fixed path to $S_1$ avoiding its bit-one loop. Appending that path
+bounds its deleted-loop occupation by a finite multiple of
+$U^\dagger(S_1,S_1)$.
+
+For the row $x=w_q(1)U^\dagger(S_1,\cdot)$ on the six marks,
+decomposition at consecutive marks gives
+\[
+ x=w_q(1)e_1^{\mathsf T}+x(\widetilde{\mathsf M}_3-w_q(1)E_{11}).
+\]
+Thus $x\widetilde{\mathsf M}_3=x$ since $x_1=1$. The swap factors of (\hyperref[ap:RT5]{RT5})
+extend to the third mark. With
+$D_{\rm swap}=\operatorname{diag}(3^{q-1},3^{2(q-1)},3^{q-1})$ we have
+\[
+ \widetilde{\mathsf M}_3=
+ \begin{pmatrix}
+ A&B\\ D_{\rm swap}^{-1}BD_{\rm swap}^{-1}&D_{\rm swap}^{-1}AD_{\rm swap}
+ \end{pmatrix},
+ \qquad \mathsf M_3=A+BD_{\rm swap}^{-1}.
+\]
+Swapping the two blocks of a left eigenvector with these factors is
+an involution. By irreducibility the positive left eigenvector is
+unique up to scale, hence $x=(\ell,\ell D_{\rm swap})$ with $\ell=(1,r,g_\sigma)$.
+The last two columns of $\ell\mathsf M_3=\ell$ give
+\begin{equation}\label{eq:tailratio-marked}
+ T=\frac{m_{32}}{1-m_{22}},\qquad
+ g_\sigma=\frac{w_q(0)}{1-m_{33}-T m_{23}} .
+\end{equation}
+For the exponent check, the total first-return mass to $S_1$ alone is
+$F=w_q(1)+g(m_{31}+T m_{21})$, where $g$ denotes the right side of
+\eqref{eq:tailratio-marked} at the trial exponent. This follows by
+summing all intervening visits to $S_2,G$. The two positive denominators
+in \eqref{eq:tailratio-marked} ensure convergence of that sum.
+The mass is below one on the subcritical side of the unique crossing
+and equals one at criticality by Perron normalization. Conversely,
+$F<1$ gives finite root occupation by summing its successive powers,
+and $F>1$ gives divergence and excludes the critical case.
+
+For numerical comparison we use two all-state bounds on excursions.
+The hitting potential $B_{\rm hit}$ of (\hyperref[ap:TB3]{TB3}) has value $1/2$ at the two
+original marks, so $2B_{\rm hit}$ bounds either of their first-hit columns.
+For the $G$ column we construct a second potential $B_G$ on the same
+profile grid, assigning boundary values $0,0,1$ at $S_1,S_2,G$.
+The same rational checks give the off-mark drift inequality, the
+exponent-four interface, zero-axis symmetry and exterior domination
+by $(1+|z|/3^d)^{-1}$. Thus $B_G$ bounds the entire future first hit
+of $G$ before either other mark. The comparison holds at every
+exponent in the bracket of Input 1.
+
+The checker retains $d\le14$ and $|z|\le30000$. Its lower rows
+discard exits. Its upper rows charge every exit the appropriate
+all-state bound. Interior self-loops are summed geometrically, and
+250 Bellman steps start from zero below and the all-state bounds
+above. Induction bounds paths of arbitrary duration after every
+step. The graph has $199262$ states. The arithmetic rounds outwards
+on a grid of mesh $2^{-32}$. At $q=2.693495$ the upper matrix gives
+$F<0.99999744$. At $q=2.693549$ the lower matrix gives
+$F>1.00000026$. This proves the stated bracket.
+
+On this narrowed interval the bit-zero weight decreases and the
+bit-one weight increases. Rounding the respective extrema to a grid
+of mesh $10^{-8}$ gives uniform lower weights $(15458272,99352699)/10^8$
+and upper weights $(15458852,99354875)/10^8$. The resulting bounds
+for the entries needed in \eqref{eq:tailratio-marked} are
+\[
+\begin{array}{c|rrrrr}
+2^{32}\ \text{times}&w_q(0)&m_{22}&m_{23}&m_{32}&m_{33}\\ \hline
+\text{lower}&663927726&4286289810&115251&16656841&100384\\
+\text{upper}&663952638&4286480980&157249&16741545&136960 .
+\end{array}
+\]
+Both denominators in \eqref{eq:tailratio-marked} are positive even at
+the upper entries. Monotonicity in all five entries gives the enclosure.
+\end{proof}
+
+\subsection{The return drift}\label{sec:jointdrift}
+A first return in gap depth may span several binary returns. We
+compute the drift for both stopping rules.
+\begin{proposition}[return drift]\label{prop:jointdrift}
+For the inverse-gap return law at $o$, the log drift, the mean gap depth
+and the factor converting each tail residue to its finite-depth slope satisfy
+\[
+ 2.67256<\mu<2.85506,\enspace 7.1619<m<7.4972,\enspace
+ 0.37315<\mu/m<0.38083 .
+\]
+The mean log amplification $d_{\rm bin}$ at a chronological unfolded
+binary return satisfies
+\[
+ d_{\rm bin}=w_q(1)\mu<\mu<2.85506,\qquad w_q(1)=3^{q-1}2^{-q}.
+\]
+\end{proposition}
+\begin{proof}
+Vary the exponent $s$ near $q$. Write $F(s)$ for the folded first-return
+mass to $S_1$ alone, $B(s)=B(s,1)$ for the unfolded first-return mass to $S_1$
+alone, and $w_s(1)=3^{s-1}2^{-s}$. On the two orientations of $S_1$ the
+first-hit matrix has diagonal entries $u$ and off-diagonal entries
+$3^{s-1}v,3^{1-s}v$ by the swap identity. Hence $F=u+v$ and
+$B=u+v^2/(1-u)$. At $q$, $F=1$ and $v>0$ by communication. Summing
+at the other two folded marks uses the positive denominators of
+\eqref{eq:tailratio-marked}. The exponential excursion bound (\hyperref[ap:TB2]{TB2})
+and these strict margins justify the identities and differentiation
+on a neighborhood of $q$. In particular $B'(q)=2F'(q)$. The binary
+word correspondence (\hyperref[ap:SE8]{SE8}), with weights at $s$, gives the inverse-gap
+mass $W(s)=w_s(1)/(1-B(s)+w_s(1))$. Differentiating at $q=q_*$ and using $\mu=W'(q_*)$ from (\hyperref[ap:PM7]{PM7}) gives
+\[
+                 d_{\rm bin}=B'(q)=w_q(1)\mu=2F'(q).
+\]
+Here $w_q(1)<1$ by the bracket of Corollary~\ref{cor:tailratio}.
+
+For $e=0,1$, let $M_e$ count occurrences of edges of weight $w_q(e)$
+in each marked excursion, with its original path weight. Write
+$v_*=(1,v_2,v_3)^{\mathsf T}$ for the right Perron vector of $\mathsf M_3$,
+and $\ell=(1,gT,g)$ for the left vector in \eqref{eq:tailratio-marked}.
+The last two components of $v_*$ solve
+$v_i=m_{i1}+m_{i2}v_2+m_{i3}v_3$.
+Counting one edge on a folded first return to $S_1$ gives
+$N_e=\ell M_e v_*$: the row sums visits before the marked excursion,
+and the column sums completions to $S_1$. Consequently
+\[
+ F'(q)=\ln(3/2)N_1-\ln(2)N_0,\qquad
+ \begin{aligned}
+ 0.132421&<N_0<0.165822,\\
+ 3.557893&<N_1<3.724301 .
+ \end{aligned}
+\]
+The checker computes each counted column by the same 250 sweeps as its
+mass column. On an edge it propagates the child's count and adds the
+child's ordinary hitting mass if the weight has the indicated bit.
+A terminal hit has count zero and its prescribed boundary mass.
+For a path of length $k$ from an unmarked state the extra charge is at
+most $k(999/1000)^k<370$ times its weight at the potential coefficients.
+Thus 370 times the corresponding global mass cap bounds the counts
+both at exits and at initialization. The lower computation starts at
+zero and discards exits. Self-loops are summed in both computations,
+including their contribution to the counted edge. The count grid has
+denominator $2^{23}$. The displayed bounds on $N_0,N_1$ and
+$0.99352699<w_q(1)<0.99354875$ from Section~\ref{sec:jointratio}
+give the stated interval for $\mu=2F'(q)/w_q(1)$. To mark gap depth, multiply
+the one-bit weight by $z$. The swap factor per exponent becomes
+$3^{q-1}z$, so the same two-orientation identity gives
+$\partial_z B(q,z)|_{z=1}=2N_1$. Differentiating (\hyperref[ap:SE8]{SE8}) gives
+$m=2N_1/w_q(1)$ and hence $\mu/m=\ln(3/2)-(N_0/N_1)\ln 2$.
+The same rounded bounds give the other two intervals. The right-vector calculation
+above also gives $v_2<8$.
+\end{proof}
+
+\subsection{Absolute lower bounds}\label{sec:absolutejoint}
+\begin{theorem}[absolute amplitudes]\label{thm:absolutejoint}
+At the shift by two the Haar and product-weighted amplitudes satisfy
+\[
+                    K_o>1.37\times10^{-8},\qquad C_o>2.05\times10^{-6}.
+\]
+Consequently $K_\sigma>2.11\times10^{-9}$ and $C_\sigma>3.16\times10^{-7}$
+by Corollary~\ref{cor:tailratio}. At every $t>0$ one also has
+$t^q F_o(t)\le t^{q-1}\int_{\{D_o>t\}}D_o\,d\lambda<28K_o$.
+\end{theorem}
+\begin{proof}
+Write $r=3/2$. We first construct returns which
+can be summed in both stationary density expansions. Concatenate
+independent primitive unfolded binary returns to $S_1$, each with
+probability $3^{-n}c^q$, $c=3^n2^{-H}$ (\hyperref[ap:CT3]{CT3}). In this chronological
+order the probability of a prescribed prefix ending at state $s$ is
+its bit weight times $V(s)/V(S_1)$. Indeed the completion of an
+unfinished block has weight equal to the first-hit mass to $S_1$,
+and each completed block restarts there. On the four original marks
+$V$ is the unfolded right Perron vector normalized at $S_1$, by
+recurrence of the finite Perron chain. Its positive-orientation
+entries are $1,v_2$. Away from those marks extend it by first hitting.
+The folded majorant $2\max(1,v_2)B_{\rm hit}$, with $B_{\rm hit}\le5$ from (\hyperref[ap:TB3]{TB3}),
+unfolds with factor $3^{\min(0,d_s)(q-1)}$ at exponent $d_s$.
+This gives $V\le80$ everywhere. Swapping coordinates gives the partner
+prefix law with denominator $V(\iota S_1)=3^{1-q}>1/7$.
+
+At either orientation the chance that some prefix coefficient falls
+below $z<1$ is at most $80z/V(\text{initial state})$. In fact its
+first downcrossings form a prefix code. On this code $w_q\le z w_{q-1}$
+as path weights, and the two bit weights at $q-1$ sum to less than
+one (\hyperref[ap:CT5]{CT5}). Start with 24 one-bit returns. All their nonempty prefixes
+have both multipliers at least $r$. Conditional on this start, failure
+of that condition later requires a downcrossing of $r^{-23}$ in at
+least one coordinate. The probability of this start and survival in
+both coordinates is therefore at least
+\[
+                   p_{\rm surv}=w_q(1)^{24}(1-640r^{-23})>0.80 .
+\]
+
+Keep returns after this start with $T<c<rT$ for which both prefix
+multipliers stayed at least $r$ up to the terminal time. Denote their
+total critical weight by $J_T$. Then
+\begin{equation}\label{eq:jointwindowmass}
+                 \liminf_{T\to\infty}J_T\ge p_{\rm surv}\ln(r)/d_{\rm bin} .
+\end{equation}
+Indeed the cumulative log multiplier is a random walk with
+mean increment $d_{\rm bin}$. By \eqref{ap:JR4} the binary words
+$1$, $000111010000$ and $0001110110000$ first return to $S_1$ with multipliers
+$r$, $r'=3^4/2^{12}$ and $rr'$. The support differences $\ln r,\ln r'$
+again exclude every translated lattice (exponent determinant $-8$).
+Applying the real-line key renewal theorem to an interval indicator
+gives limiting occupation $\ln(r)/d_{\rm bin}$. The occupation of any
+translate is bounded by $r/(1-\E c^{-1})$ by the first-visit argument
+of Theorem~\ref{thm:jointlimits}, using (\hyperref[ap:CT5]{CT5}) for this binary law.
+After the initial 24 loops subtract visits from the end of the first
+block containing a failed prefix, including that terminal visit.
+This is a stopping time for the blocks. Conditional on its position
+the subtracted occupation is a translate of the same renewal measure.
+Dominated convergence gives \eqref{eq:jointwindowmass}.
+
+Read each retained word in stationary address order. Its proper outer
+prefixes have coefficients $c/c_i<T$, where $c_i\ge r$ is the
+coefficient of the complementary nonempty chronological prefix.
+In each coordinate the word thus first crosses $T$ on its last bit.
+Both marginal lists are prefix-free. There are no duplicates, since
+either chronological word and its initial carry recover its partner.
+The stationary density expansions now give a sum of simultaneous
+copies as in (\hyperref[ap:CM4]{CM4}), also for these variable lengths. Finite subfamilies
+suffice by refining each prefix to a common binary depth and using
+positivity. Put $H_o(t)=\int_{\{D_o>t\}}D_o\,d\lambda$. For any $t>0$
+the copies with child $D_o>t$ are supported on $D_o>tT$, so
+\[
+ H_o(tT)\ \ge\ H_o(t)\sum_{\rm retained}3^{-n}c
+             \ \ge\ H_o(t)(rT)^{1-q}J_T .
+\]
+For fixed $t>0$, layer cake and the Haar tail limit give
+$(tT)^{q-1}H_o(tT)\to qK_o/(q-1)$ as $T\to\infty$. Hence
+\begin{equation}\label{eq:jointseed}
+ K_o\ge \frac{q-1}{q}\,r^{1-q}\frac{p_{\rm surv}\ln r}{d_{\rm bin}}\,
+                         t^{q-1}H_o(t).
+\end{equation}
+Using $2.693<q<2.694$, $p_{\rm surv}>0.80$, $\ln r>0.4054$ and
+$d_{\rm bin}<2.85506$ from Proposition~\ref{prop:jointdrift}, the coefficient
+of $t^{q-1}H_o(t)$ exceeds $0.0359>1/28$. This proves the
+finite-threshold assertion.
+
+To bound the last factor, let $h^{[0]},h^{[1]}$ be the zero- and one-bit
+subdensities of $h$, so $h^{[0]}(y)=h(2y)/2$ and
+$h^{[1]}(y)=r\mathbf1_{2+3\Z_3}(y)h((2y-1)/3)$. Put
+$E=\int\min(h^{[0]},h^{[1]})$ and let $\mathsf H(p)=-p\ln p-(1-p)\ln(1-p)$.
+Integrating the two branches against their own logarithms gives
+\[
+ \tfrac12\ln(4/3)=\int h\,\mathsf H\bigl(\min(h^{[0]},h^{[1]})/h\bigr)\,d\lambda
+                      \le \mathsf H(E).
+\]
+Indeed each branch has mass $1/2$, and the $h\ln h$ terms cancel
+by stationarity and integrability. Take the integrand zero on $h=0$.
+As $\mathsf H(1/31)<\frac12\ln(4/3)$, monotonicity on $[0,1/2]$ gives $E>1/31$.
+Changing variables to $y=(3x+1)/2$ yields
+\[
+ Q(x)=\min\{h(\sigma x),3h(x)\},\qquad \int Q\,d\lambda=6E>6/31 .
+\]
+
+For chronological words $e=00111$, $f=10000$ put $L=b_f\circ\sigma$.
+Direct composition gives $oL=b_e$. The two branch coefficients are
+$9s,s$ with $s=3/32$, and $L$ has Haar Jacobian $1/9$.
+Thus $D_o(Lx)\ge sQ(x)$ and
+$H_o(s/8)\ge(s/9)(6/31-1/8)$. Thus \eqref{eq:jointseed} gives
+\[
+ K_o>0.0359\,(s/8)^{1.694}(s/9)(6/31-1/8)>1.37\times10^{-8}.
+\]
+
+The word pair $(f,e)$ contributes $(9/1024)\int P_\sigma$ to the integral of
+$P_o$. Its outer bits at $y,oy$ are $0,1$, so its
+pair cylinder is disjoint from the one-bit return with outer bits
+$1,1$. That return supplies $(3/4)\int P_o$. Adding the two
+contributions yields
+$\int P_o\ge(9/256)\int P_\sigma=(27/512)\mathcal E$ by~\cite[Theorem~1.1]{Energy}.
+Write $M_Z=\int Z_o=(1-W(2))\int P_o$. Separate the one-bit atom
+from the inverse-gap law. With $\alpha=q-2$, H\"older gives
+\[
+ W(2)\le\tfrac34+(1-w_q(1))^{1-\alpha}(24/25-2w_q(1)/3)^\alpha<0.844 .
+\]
+Here $1-w_q(1)<0.0065$, $24/25-2w_q(1)/3<0.30$ and $\alpha<0.694$.
+Also $\int Z_o/D_o\le\int\max(h,h\circ o)\le3$, assigning zero
+on $P_o=0$. In fact $h$ has mass $2/3$ on $2+3\Z_3$ by the parity
+of the first geometric gap. Jensen's inequality for $x^{-\alpha}$
+under $Z_o\,d\lambda/M_Z$ gives
+\[
+ C_o\ge\frac{\int Z_oD_o^\alpha}{\alpha\mu}
+       \ge\frac{M_Z}{\alpha\mu}(M_Z/3)^\alpha,\qquad
+ M_Z>0.156\,\frac{27}{512}\,\frac{18}{25}\Delta .
+\]
+Here we used $\mathcal E\ge18\Delta/25$ from~\cite[Theorem~1.1]{Energy}.
+Substituting $\Delta>0.174$, $\alpha<0.694$ and $\mu<2.85506$ gives
+the claimed bound. The checker verifies the numerical comparisons
+for both shifts by rational arithmetic.
+\end{proof}
+
+\begin{remark}
+Chuhadar's bound $\kappa>0.54759$~\cite[Theorem~1]{Chuhadar} improves
+the two product-weighted bounds in Theorem~\ref{thm:absolutejoint}.
+Both papers use additive Haar probability. In the notation of
+\cite[Section~2]{Chuhadar}, $F$ vanishes off $2+3\Z_3$.
+On this ball set $x=(3z+1)/2$. Then $F(x)=3h(z)/2$ and
+$B(x)=h(3z+1)/2$. The Haar Jacobian is $1/3$, so
+$\int FB\,d\lambda=\tfrac14\int P_\sigma\,d\lambda$.
+Thus $\kappa=4\int FB\,d\lambda/(3\ln3-4\ln2)=\mathcal E/(2\Delta)$.
+With this additional input, the preceding proof gives
+\[
+ M_Z>0.156\cdot\frac{27}{512}\cdot 2(0.54759)(0.174),\qquad
+ C_o>4.175\times10^{-6},\qquad C_\sigma>6.45\times10^{-7},
+\]
+where the last inequality uses Corollary~\ref{cor:tailratio}.
+\end{remark}
+
+Effective upper bounds on the absolute amplitudes and rates of
+convergence for the joint Haar tails remain open.
+
+\subsection{Dependence at extreme levels}\label{sec:dependence}
+Let $U$ have Haar law and put $Y=h(U)$, $Y_j=h(3U+j)$ for $j=1,2$.
+For a common threshold $t$ write
+\[
+ p(t)=\Prob(Y>t),\qquad p_j(t)=\Prob(Y_j>t),\qquad
+ R_j(t)=\frac{\Prob(Y>t,Y_j>t)}{p(t)p_j(t)} .
+\]
+To compare equally rare events, write $Q_V(s)=\inf\{x:\Prob(V>x)\le s\}$
+and $J_j(s)=\Prob(Y>Q_Y(s),Y_j>Q_{Y_j}(s))$ for $0<s<1$.
+The Ledford--Tawn coefficient~\cite{LedfordTawn} describes the decay
+$J_j(s)\sim s^{1/\eta}\mathcal L_j(1/s)$ with $\mathcal L_j$ slowly
+varying at infinity, in the quantile formulation of
+\cite[(1)--(3)]{TTJ}. Here the factor has a positive finite limit.
+
+\begin{corollary}[fixed threshold ratios and matched quantiles]\label{cor:dependence}
+For each fixed $x,y>0$ there are finite positive constants $K_j(x,y)$
+with $K_j(1,1)=K_j$ such that, as $t\to\infty$,
+\[
+ \Prob(Y>xt,Y_j>yt)\sim K_j(x,y)t^{-q},\qquad
+ \frac{K_1(x,y)}{K_2(x,y)}=\frac{K_1}{K_2}.
+\]
+Put $\kappa=\mathcal E/(2\Delta)$ and $(d_1,d_2)=(3/5,12/5)$.
+As $t\to\infty$,
+\[
+ p_j(t)\sim d_j\kappa t^{-2},\qquad
+ \Prob(Y_j>t\mid Y>t)\sim\frac{K_j}{\kappa}t^{2-q},\qquad
+ R_j(t)\sim\frac{K_j}{d_j\kappa^2}t^{4-q}.
+\]
+In particular $R_2(t)/R_1(t)\to K_2/(4K_1)\in(1.6170,1.6172)$.
+At matched quantiles, as $s\downarrow0$,
+\[
+ J_j(s)\sim K_j(\sqrt\kappa,\sqrt{d_j\kappa})\,s^{q/2}.
+\]
+Thus $J_j(s)/s\to0$. The pair is asymptotically independent in the
+extreme-value sense with $\eta=2/q\in(0.74251,0.74253)$.
+\end{corollary}
+\begin{proof}
+Fix $x,y>0$. In the notation of \eqref{eq:jointdecomp}, put
+$\widetilde D_R=\min(a/x,b/y)$ and $\widetilde d_\pi=\min(A_\pi/x,B_\pi/y)$.
+Write $\widetilde D=\widetilde D_R$ and $b_*=\min(x,y)$. Work on $P>0$, since all the
+minima vanish elsewhere. Both factors in $l_\pi=(A_\pi/a)(B_\pi/b)$
+lie in $[0,1]$, so $l_\pi \widetilde D\le \widetilde d_\pi\le \widetilde D$. Put
+\[
+ \Phi=Z_R/P+\sum_\pi l_\pi(1-l_\pi)=1-\sum_\pi l_\pi^2 .
+\]
+The defects of Lemma~\ref{lem:jointgain} give
+\[
+ D^q\Phi\le(q/\alpha)L_R+\mathcal J_R.
+\]
+Indeed $(Z_R/P)D^q\le Z_RD^\alpha$. Split each remaining term using
+$D^q=(D^q-d_\pi^q)+d_\pi^q$. The first part costs at most
+$l_\pi(D^q-d_\pi^q)\le(q/\alpha)P_\pi(D^\alpha-d_\pi^\alpha)$
+since $D^2\le P$ and $q=\alpha+2$. The second costs at most
+$(1-l_\pi)d_\pi^q$.
+
+Inserting $1=Z_R/P+\sum_\pi l_\pi$ as in
+Theorem~\ref{thm:jointlimits} now gives
+\begin{align*}
+ &q\int_0^\infty t^{q-1}
+ \left|\mathbf1_{\widetilde D>t}-\sum_\pi\mathbf1_{\widetilde d_\pi>t}\right|\,dt\\
+ &\quad\le (Z_R/P)\widetilde D^q+
+ \sum_\pi\bigl[l_\pi(\widetilde D^q-\widetilde d_\pi^q)+(1-l_\pi)\widetilde d_\pi^q\bigr]\\
+ &\quad\le q\widetilde D^q\Phi+b_*^{-q}\mathcal J_R\ll_{x,y} L_R+\mathcal J_R .
+\end{align*}
+Here $\widetilde D^q-\widetilde d_\pi^q\le q(1-l_\pi)\widetilde D^q$ and $\widetilde D\le D/b_*$. For the
+overlap term use $\widetilde d_\pi\le d_\pi/b_*$. A small product fraction
+$l_\pi$ alone need not make $\widetilde d_\pi$ small.
+
+Each hit $\pi=(u,v)$ rescales both densities by the same multiplier,
+so $\widetilde d_\pi(g_u z)=c_\pi \widetilde D_o(z)$. Hence the tail of $\widetilde D_R$ has the same
+renewal kernel $\nu_R$ as in Theorem~\ref{thm:jointlimits}. The last
+bound makes its signed forcing integrable after the log transform.
+Since
+\[
+ D/\max(x,y)\le \widetilde D_R\le D/\min(x,y),
+\]
+the subcritical moment bound again removes the remainder.
+Smoothing and monotonicity as in that theorem give a root limit
+$K_2(x,y)$ and the limit $K_1(x,y)=g_\sigma K_2(x,y)$ at $\sigma$.
+The comparison with $D$ bounds each limit between
+$K_j/\max(x,y)^q$ and $K_j/\min(x,y)^q$. Taking $x=y=1$ gives
+$g_\sigma=K_1/K_2$.
+
+For the marginals, the binary identity \eqref{ap:CM3} gives
+$h(2x)=2h(x)$ almost everywhere on $1+3\Z_3$ by passage to the limit.
+Doubling sends the uniform law on this class to that on
+$2+3\Z_3$, so $p_2(t)=p_1(t/2)$. Since $h$ vanishes on $3\Z_3$ almost
+everywhere, $3p(t)=p_1(t)+p_1(t/2)$. Iteration gives
+\[
+ p_1(t)=3\sum_{k\ge1}(-1)^{k-1}p(2^kt)
+ \sim 3\kappa t^{-2}\sum_{k\ge1}(-1)^{k-1}4^{-k}
+ =\tfrac35\kappa t^{-2}.
+\]
+Indeed $p_1(2^kt)\to0$, and \eqref{eq:scalar} gives
+$t^2p(2^kt)\ll4^{-k}$ for large $t$. For fixed $x,y>0$, dividing
+the joint tail by $p(xt)p_j(yt)$ gives a ratio of order $t^{4-q}$.
+The common-threshold conclusions follow at $x=y=1$ using
+Corollary~\ref{cor:tailratio}.
+
+If $\Prob(V>t)\sim a t^{-2}$ with $a>0$, comparison at
+$(1\pm\varepsilon)\sqrt{a/s}$ gives $Q_V(s)\sim\sqrt{a/s}$ and
+$\Prob(V>Q_V(s))\sim s$, even in the presence of atoms.
+Set $(x,y)=(\sqrt\kappa,\sqrt{d_j\kappa})$ and $t=s^{-1/2}$.
+For fixed $0<\varepsilon<1$, the two quantiles eventually lie
+componentwise between $(1-\varepsilon)t(x,y)$ and
+$(1+\varepsilon)t(x,y)$. Apply the fixed-ratio limit at these two
+scales and let $\varepsilon\downarrow0$. This gives the stated
+equivalent for $J_j(s)$. The conditional probability is asymptotic
+to $J_j(s)/s$, which tends to zero since $q>2$.
+\end{proof}
+The raw ratio $K_2/K_1$ is about $6.47$. Dividing by the marginal
+ratio $d_2/d_1=4$ leaves a factor of about $1.617$. The ratio $6.47$
+applies when both shifts use the same pair of thresholds. At matched
+quantiles the second threshold depends on $j$.
+
+We can also compare the sizes of the two exceedances, conditional on
+both occurring. We use hidden regular variation in the sense of
+Resnick~\cite{Resnick} and Maulik and Resnick~\cite{MaulikResnick}.
+Write $V_j=(Y,Y_j)$ and $B_{x,y}=(x,\infty]\times(y,\infty]$.
+
+\begin{corollary}[hidden regular variation and conditional extremes]\label{cor:hidden}
+On $[0,\infty]^2\setminus\{(0,0)\}$ the measures
+$t^2\Prob(V_j/t\in\cdot)$ converge vaguely to a measure supported on
+the axes. On $(0,\infty]^2$ there is a second vague limit
+\[
+ t^q\Prob(V_j/t\in\cdot)\ \longrightarrow\ \Xi_j,\qquad
+ \Xi_j(B_{x,y})=K_j(x,y)\quad(x,y>0).
+\]
+The measures $\Xi_j$ are homogeneous of order $-q$ and
+$\Xi_1/K_1=\Xi_2/K_2$. Given $Y>t$ and $Y_j>t$, the law of $V_j/t$
+converges weakly to the same probability law for both shifts, with
+survival function $K_j(x,y)/K_j$ for $x,y\ge1$.
+\end{corollary}
+\begin{proof}
+At scale $t^2$, the two marginal tails above $x>0$ converge to
+$\kappa x^{-2}$ and $d_j\kappa x^{-2}$. Every $B_{x,y}$ with
+$x,y>0$ has limiting mass zero since $q>2$. These limits give the
+axis measures by differencing on rectangles away from the origin.
+
+At scale $t^q$, Corollary~\ref{cor:dependence} gives the rectangle
+limits. Replacing $t$ by $ct$ gives
+$K_j(cx,cy)=c^{-q}K_j(x,y)$ for $c>0$. Together with coordinatewise
+monotonicity this implies continuity, by squeezing nearby points
+between $(1\pm\varepsilon)(x,y)$. On either cone the scaled masses
+of compact sets are uniformly bounded for large $t$ by the relevant
+tail limits. Rectangular step functions therefore approximate each
+continuous compactly supported test function with arbitrarily small
+integral error, proving vague convergence. Homogeneity and the
+constant ratio in Corollary~\ref{cor:dependence} pass from rectangles
+to measures.
+
+For $x,y\ge1$, division by $\Prob(V_j/t\in B_{1,1})$ gives the
+claimed conditional survival limit. To exclude escape to infinity
+take $R(z)=3z+j$ and $M>1$. By Theorem~\ref{thm:jointlimits},
+\[
+ \Prob\bigl(\max(Y,Y_j)>Mt,\ \min(Y,Y_j)>t\bigr)
+ \le \frac{A_R(t)}{Mt^2}\ll M^{-1}t^{-q},
+\]
+since $YY_j>Mt^2$ on this event. Thus the conditional laws are
+tight on $[1,\infty)^2$. The continuous survival limits, including
+the marginals obtained by setting one threshold to one, determine
+their common weak limit.
+\end{proof}
+
+\begin{remark}
+Let $(A,B)$ have the common limiting law $\Xi_j|_{B_{1,1}}/K_j$ and put
+$D_\infty=\min(A,B)$ and $S=(A,B)/D_\infty$. For $r\ge1$ and any Borel
+set $H$, homogeneity of $\Xi_j$ gives
+\[
+ \Prob(D_\infty>r,\ S\in H)=r^{-q}\Prob(S\in H).
+\]
+Thus the limiting minimum has a Pareto law of index $q$ and is independent
+of the direction $S$, whose law is the same for both shifts.
+\end{remark}

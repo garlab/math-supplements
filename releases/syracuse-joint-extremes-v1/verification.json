@@ -1,0 +1,93 @@
+{
+  "title": "Joint extremes of the 3-adic Syracuse density",
+  "version": "v1",
+  "doi": "10.5281/zenodo.25309602",
+  "companion_doi": "10.5281/zenodo.25309161",
+  "prepared": "2026-12-17",
+  "pages": 45,
+  "files": {
+    "syracuse-joint-extremes.pdf": {
+      "bytes": 893337,
+      "sha256": "827697f80f604ce614e52848690b5e97e534b83d13e52295781da01fa977bf4f",
+      "md5": "3d3425f89f5fa42db008f1f14cf0d97a"
+    },
+    "syracuse-joint-extremes-v1.zip": {
+      "bytes": 3606280,
+      "sha256": "9db968a9e67a928ed479aeea747e6a4d82f43cf7f86735b2291fd792013fc400",
+      "md5": "8a40df05cf4bb5ac9b0dbc2ca78a20ba"
+    }
+  },
+  "archive_rebuilt_identically": true,
+  "verified_payloads": 43,
+  "finite_checks": 15,
+  "isolated_reproduction": {
+    "checksums_sha256": "1acac1c58af72ed3bd32b9bdc1a18ae6ebbee7009fa21ce4a2c1975867f1b7d1",
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "checks": [
+      [
+        "scripts/verify-collision-barrier-overlap.py",
+        "--write-json"
+      ],
+      [
+        "scripts/verify-collision-carry-entrance.py",
+        "--write-json"
+      ],
+      [
+        "scripts/verify-collision-joint-eight-thirds.py",
+        "--audit"
+      ],
+      [
+        "scripts/verify-collision-joint-return.py",
+        "--write-json"
+      ],
+      [
+        "scripts/verify-collision-return-threshold.py",
+        "--audit"
+      ],
+      [
+        "scripts/verify-collision-threshold-bracket.py",
+        "--audit"
+      ],
+      [
+        "scripts/verify-collision-critical-moment.py"
+      ],
+      [
+        "scripts/verify-collision-joint-tail.py"
+      ],
+      [
+        "scripts/verify-collision-stopped-endpoint.py"
+      ],
+      [
+        "scripts/verify-collision-critical-rigidity.py"
+      ],
+      [
+        "scripts/verify-collision-critical-cover.py"
+      ],
+      [
+        "scripts/verify-collision-triple-occupation.py"
+      ],
+      [
+        "scripts/verify-collision-paired-defect.py"
+      ],
+      [
+        "scripts/verify-collision-weak-endpoint.py"
+      ],
+      [
+        "scripts/verify-collision-tail-ratio.py"
+      ]
+    ],
+    "pdf_rebuild": {
+      "sha256": "827697f80f604ce614e52848690b5e97e534b83d13e52295781da01fa977bf4f",
+      "identical": true
+    },
+    "status": "passed"
+  },
+  "additional_audit": {
+    "rebuilt_witness": "collision-return-threshold.json",
+    "sha256": "2cdaeb89f59eb3789793ad909215fb768e06ad96643ff853cb1b2638f810a3c4",
+    "identical": true,
+    "lattice_states": 57559
+  },
+  "scope": "Reproduction and finite checks only. The remark after Theorem 8.6 takes Chuhadar's scalar bound as an external input. Independent review of the analytic proofs is pending."
+}

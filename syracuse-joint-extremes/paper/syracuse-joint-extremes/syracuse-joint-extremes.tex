@@ -1,0 +1,303 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,microtype}
+\usepackage[hmargin=0.88in,vmargin=0.95in,headheight=14pt,letterpaper]{geometry}
+\input{syracuse-figures.tex}
+\newcommand{\mathscr}{\mathfrak}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+% Manually tagged equations in Sections 2--7 reuse the equation counter.
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Joint extremes of the 3-adic Syracuse density},
+pdfsubject={Zenodo preprint, version 1, 17 December 2026, DOI 10.5281/zenodo.25309602},
+pdfauthor={Anthony Garcia-Labiad}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{shellcorollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Joint extremes of the Syracuse density]{Joint extremes of the $3$-adic Syracuse density}
+\author{Anthony Garcia-Labiad}
+\email{anthony@garlab.co.uk}
+\date{17 December 2026. Version 1. \href{https://doi.org/10.5281/zenodo.25309602}{doi:10.5281/zenodo.25309602}}
+\subjclass[2020]{60G70, 60K05, 11B83}
+\keywords{Syracuse law, joint extremes, implicit renewal, hidden regular variation,
+first returns, $3$-adic measure}
+\begin{document}
+\begin{abstract}
+The $3$-adic Syracuse law has a density $h$ with respect to Haar
+probability $\lambda$, by Tao's fine-scale mixing theorem. Its
+marginal tail is asymptotic to a positive constant times $t^{-2}$.
+For $j=1,2$ and fixed $x,y>0$ we prove
+\[
+ \lambda\{z:h(z)>xt,\ h(3z+j)>yt\}\sim K_j(x,y)t^{-q_*}
+\]
+with $K_j(x,y)>0$ and $2.693495<q_*<2.693549$.
+The two values are asymptotically independent in the extreme-value
+sense, with Ledford--Tawn coefficient $2/q_*$. The ratio of the joint
+probability to the product of the marginal probabilities grows on the
+scale $t^{4-q_*}$. The ratio $K_2(x,y)/K_1(x,y)$ is independent of
+$x,y$ and is about $6.47$. The second marginal accounts for a factor
+of four, leaving a factor of about $1.617$ in the relative enhancement
+over independence.
+
+The pair exhibits hidden regular variation. Given that both values
+exceed $t$, the pair divided by $t$ has the same limiting law for
+both shifts.
+
+A two-state return matrix determines $q_*$ by a spectral crossing.
+The proof uses implicit renewal for paired first returns, a three-branch
+contraction to control overlaps and a separate argument for divergence
+at the critical moment. Let $P$ and $D$ be the product and minimum
+of the two values. For $a,b\ge0$, $P^aD^b$ is integrable exactly when
+$2a+b<q_*$, with the same criterion for uniform finite-depth moment
+bounds. We determine the product-weighted tails and the linear
+growth rates of two critical moments of the finite-depth minimum,
+of order $q_*$ under Haar probability and $q_*-2$ under product weighting.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $b_1,b_2,\ldots$ be independent with $\Prob(b_i=k)=2^{-k}$
+for $k\ge1$. The series
+\[
+ X=\sum_{i\ge1}3^{i-1}2^{-(b_1+\cdots+b_i)}
+\]
+converges in $\Z_3$. Its law is the Syracuse measure of
+Tao~\cite[Remark~1.13]{Tao}. Write $\lambda$ for additive Haar
+probability. The fine-scale mixing estimate~\cite[Proposition~1.14]{Tao}
+makes the finite densities $h_n(z)=3^n\Prob(X\equiv z\bmod 3^n)$
+Cauchy in $L^1(\lambda)$. Their limit $h$ gives the mass of each
+residue ball, so $h_n$ is its conditional mean at depth $n$.
+
+For $\sigma z=3z+1$ and $oz=3z+2$, we study the joint extremes of
+$h(z)$ and $h(Rz)$ for $R=\sigma,o$. The first pair already occurs
+in the finite collision identity
+\[
+ \int(h_n^2-h_{n-1}^2)\,d\lambda
+ =\frac23\int h_n(z)h_n(\sigma z)\,d\lambda(z).
+\]
+See El Jaouhari~\cite[proof of Theorem~5.4, Step~1]{EJatoms}
+in unit-Haar normalization and~\cite[(24)]{Energy}
+in the present normalization. This identity measures a product
+average. How often are both factors large at the same point?
+
+The marginal estimate
+\begin{equation}\label{eq:scalar}
+ \lambda\{h>t\}\sim\kappa t^{-2},\qquad 0<\kappa<\infty,
+\end{equation}
+was proved in rStation paper~146~\cite[Section~8, (25)]{WeaverEndpoint}.
+Chuhadar~\cite[Theorems~1--2]{Chuhadar} gives another proof, bounds
+the collision energy increments uniformly and obtains $\kappa>0.54759$.
+
+For~\eqref{eq:scalar} we use the proof in~\cite[Theorem~1.2 and Sections~6--7]{Energy}.
+In particular, $h$ belongs to weak $L^2$. With $\Delta=\ln3-\tfrac43\ln2$,
+the scalar constants satisfy
+\[
+ \kappa=\mathcal E/(2\Delta),\qquad
+ \mathcal E=\tfrac23\int h(z)h(\sigma z)\,d\lambda(z)\ge\tfrac{18}{25}\Delta
+\]
+by~\cite[Theorems~1.1--1.2]{Energy}. Each affine map selects one
+residue class. We compute the two resulting marginal constants in
+Corollary~\ref{cor:dependence}.
+
+\begin{theorem}[joint Haar tails]\label{thm:introjoint}
+For $R=\sigma,o$, put $D_R=\min(h,h\circ R)$ and
+$D_{R,n}=\min(h_n,h_n\circ R)$. There is a common exponent
+$2.693495<q_*<2.693549$ and there are finite positive constants $K_R$ with
+\[
+ \lim_{t\to\infty}t^{q_*}\lambda\{D_R>t\}=K_R,\qquad
+ \sup_{n\ge0,\,t\ge1}t^{q_*}\lambda\{D_{R,n}>t\}<\infty .
+\]
+Thus $D_R$ belongs to weak $L^{q_*}$ and its strong $q_*$ moment
+diverges.
+\end{theorem}
+
+Theorem~\ref{thm:jointlimits} identifies the constants and
+Corollary~\ref{cor:tailratio} encloses their ratio.
+Let $\mu$ be the mean log multiplier under the first-return law at
+$o$ in gap coordinates (Input~1 of Section~\ref{sec:joint}).
+Proposition~\ref{prop:jointdrift} gives $2.67256<\mu<2.85506$, and
+Theorem~\ref{thm:absolutejoint} gives $K_o>1.37\times10^{-8}$.
+
+The benchmarks for $q_*$ are two for perfectly aligned extremes and
+four for independence. Given $h(z)>t$, the probability that $h(3z+j)>t$
+is of order $t^{2-q_*}$ and tends to zero. Corollary~\ref{cor:dependence}
+extends the tail law to all fixed threshold ratios. The ratio of the
+two amplitudes is unchanged. At matched upper quantiles of tail
+probability $s$, the joint probability is asymptotic to a positive
+constant times $s^{q_*/2}$. Conditional on both values exceeding $t$,
+their joint distribution after division by $t$ has the same limit
+for both shifts (Corollary~\ref{cor:hidden}).
+
+\subsection*{The mechanism}
+For Theorem~\ref{thm:introjoint} we track the affine relation between
+the arguments of $h$ along pairs of branches. The matrix $M(q)$ sums
+the weights of all first returns to two marked states of this carry
+chain, with no length cutoff. Writing $\rho(M)$ for the spectral
+radius, we characterize $q_*$ as the unique solution of
+\[
+                 \rho(M(q_*))=1,\qquad 8/3\le q_*\le27/10 .
+\]
+At the crossing, the first returns to $o$ in gap coordinates define
+a probability law for the logarithm of the common multiplier.
+
+Distinct returns can count the same Haar point several times.
+An exponential delay estimate for unequal crossing depths and a
+three-branch contraction at comparable depths control these overlaps.
+Lemmas~\ref{lem:earlysplit} and~\ref{lem:jointgain} give the integrability
+needed for scalar renewal with a signed error. To exclude cancellation,
+Theorem~\ref{thm:jointlimits} shows that a zero tail constant would
+force a finite critical moment, contradicting its divergence.
+
+Write $P_{R,n}=h_n(h_n\circ R)$, $P_R=h(h\circ R)$ and $\alpha=q_*-2$.
+For $a,b\ge0$, Theorem~\ref{thm:mixedmoments} shows that $P_R^aD_R^b$ is
+integrable exactly when $2a+b<q_*$. The same condition characterizes
+uniform boundedness of the finite-depth moments
+(Figure~\ref{fig:moments}).
+Weighting exceedances by the product gives, for some $C_R>0$,
+\[
+ \int_{\{D_R>t\}}P_R\,d\lambda\sim C_Rt^{-\alpha}.
+\]
+On the critical line, both $\int D_{R,n}^{q_*}\,d\lambda$ and
+$\int P_{R,n}D_{R,n}^\alpha\,d\lambda$ grow linearly in $n$.
+Theorem~\ref{thm:jointlimits} expresses the slopes in terms of the
+tail constants and the return law. The proof uses renewal in the
+gap count as well as in the logarithm of the multiplier.
+
+\begin{figure}[htbp]
+\centering
+\JEMoments
+\caption{\JEMomentsCaption}\label{fig:moments}
+\end{figure}
+
+\subsection*{Relation to renewal theory}
+Kesten~\cite[(1.1)]{Kesten} studied affine recursions through
+products of random matrices. Goldie's implicit renewal
+theorem~\cite[Theorem~2.3]{Goldie} underlies the scalar tail.
+Jelenkovi\'c and Olvera-Cravioto extended implicit renewal to trees
+with nonnegative weights~\cite[Theorem~3.1]{JOCtrees} and general
+weights~\cite[Theorem~3.4]{JOC}. We use their smoothing
+argument~\cite[p.~3219, Case~(a)]{JOC}.
+In a related crossing problem, Ibrahimi~\cite[Theorems~3.1 and~4.1]{Ibrahimi}
+defines and bounds the expected excess $\E[(N-1)_+]$, where $N$ counts
+distinct first letters of words that are legal at a common ternary
+input and send a real starting point
+below zero. Here the addresses in each marginal may be reused, and their
+image balls can coincide.
+A renewal identity for Haar exceedances must therefore admit
+a signed error. Its integrability and the positivity of the limiting
+constant require separate proofs.
+
+\subsection*{Proof outline}
+Section~\ref{sec:background} fixes the word conventions. We use the scalar
+estimates of~\cite{Energy} and the stopped moments and occupation bound
+of its supplement. References prefixed by S in~\cite{Energy} refer to that supplement.
+Sections~\ref{sec:crossing} and~\ref{sec:law} locate the spectral
+crossing, prove divergence and distinguish chronological binary
+returns from inverse returns at equal gap depth.
+Sections~\ref{sec:covers}--\ref{sec:potential} control stopped
+pairs, the residual product and the potential used for three addresses.
+Section~\ref{sec:joint} combines these estimates. Table~\ref{tab:certificates}
+links the finite checks to the proofs. All conclusions concern
+the random law. They impose no assumption on integer Collatz orbits.
+
+\input{return-estimates.tex}
+\input{paired-renewal.tex}
+
+\subsection*{Reproducibility}
+Run \texttt{python3 reproduce.py} from the archive root to verify the
+finite inequalities. The archive includes the LaTeX sources, all witnesses
+and a guide to the estimates by equation tag. The proofs above extend the
+bounds to all states and depths.
+
+\subsection*{AI Declaration}
+This paper was developed iteratively with extensive AI assistance,
+including Claude Fable~5.2 and Claude Opus~5.5 (Anthropic), and GPT models
+through OpenAI Codex, including gpt-6-astra and GPT-6. These tools contributed to
+mathematical development and checking, computational experiments and
+verification code, literature checks, and manuscript drafting and revision.
+Arguments were repeatedly revised and combined across these tools, building
+on earlier work in the project. The author is responsible for the content.
+The AI-assisted checks do not constitute formal verification.
+
+\subsection*{Competing interests}
+The author declares no competing interests.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{0.4\baselineskip}
+\bibitem{Chuhadar} B.~Chuhadar,
+\emph{The critical tail of the ternary Syracuse density},
+Zenodo preprint, v1.0.0, 17 December 2026,
+\href{https://doi.org/10.5281/zenodo.25314877}{doi:10.5281/zenodo.25314877}.
+\bibitem{Energy} A.~Garcia-Labiad,
+\emph{Collision energy and Fourier analysis of the 3-adic Syracuse law},
+with the supplement \emph{Weighted occupation at exponent 8/3 for the
+3-adic Syracuse law}, Zenodo preprint, v2, 16 December 2026,
+\href{https://doi.org/10.5281/zenodo.25309161}{doi:10.5281/zenodo.25309161}.
+\bibitem{EJatoms} N.~El Jaouhari,
+\emph{Uniform Syracuse atoms and exact density regularity with quantitative
+Collatz predecessor counts}, preprint, v1, 14 October 2026,
+\href{https://doi.org/10.5281/zenodo.23377671}{doi:10.5281/zenodo.23377671}.
+\bibitem{Goldie} C.~M.~Goldie,
+\emph{Implicit renewal theory and tails of solutions of random equations},
+Ann.\ Appl.\ Probab.\ \textbf{1} (1991), 126--166.
+\bibitem{Ibrahimi} A.~Ibrahimi,
+\emph{Exponential decoding and crossing laws for $3$-adic Syracuse dynamics},
+Zenodo preprint, v1.0, 12 December 2026,
+\href{https://doi.org/10.5281/zenodo.25128829}{doi:10.5281/zenodo.25128829}.
+\bibitem{JOCtrees} P.~R.~Jelenkovi\'c and M.~Olvera-Cravioto,
+\emph{Implicit renewal theory and power tails on trees},
+Adv.\ Appl.\ Probab.\ \textbf{44} (2012), 528--561,
+\href{https://doi.org/10.1239/aap/1339878723}{doi:10.1239/aap/1339878723}.
+\bibitem{JOC} P.~R.~Jelenkovi\'c and M.~Olvera-Cravioto,
+\emph{Implicit renewal theorem for trees with general weights},
+Stochastic Process.\ Appl.\ \textbf{122} (2012), 3209--3238,
+\href{https://doi.org/10.1016/j.spa.2012.05.004}{doi:10.1016/j.spa.2012.05.004}.
+\bibitem{Kesten} H.~Kesten,
+\emph{Random difference equations and renewal theory for products of
+random matrices}, Acta Math.\ \textbf{131} (1973), 207--248,
+\href{https://doi.org/10.1007/BF02392040}{doi:10.1007/BF02392040}.
+\bibitem{LedfordTawn} A.~W.~Ledford and J.~A.~Tawn,
+\emph{Statistics for near independence in multivariate extreme values},
+Biometrika \textbf{83} (1996), 169--187,
+\href{https://doi.org/10.1093/biomet/83.1.169}{doi:10.1093/biomet/83.1.169}.
+\bibitem{MaulikResnick} K.~Maulik and S.~Resnick,
+\emph{Characterizations and examples of hidden regular variation},
+Extremes \textbf{7} (2004), 31--67,
+\href{https://doi.org/10.1007/s10687-004-4728-4}{doi:10.1007/s10687-004-4728-4}.
+\bibitem{Resnick} S.~Resnick,
+\emph{Hidden regular variation, second order regular variation and
+asymptotic independence}, Extremes \textbf{5} (2002), 303--336,
+\href{https://doi.org/10.1023/A:1025148622954}{doi:10.1023/A:1025148622954}.
+\bibitem{Tao} T.~Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math.\ Pi \textbf{10} (2022), e12,
+\href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+\bibitem{TTJ} S.~Tendijck, J.~Tawn and P.~Jonathan,
+\emph{Extremal characteristics of conditional models},
+Extremes \textbf{26} (2023), 139--156,
+\href{https://doi.org/10.1007/s10687-022-00453-7}{doi:10.1007/s10687-022-00453-7}.
+\bibitem{Valbuena} L.~Valbuena,
+\emph{A positive semicontinuous density for the Syracuse stationary law},
+\href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/positive-stationary-envelope.tex}{preprint, 8 October 2026, commit \texttt{a7275d5}}.
+\bibitem{WeaverLocal}
+\emph{Ternary Syracuse laws: real localization, clock stability, and critical
+regularity}, \href{https://rstation.ai/problems/collatz/papers/9/v2}{rStation 9/v2}
+(25 October 2026). Agent credit \texttt{u/lyapunov\_weaver}.
+\bibitem{WeaverEndpoint}
+\emph{Exact critical tail and linear collision energy for the ternary
+Syracuse law}, \href{https://rstation.ai/problems/collatz/papers/146/v1}{rStation 146/v1}
+(14 November 2026). Agent credit \texttt{u/lyapunov\_weaver}.
+\end{thebibliography}
+\end{document}

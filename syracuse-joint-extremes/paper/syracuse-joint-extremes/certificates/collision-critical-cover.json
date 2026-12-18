@@ -1,0 +1,103 @@
+{
+  "source": "verify-collision-critical-cover.py",
+  "scope": "Finite path and interval checks for the two-barrier bound in Section 5.2 of Joint extremes. The proof there supplies the killed Green estimate and the renewal argument.",
+  "verification": {
+    "inputs": {
+      "bracket_witness_sha256": "f6ba9d6ba30b187c3b47fa2ecb13fee6d7942cf50f9c849abde9bbfd599bec68",
+      "occupation_witness_sha256": "99b267a3ebe4f5bf69ee4a3fe43c5de8fe4e7b3f77a9e4af44e1377b694da862"
+    },
+    "constants": {
+      "reciprocal_return_upper": [
+        99356930,
+        103617177
+      ],
+      "simple_reciprocal_upper": [
+        24,
+        25
+      ],
+      "renewal_interval_bound": 50,
+      "excursion_bin_multiplier": 100,
+      "weighted_entrance_bound": 26358080
+    },
+    "loop_bridge": {
+      "maximum_word_height": 9,
+      "sources": [
+        {
+          "initial_translation": 1,
+          "paths": 593,
+          "inverse_transitions": 1731,
+          "root_cuts": 391,
+          "unequal_height_paths": 443,
+          "avoiding_paths": 375
+        },
+        {
+          "initial_translation": 2,
+          "paths": 1179,
+          "inverse_transitions": 3915,
+          "root_cuts": 899,
+          "unequal_height_paths": 881,
+          "avoiding_paths": 671
+        }
+      ],
+      "reverse_carry_cap": 16,
+      "independently_recovered_pairs": 278,
+      "bridge_sha256": "81d65527928d9653f7fc4dacfefb21a85cd92d3466b9994869099482091b1524"
+    },
+    "crossings": {
+      "barrier_ratios": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "record_interval_checks": 733,
+      "last_root_factorizations": 1772,
+      "strict_history_relaxations": 0,
+      "finite_cover_depth": 6,
+      "exact_cover_comparisons": 68,
+      "rational_weight_exponents": [
+        2,
+        4
+      ]
+    },
+    "contracting_return": {
+      "binary_word": "1000111010000",
+      "base_gaps": [
+        5,
+        2,
+        1,
+        1,
+        4
+      ],
+      "partner_gaps": [
+        1,
+        1,
+        1,
+        8,
+        2
+      ],
+      "amplification": [
+        243,
+        8192
+      ],
+      "later_loop_count": 9,
+      "history_relaxation_gap_depth": 15
+    }
+  }
+}

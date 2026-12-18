@@ -1,0 +1,88 @@
+{
+  "source": "verify-collision-joint-return.py",
+  "exponent": [
+    27,
+    10
+  ],
+  "root_state": [
+    1,
+    -2
+  ],
+  "state_representation": "(d,j) means Z=j/3**max(0,-d)",
+  "depth_cap": 8,
+  "numerator_cap": 500,
+  "graph_states": 5208,
+  "graph_sha256": "2576eaa42148ead27d59f123d6a9a22b146fda968439e23e5cf7615b720f418b",
+  "rounding_bits": 96,
+  "lower_bit_weights": [
+    12192663707377456934446455860,
+    78923207767408411197014295314
+  ],
+  "last_time": 600,
+  "returned_lower_numerator": 79365473748772450459805081987,
+  "denominator": 79228162514264337593543950336,
+  "displayed_lower_bound": "1.001733111436",
+  "snapshots": [
+    [
+      1,
+      78923207767408411197014295314
+    ],
+    [
+      12,
+      78923232310668874701193782630
+    ],
+    [
+      20,
+      78925054785262896437342933493
+    ],
+    [
+      100,
+      78986846808906877432350425090
+    ],
+    [
+      500,
+      79272263549018673819508398982
+    ],
+    [
+      600,
+      79365473748772450459805081987
+    ]
+  ],
+  "amplification": {
+    "blocks": 10000,
+    "initial_weight_lower": [
+      99,
+      100
+    ],
+    "return_weight_lower": [
+      10017,
+      10000
+    ],
+    "maximum_word_length": 6000001
+  },
+  "independent_checks": {
+    "rational_transitions": 10416,
+    "first_return_enumeration_through": 16,
+    "binary_words": 8191,
+    "loop_pairs": 14,
+    "concatenations": 400
+  },
+  "example_loop_pair": [
+    [
+      5,
+      2,
+      1,
+      1,
+      4
+    ],
+    [
+      1,
+      1,
+      1,
+      8,
+      2
+    ]
+  ],
+  "conclusion": "min(r(z),r(1+3z)) is not in L^q for q >= 27/10",
+  "scope": "Lower bound for the first-return weight at q=27/10 through binary time 600. Section 2.1 of Joint extremes proves the moment obstruction by concatenation."
+}
