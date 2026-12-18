@@ -9,6 +9,7 @@ Select a title to browse the latest published version. The date and DOI refer to
 | Paper | Published | Zenodo DOI | Archives |
 |---|---|---|---|
 | [Joint extremes of the 3-adic Syracuse density](syracuse-joint-extremes/) | 2026-12-18 | [10.5281/zenodo.25309602](https://doi.org/10.5281/zenodo.25309602) | [v1](releases/syracuse-joint-extremes-v1/) |
+| [The growth of 3x+1 trees: extremal leaf counts and tilted 3-adic Syracuse laws](collatz-trees/) | 2026-11-17 | [10.5281/zenodo.24295035](https://doi.org/10.5281/zenodo.24295035) | [v1](releases/collatz-trees-v1/) |
 
 ## Reuse
 

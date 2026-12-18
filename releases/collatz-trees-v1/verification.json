@@ -1,0 +1,22 @@
+{
+  "title": "The growth of 3x+1 trees: extremal leaf counts and tilted 3-adic Syracuse laws",
+  "version": "v1",
+  "doi": "10.5281/zenodo.24295035",
+  "published": "2026-11-17",
+  "files": {
+    "collatz-trees-v1.zip": {
+      "bytes": 564228,
+      "md5": "f045d606258c75c1eb87dd64a0812970",
+      "sha256": "0b910be207a766608797ac344fdf413c45fec592c9e7520657d6f419f6ce33af"
+    },
+    "collatz-trees.pdf": {
+      "bytes": 532849,
+      "md5": "a25a8ee9ffaa1b42c40a3e3f4f7d78d7",
+      "sha256": "ffc90513a2b7c4e4f91824501ca530549a6e44f22b51e35d12652c850a7cd475"
+    }
+  },
+  "archive_members": 14,
+  "archive_crc_checked": true,
+  "zenodo_files_verified": true,
+  "verified_sha256_entries": 13
+}

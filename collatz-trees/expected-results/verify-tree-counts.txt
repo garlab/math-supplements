@@ -1,0 +1,24 @@
+PASS T1 laws at z=3/4: total mass one, projective, f_1 = (2z/(1+z), 2/(1+z))
+PASS T1 laws at z=23/30: total mass one, projective, f_1 = (2z/(1+z), 2/(1+z))
+PASS T1 laws at z=4/5: total mass one, projective, f_1 = (2z/(1+z), 2/(1+z))
+PASS T2 K_z f_k = kappa f_(k+1) exactly at z=3/4, k=1..4
+PASS T2 K_z f_k = kappa f_(k+1) exactly at z=7/10, k=1..4
+     z=3/4 exact child-ratio minima through depth three: {1: '6/7', 2: '324/481', 3: '2988788544/3673330021'}
+     as decimals: {1: '0.857143', 2: '0.673597', 3: '0.813646', 4: '0.872002', 5: '0.913098'}  maxima: {1: '1.142857', 2: '1.197505', 3: '1.129186', 4: '1.093539', 5: '1.060900'}
+PASS T3 a_1 = 6/7 at z=3/4
+PASS T3 a_3 = 2988788544/3673330021 > 4/5 > 3(1-z) = 3/4
+PASS T3 a_2 = 324/481 > 2/3
+PASS T3 complete depth-two vector and both depth-three ratio rows printed in the appendix
+PASS T3 monotone child-ratio extremes from depth 2 (Lemma in Section 6)
+PASS T3 min f_k >= C a_3^k with C = a_1 a_2 / a_3^2 = 0.872133, k <= 5
+PASS T3 floor at z=(sqrt(21)-3)/2: a_3 > 87/100 > 63/100 > 3(1-z), by rational intervals
+PASS T4 N(k,a) = sum_t C_(k-t)(a) for k <= 16 and roots [1, 2, 4, 5, 7, 10, 11, 20, -1, -5, -17, 13, 26]
+PASS T5 N(5,7) = 2 and N(5,20) = 8 (Applegate-Lagarias, Figure 2)
+PASS T5 k=1: mean over a mod 3^2 is (4/3)^k; N^-=1, N^+=2
+PASS T5 k=2: mean over a mod 3^3 is (4/3)^k; N^-=1, N^+=3
+PASS T5 k=3: mean over a mod 3^4 is (4/3)^k; N^-=1, N^+=4
+PASS T5 k=4: mean over a mod 3^5 is (4/3)^k; N^-=2, N^+=6
+PASS T5 k=5: mean over a mod 3^6 is (4/3)^k; N^-=2, N^+=8
+PASS T5 k=6: mean over a mod 3^7 is (4/3)^k; N^-=3, N^+=10
+PASS T6 N*_k(a) <= n_k(a) <= sum_(j<=k) N*_j(a) for small roots, k <= 13
+ALL CHECKS PASS

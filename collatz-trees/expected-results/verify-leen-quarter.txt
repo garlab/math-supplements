@@ -1,0 +1,5 @@
+PASS: prefix margin > 1/5000; entropy margin > 1/1600
+PASS: kappa = 41/40 > 1 (summable information bound)
+Display only: margins 0.0002141594666357878 0.0006649839971390645
+PASS: 75 exact carry-inequality examples (finite checks only)
+PASS: 2948 exact averaging endpoints and their harmonic bounds

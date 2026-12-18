@@ -1,0 +1,1190 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The growth of 3x+1 trees: extremal leaf counts and tilted 3-adic Syracuse laws},
+pdfauthor={Anthony Garcia-Labiad}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\uF}{\mathbf u_F}
+\title[The growth of $3x+1$ trees]{The growth of $3x+1$ trees: extremal leaf counts
+and tilted $3$-adic Syracuse laws}
+\author{Anthony Garcia-Labiad}
+\email{anthony@garlab.co.uk}
+\date{17 November 2026}
+\begin{document}
+\begin{abstract}
+Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. For an integer
+$a\not\equiv0\pmod3$ let $N_k^*(a)$ be the number of $n\not\equiv0\pmod 3$ with
+$T^{(k)}(n)=a$, the leaf count of the pruned tree of depth $k$ above $a$, and let
+$N^\pm(k)$ be its maximum and minimum over $a$. Applegate and Lagarias conjectured in
+1995 that $N^\pm(k)=(4/3)^{k(1+o(1))}$ (their Conjecture~C). We prove this. Combined
+with their comparison of pruned and unpruned trees, it follows that
+$\#\{n:T^{(k)}(n)=a\}=(4/3)^{k(1+o(1))}$ for every $a\not\equiv0\pmod3$, as Lagarias and
+Weiss conjectured in 1992. The bounds of Applegate and Lagarias had bases $1.302053$
+and $1.358386$.
+
+The leaf counts are related to the $3$-adic laws $\nu_z$ of the series
+\[
+ \sum_{j\ge1}3^{j-1}2^{-(g_1+\cdots+g_j)},\qquad
+ \Pr(g_j=t)=(1-z)z^{t-1}\quad(t\ge1),
+\]
+at the quarter bias $z=3/4$. We prove two estimates for these laws. First, for
+every $z$ and every $q>1$, the $L^q$ spectrum is
+\[
+ \min\Bigl\{q-1,\log_3\frac{1-z^q}{(1-z)^q}\Bigr\},
+\]
+the largest value allowed by the elementary bounds. Hence the largest cylinder
+density is subexponential when $z\ge2/3$. Second,
+under an explicit cylinder floor, the smallest cylinder density decays exactly at the
+Haar reverse-entropy rate. Leen's theorem that $\nu_{3/4}$ is absolutely continuous then
+makes that rate zero. Both proofs use exact entropy identities for $L^q$ norms of
+convolutions on $\Z/3^m$, together with the exponential separation of Syracuse words.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{Trees of inverse iterates}
+Let $T:\Z\to\Z$ be the $3x+1$ map in the form $T(n)=n/2$ for even $n$ and
+$T(n)=(3n+1)/2$ for odd $n$. Running it backwards from an integer $a$ produces a tree of
+preimages. A preimage divisible by $3$ has no further odd preimages, so following
+Applegate and Lagarias~\cite{AL1,AL2} one prunes such nodes. For
+$a\not\equiv0\pmod 3$ and $k\ge0$ put
+\[
+ \begin{aligned}
+ N_k^*(a)&=\#\{n\in\Z:\ n\not\equiv0\ (\mathrm{mod}\ 3),\ T^{(k)}(n)=a\},\\
+ n_k(a)&=\#\{n\in\Z:\ T^{(k)}(n)=a\}.
+ \end{aligned}
+\]
+Forward orbits determine their paths, so $N_k^*(a)$ is the number of depth-$k$
+leaves of the pruned tree $\mathcal T_k^*(a)$ of~\cite{AL2}, with cycles unrolled. It
+depends only on $a\bmod 3^{k+1}$~\cite[\S2]{AL1}. Put
+\[
+ N^+(k)=\max_{a\not\equiv0\,(3)}N_k^*(a),\qquad N^-(k)=\min_{a\not\equiv0\,(3)}N_k^*(a).
+\]
+Lagarias and Weiss~\cite{LW} showed that the average of $N_k^*(a)$ over the unit
+classes $a\bmod3^{k+1}$ is exactly $(4/3)^k$, and conjectured the following.
+
+\begin{conjecture}[Conjecture B of~\cite{AL1}; Lagarias--Weiss]\label{conj:B}
+For each $a\not\equiv0\pmod3$, $n_k(a)=(4/3)^{k(1+o(1))}$ as $k\to\infty$.
+\end{conjecture}
+
+Applegate and Lagarias computed $N^\pm(k)$ for $k\le30$ and proved, for all large
+$k$~\cite[Theorem~1.1]{AL1},
+\[
+ (1.302053)^k\le n_k(a)\le(1.358386)^k.
+\]
+They proposed the extremal strengthening:
+
+\begin{conjecture}[Conjecture C of~\cite{AL1,AL2}]\label{conj:C}
+Both extrema satisfy
+\[
+ N^\pm(k)=(4/3)^{k(1+o(1))}\qquad(k\to\infty).
+\]
+\end{conjecture}
+
+Their data even suggested $C_-(4/3)^k\le N^-(k)\le N^+(k)\le C_+(4/3)^k$ (Conjecture
+C$'$ of~\cite{AL1}, C$^\#$ of~\cite{AL2}). For the branching-process models of~\cite{LW}
+the analogue of Conjecture~C holds while that of C$'$ fails~\cite{AL2}.
+Kontorovich and Lagarias~\cite[Conjectures 6.1--6.2]{KL} list B and C as open in their
+2010 survey.
+
+\begin{theorem}\label{thm:C}
+Conjecture~\ref{conj:C} is true: uniformly in $a\not\equiv0\pmod 3$,
+\[
+ N_k^*(a)=(4/3)^{k+o(k)}\qquad(k\to\infty).
+\]
+\end{theorem}
+
+The proof uses the absolute-continuity theorem for the quarter-bias Syracuse law
+from Leen's unrefereed preprint~\cite[Theorem~A(a)]{Leen}; this dependence is
+detailed in \S\ref{sec:dependencies}.
+
+\begin{corollary}\label{cor:B}
+Conjecture~\ref{conj:B} is true. More precisely, $n_k(a)=(4/3)^{k+o(k)}$ uniformly in
+$a\not\equiv0\pmod 3$. In particular the tree growth constant of~\cite[Def.~2.9]{KL} is
+$\delta_3(a)=\log\frac43$ for every $a\not\equiv0\pmod3$.
+\end{corollary}
+
+The corollary follows from Theorem~\ref{thm:C} and the comparison
+$N_k^*(a)\le n_k(a)\le\sum_{j\le k}N_j^*(a)$~\cite[\S2.5]{KL};
+compare~\cite[Theorem~2.1]{AL1}. A proof
+is given in \S\ref{sec:trees}. Nothing is claimed about C$'$, about the $3x+1$
+conjecture, or about the growth rate of trees for the unaccelerated map; see
+\S\ref{sec:remarks}.
+
+\subsection{Tilted Syracuse laws}
+Fix $z\in(0,1)$. Let $g_1,g_2,\ldots$ be independent with
+$\Prob(g=t)=(1-z)z^{t-1}$ for $t\ge1$, put $\ell_j=g_1+\cdots+g_j$, and let $\nu=\nu_z$ be
+the law of
+\begin{equation}\label{eq:rho}
+ \rho=\sum_{j\ge1}3^{j-1}2^{-\ell_j}\in\Z_3 .
+\end{equation}
+For $z=1/2$ this is Tao's Syracuse random variable~\cite[\S1.4]{Tao}. The whole family
+is studied by Leen~\cite{Leen}, whose bias parameter is $1-z$. We write $\nu_n$ for the
+law of $\rho\bmod3^n$, with $\nu_0(0)=1$, and $U_n$ for the units of $\Z/3^n$.
+For $n\ge1$ put
+\[
+ f_n(x)=f_{n,z}(x)=|U_n|\,\nu_n(x)\qquad(x\in U_n),
+\]
+the density of $\nu_n$ relative to uniform probability on $U_n$. Since
+$\rho\equiv2^{-g_1}\pmod3$, each $\nu_n$ is carried by $U_n$.
+
+At $z=3/4$, these are exactly the densities introduced by Applegate and
+Lagarias~\cite[\S6, Theorem~6.1]{AL2} as normalized limiting average leaf counts
+over roots in a fixed residue class:
+\[
+ f_{n,3/4}(a)=W[a\bmod3^n].
+\]
+Their recurrence~\cite[(6.6)]{AL2} is the quarter-bias transfer identity with
+one inverse step at a time; the identification is checked in
+\S\ref{sec:transfer}. Their mean-value formula and martingale
+property~\cite[(6.9), (6.12)]{AL2} give Haar normalization and projectivity, and
+their Theorem~6.3 gives almost-everywhere convergence. With Leen's
+absolute-continuity theorem, the limit is the density of $\nu_{3/4}$ with
+respect to Haar probability on $\Z_3^\times$.
+
+We use a tilted transfer identity (Lemma~\ref{lem:transfer}), grouping inverse
+steps into branches ending at an odd preimage.
+Let $\kappa(z)=z/(3(1-z))$. The weighted count of branch words of $h$ odd steps above a
+root, with weight $z$ per inverse step, equals $\kappa(z)^h$ times the cylinder density
+$f_{h+1,z}$ at the root, up to a factor between $\frac{1+z}2$ and $\frac{1+z}{2z}$. At
+the quarter bias $z=3/4$ one has $\kappa=1$ and $z^{-1}=4/3$. Theorem~\ref{thm:C}
+therefore reduces to two estimates (Proposition~\ref{prop:reduction}): a
+subexponential upper bound for $\max f_{n,z}$ at biases near $3/4$, and a
+subexponential lower bound for $\min f_{n,3/4}$.
+
+\begin{theorem}[$L^q$ spectrum]\label{thm:Lq}
+For every $z\in(0,1)$ and every $q>1$,
+\[
+ \lim_{n\to\infty}-\frac1n\log_3\sum_{x\bmod3^n}\nu_n(x)^q
+ =\min\Bigl\{q-1,\ \log_3\frac{1-z^q}{(1-z)^q}\Bigr\}.
+\]
+Consequently
+\[
+ \max_x\nu_n(x)=3^{-n\min\{1,\log_3\frac1{1-z}\}+o(n)}.
+\]
+In particular
+$\max_{U_n}f_{n,z}=e^{o(n)}$ for every $z\ge2/3$.
+\end{theorem}
+
+The two terms in the minimum are elementary upper bounds on the spectrum: $\nu_n$
+lives on at most $3^n$ residues, and merging word probabilities can only increase
+their $q$-power sum. Shmerkin proved an analogous statement for self-similar measures
+on the line under exponential separation~\cite{Shmerkin}. Here the required
+flattening theorem is proved directly, using an exact entropy identity
+(Proposition~\ref{prop:flat-identity}) and the subgroup chain of $\Z/3^D$
+(Lemma~\ref{lem:window}).
+
+For the lower estimate, let $\theta$ be the law of $(\rho-1)/3$ conditional on
+$\rho\equiv1\pmod 3$, let $\theta_n$ be its law modulo $3^n$ and put $v_n=3^n\theta_n$.
+This law has full support. Define the Haar reverse-entropy rate and the
+negative-moment rates
+\[
+ \begin{aligned}
+ r&=\lim_{n\to\infty}\frac1{n3^n}\sum_{x\bmod3^n}-\log v_n(x),\\
+ \lambda(p)&=\lim_{n\to\infty}\frac1n\log\left(\frac1{3^n}\sum_{x\bmod 3^n}v_n(x)^{-p}\right)
+ \quad(p>0).
+ \end{aligned}
+\]
+Both limits exist, and $\lambda(p)\ge pr$ (\S\ref{sec:negative}).
+
+\begin{theorem}[negative moments]\label{thm:negative}
+Suppose that $\min_xv_n(x)\ge C\alpha^n$ for all $n\ge0$, for some $C>0$ and
+$3(1-z)<\alpha\le1$. Then $\lambda(p)=pr$ for every $p>0$, and
+\[
+ \lim_{n\to\infty}-\frac1n\log\min_xv_n(x)=r .
+\]
+\end{theorem}
+
+At $z=3/4$ the hypothesis holds with $\alpha=0.8136\ldots$ (Lemma~\ref{lem:floor}).
+Leen proved that $\nu_{3/4}$ is absolutely continuous
+(his $\theta=1/4$)~\cite[Theorem~A(a)]{Leen}.
+Absolute continuity bounds a negative moment (Proposition~\ref{prop:ac}), so $r=0$, and
+Theorem~\ref{thm:negative} gives $\min f_{n,3/4}=e^{-o(n)}$.
+
+\subsection{Scope of the method}
+The measure estimates apply across the family $\nu_z$.
+Theorem~\ref{thm:Lq} determines the spectrum for every $z\in(0,1)$ and every $q>1$.
+Theorem~\ref{thm:negative} identifies all negative-moment rates and the decay rate of
+the least cylinder density at any bias satisfying its strict floor hypothesis.
+It does not assume absolute continuity. When absolute continuity also holds,
+Proposition~\ref{prop:ac} makes the common rate zero, yielding a uniform
+subexponential lower bound. The bias $z=3/4$ is where the available inputs
+combine with the tree-counting identity to give Conjecture~C.
+
+There are also ingredients independent of this particular family.
+Propositions~\ref{prop:flat-identity} and~\ref{prop:neg-identity} give convolution
+identities on arbitrary finite abelian groups, for positive and negative powers
+respectively. Each identity expresses the gain under convolution as a sum of
+nonnegative information terms. The
+all-depth estimates additionally use the cyclic prime-power filtration,
+geometric word weights, the separation supplied by the binary decoder, and
+uniform control of the conditional laws. These identify specific inputs to
+check in other affine systems. An extension to arbitrary $p$-adic self-similar
+measures, or to other Collatz maps, is not asserted here.
+
+\subsection{Relation to other work}
+Tao's fine-scale mixing for $z=1/2$~\cite{Tao}, and its extension and quantification
+by Leen~\cite{Leen}, concern the law averaged over residues. Absolute continuity alone
+does not bound the density at a specified residue. The extra input here is
+Theorem~\ref{thm:negative}, which uses the arithmetic of word fibres. El
+Jaouhari's recent preprints~\cite{EJA,EJatoms} give proofs of the
+Applegate--Lagarias Conjecture~A on the linear growth of
+$\#\{|n|\le x:\ a\in\text{orbit}(n)\}$, and a uniform atom floor at $z=1/2$. He
+notes that Conjectures B and C do not follow from those methods~\cite[\S10]{EJA}.
+His November sequel~\cite{EJcounts} gives uniform predecessor counts with a size
+cutoff and an arrival-time budget. Such counts aggregate depths, whereas the present
+theorem controls every fixed depth uniformly over roots. These papers report formal
+verification, which is not an input to our argument and has not been replayed here. At
+$z=1/2$ the tree weight $\kappa=1/3$ is too small for the argument of
+\S\ref{sec:trees}. Kittle and Kogler~\cite{KK} prove that an absolutely continuous
+self-similar measure for a finite system of similarities in $\mathbb R^d$ has an
+$L^p$ density for some $p>1$. Their stopping argument motivates the use of a common
+absolute-continuity modulus. Proposition~\ref{prop:ac} proves the negative-moment
+statement needed here for our countable $3$-adic system.
+
+\subsection{Proof dependencies}\label{sec:dependencies}
+Apart from standard facts about entropy and measures, the only external theorem
+used in the proof is the absolute continuity of $\nu_{3/4}$ in Leen's
+Theorem~A(a)~\cite{Leen}. We do not require his $L^{41/20}$ estimate or absolute
+continuity at nearby biases. The two chains of implications are
+\[
+ \text{positive-$q$ flattening}
+ \ \Longrightarrow\ \text{Theorem~\ref{thm:Lq}}
+ \ \Longrightarrow\ \max f_{n,z}=e^{o(n)}\quad(z\ge2/3),
+\]
+\[
+ \begin{aligned}
+ \nu_{3/4}\ll m
+ &\ \Longrightarrow\ \sup_n M_p(n)<\infty\ \text{for some }p>0\\
+ &\ \Longrightarrow\ r=0
+ \ \Longrightarrow\ \min f_{n,3/4}=e^{-o(n)}.
+ \end{aligned}
+\]
+The last implication uses Theorem~\ref{thm:negative} and the elementary depth-three
+floor in Lemma~\ref{lem:floor}. Proposition~\ref{prop:reduction} then turns these
+density estimates into fixed-depth counts by tilting the branch cost on both sides
+of $z=3/4$. In particular, no limit interchange uniform in $z$ is required.
+
+\subsection{Organization}
+Section~\ref{sec:laws} collects the structure of the laws $\nu_z$.
+Section~\ref{sec:trees} proves the transfer identity, reduces Theorem~\ref{thm:C} to
+the two density estimates, and deduces Corollary~\ref{cor:B}.
+Section~\ref{sec:Lq} proves Theorem~\ref{thm:Lq}, and Section~\ref{sec:negative} proves
+Theorem~\ref{thm:negative}. Section~\ref{sec:quarter} supplies the quarter-bias inputs
+and completes the proof. The finite computations are listed in
+Appendix~\ref{app:computations}.
+
+Logarithms are natural, entropies are in nats, and $\log_3$ is written explicitly.
+For a random variable $A$ on $\Z/3^m$ and $j\le m$, $A_{<j}$ denotes $A\bmod3^j$.
+
+\section{Structure of the laws}\label{sec:laws}
+
+Throughout, $z\in(0,1)$ is fixed unless stated otherwise.
+
+\subsection{Self-similarity}
+Put $\rho'=\sum_{j\ge1}3^{j-1}2^{-(\ell_{j+1}-\ell_1)}$. It is independent of $g_1$, has
+law $\nu$, and
+\begin{equation}\label{eq:selfsim}
+ \rho=2^{-g_1}(1+3\rho').
+\end{equation}
+More generally, for a word $w=(g_1,\dots,g_n)$ of $n$ gaps with total $\ell=\ell_n$ put
+\begin{equation}\label{eq:prefix}
+ Y_n(w)=\sum_{j\le n}3^{j-1}2^{-\ell_j},\qquad
+ \rho=Y_n(w)+3^n2^{-\ell}\rho^{(n)},
+\end{equation}
+where $\rho^{(n)}$ has law $\nu$ and is independent of $(g_1,\dots,g_n)$. The word has
+probability $p(w)=p_{n,\ell}:=(1-z)^nz^{\ell-n}$, which depends only on its type
+$(n,\ell)$. There are
+$N_{n,\ell}=\binom{\ell-1}{n-1}$ words of type $(n,\ell)$, and
+$\pi_n(\ell)=\Prob(\ell_n=\ell)=N_{n,\ell}(1-z)^nz^{\ell-n}$.
+
+Since $2^{-1}\equiv2\pmod 3$, $\rho\equiv1$ exactly when $g_1$ is even. Thus
+$\nu_1(1)=\pi_1:=z/(1+z)$ and $\nu_1(2)=\pi_2:=1/(1+z)$, so $f_1(1)=2z/(1+z)$ and
+$f_1(2)=2/(1+z)$.
+
+Every unit residue has positive mass. Indeed, if $\nu_n$ is positive on $U_n$
+and $a\in U_{n+1}$, choose $g\ge1$ with $2^ga\equiv4\pmod{3^{n+1}}$.
+Such a $g$ exists because $2$ generates $(\Z/3^{n+1})^\times$.
+Equation~\eqref{eq:selfsim} then gives
+$\nu_{n+1}(a)\ge(1-z)z^{g-1}\nu_n(1)>0$. Starting with $\nu_1$, induction proves
+the assertion. Thus every conditioning on a unit cylinder below is defined.
+
+\subsection{Fibres and decoding}
+For $x_0\in\Z/3^n$ let $F(x_0,\ell)$ be the set of words of type $(n,\ell)$ with
+$Y_n(w)\equiv x_0\pmod{3^n}$, and $\nu_{n,\ell}(x_0)=|F(x_0,\ell)|/N_{n,\ell}$. Then
+$\nu_n=\sum_\ell\pi_n(\ell)\nu_{n,\ell}$. Conditionally on $\ell_n=\ell$ and
+$\rho\equiv x_0\pmod{3^n}$, the word $(g_1,\dots,g_n)$ is uniform on $F(x_0,\ell)$ and
+independent of $\rho^{(n)}$.
+
+\begin{lemma}[decoding]\label{lem:decode}
+For a word $w$ of type $(n,\ell)$, $B_w=2^\ell Y_n(w)$ is an odd positive integer with
+$B_w<2^{\ell-n}3^n$, and $(n,\ell,B_w)$ determines $w$. Consequently, if
+$3^m\ge2^{\ell-n}$, the residues $Y_n(w)\bmod 3^{n+m}$ of the words of type $(n,\ell)$
+are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+For $n=1$, $B_w=1$. For $n\ge2$ let $w^-=(g_1,\dots,g_{n-1})$. Then
+$B_w=2^{g_n}B_{w^-}+3^{n-1}$. By induction $B_{w^-}$ is odd and
+$B_{w^-}<2^{\ell-g_n-n+1}3^{n-1}$, so $B_w$ is odd and
+$B_w<3^{n-1}(2^{\ell-n+1}+1)\le2^{\ell-n}3^n$. The valuation $v_2(B_w-3^{n-1})$ recovers
+$g_n$, and then $B_{w^-}$, so induction recovers $w$. If two words of type $(n,\ell)$ had
+$Y_n(w)\equiv Y_n(w')\pmod{3^{n+m}}$, then $B_w\equiv B_{w'}$ modulo $3^{n+m}$. Both lie in
+$(0,2^{\ell-n}3^n)\subseteq(0,3^{n+m}]$, so $B_w=B_{w'}$ and $w=w'$.
+\end{proof}
+
+\subsection{Local laws}
+An \emph{affine unit map} of $\Z_3$ is $y\mapsto e+uy$ with $e\in\Z_3$ and
+$u\in\Z_3^\times$. Modulo $3^j$ it permutes the residues.
+
+\begin{lemma}[local laws of $\nu$]\label{lem:local-nu}
+Let $t\ge0$, $a\in\Z/3^t$ with $\nu_t(a)>0$ and $j\ge1$. The law of
+$(\rho-a)/3^t\bmod3^j$ conditional on $\rho\equiv a\pmod{3^t}$ is a convex combination of
+images of $\nu_j$ under affine unit maps.
+\end{lemma}
+
+\begin{proof}
+Condition further on the word $w$ of the first $t$ gaps. By~\eqref{eq:prefix} the
+conditional variable is $(Y_t(w)-a)/3^t+2^{-\ell_t}\rho^{(t)}$, with $\rho^{(t)}$
+independent of $w$ and distributed as $\nu$.
+\end{proof}
+
+For $q>1$ the function $P\mapsto\sum_uP(u)^q$ is convex and invariant under
+permutations. Hence every local law $\nu(\cdot\mid a)$ of Lemma~\ref{lem:local-nu}
+satisfies
+\begin{equation}\label{eq:localq}
+ \sum_{u\bmod3^j}\nu(u\mid a)^q\le\|\nu_j\|_q^q:=\sum_{u\bmod3^j}\nu_j(u)^q .
+\end{equation}
+The same holds for the law of $u_0\rho$, for any unit $u_0$, since multiplication by
+$u_0$ permutes cylinders.
+
+For the lower estimates we need laws of full support. For $c\in\{1,2\}$ let $\theta^{(c)}$
+be the law of $(\rho-c)/3$ conditional on $\rho\equiv c\pmod3$, so that $\theta=\theta^{(1)}$.
+Write $\theta^{(c)}_n$ for its law modulo $3^n$ and $v^{(c)}_n=3^n\theta^{(c)}_n$.
+
+\begin{lemma}\label{lem:theta}
+\begin{enumerate}
+\item $\theta^{(1)}$ is the image of $\theta^{(2)}$ under $y\mapsto y/2$.
+The densities satisfy $v^{(1)}_n(x)=v^{(2)}_n(2x)$; they have the same minimum,
+$R_n$ and $M_p(n)$ below.
+\item For $n\ge0$ and $x\in\Z/3^n$,
+$f_{n+1}(c+3x)=2\pi_c\,v_n^{(c)}(x)$. In particular
+$\min_{U_{n+1}}f_{n+1}=2\pi_1\min_xv_n(x)$.
+\item Let $n\ge0$, $x\in\Z/3^n$ and $j\ge1$. The law of $(\xi-x)/3^n\bmod 3^j$,
+for $\xi\sim\theta$ conditioned on $\xi\equiv x\pmod{3^n}$, is a convex combination of
+images of $\theta_j$ under affine unit maps.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By~\eqref{eq:selfsim}, conditionally on the parity of $g_1$, $\rho=2^{-g_1}(1+3\rho')$.
+The law of $g_1$ given that it is even equals the law of $g+1$ for $g$ distributed as
+$g_1$ given that it is odd: both are proportional to $z^{t}$ on their supports. Hence
+$\rho$ conditioned on $\rho\equiv1$ has the law of $\rho/2$ conditioned on $\rho\equiv2$.
+Writing the latter as $(2+3\xi_2)/2=1+3\xi_2/2$ gives $\theta^{(1)}=\mathrm{law}(\xi_2/2)$.
+
+(2) $\nu_{n+1}(c+3x)=\pi_c\theta^{(c)}_n(x)$ and $|U_{n+1}|=2\cdot3^n$. Since
+$\pi_1<\pi_2$, the minimum is attained on the class $c=1$.
+
+(3) Let $\rho\equiv1+3x\pmod{3^{n+1}}$. Split $\rho^{(n)}=d+3\xi'$ in~\eqref{eq:prefix},
+with $d\in\{1,2\}$ its root class and $\xi'$ distributed as $\theta^{(d)}$ given $d$. Then
+$\rho\bmod3^{n+1}$ is determined by $(w,d)$. Conditionally on $(w,d)$, the variable
+$(\xi-x)/3^n=(\rho-1-3x)/3^{n+1}$ equals
+$(Y_n(w)+3^n2^{-\ell}d-1-3x)/3^{n+1}+2^{-\ell}\xi'$. This is an affine unit image of
+$\theta^{(d)}$, and by~(1) of $\theta$.
+\end{proof}
+
+\begin{lemma}[child bounds]\label{lem:child}
+There are $0<a\le1\le b<3$, namely three times the least and greatest of
+$\theta_1(0),\theta_1(1),\theta_1(2)$, such that every child ratio satisfies
+\[
+ a\le\frac{v_{n+1}(x+3^nt)}{v_n(x)}\le b\qquad(n\ge0,\ x\in\Z/3^n,\ t\in\{0,1,2\}).
+\]
+The same bounds hold for every affine unit image of $\theta$, and for each of its
+conditional laws in a cylinder. In particular $a^n\le v_n\le b^n$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:theta}(3) with $j=1$, the vector of child ratios at a node is a
+convex combination of permutations of $(3\theta_1(t))_t$. Its entries are positive:
+$\theta_1(t)=\nu_2(1+3t)/\pi_1$, and Lemma~\ref{lem:transfer} below expresses
+$\nu_2(a)$ as a positive combination over the $g$ with $2^ga\bmod9\in\{4,7\}$. Such $g$
+exist because $2$ generates $(\Z/9)^\times$. The three entries average to one.
+\end{proof}
+
+\section{Trees and the transfer identity}\label{sec:trees}
+
+\subsection{The transfer identity}\label{sec:transfer}
+For $a\in\Z_3^\times$ and $g\ge1$ call $g$ \emph{admissible at $a$} if
+$2^ga\bmod9\in\{4,7\}$, and then put $\phi_g(a)=(2^ga-1)/3\in\Z_3^\times$. For a function
+$F$ on $\Z_3^\times$ depending on finitely many digits put
+\[
+ (K_zF)(a)=\sum_{g\ \text{admissible at }a}z^gF(\phi_g(a)).
+\]
+We regard $f_k$ as the function $a\mapsto f_k(a\bmod3^k)$ on $\Z_3^\times$.
+
+\begin{lemma}[transfer identity]\label{lem:transfer}
+For every $k\ge1$, $K_zf_k=\kappa(z)f_{k+1}$ with $\kappa(z)=z/(3(1-z))$. Hence
+$K_z^hf_1=\kappa(z)^hf_{h+1}$ for all $h\ge0$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:selfsim}, for $a\in U_{k+1}$,
+\[
+ \begin{aligned}
+ \nu_{k+1}(a)&=\sum_{g\ge1}(1-z)z^{g-1}\,\Prob\bigl(1+3\rho'\equiv2^ga\ (\mathrm{mod}\ 3^{k+1})\bigr)\\
+ &=\sum_{\substack{g\ge1\\2^ga\equiv1\,(3)}}(1-z)z^{g-1}\,\nu_k\Bigl(\frac{2^ga-1}3\Bigr).
+ \end{aligned}
+\]
+Since $\nu_k$ is carried by $U_k$, only $g$ with $(2^ga-1)/3\not\equiv0\pmod 3$, that is
+$2^ga\bmod9\in\{4,7\}$, contribute. Multiply by $|U_{k+1}|=3|U_k|$.
+\end{proof}
+
+\emph{Identification with the Applegate--Lagarias densities.}
+At $z=3/4$, separating $g=1$ from the remaining terms in the transfer identity
+gives, for $n\ge2$,
+\[
+ f_{n,3/4}(a)=\tfrac34 f_{n,3/4}(2a)+
+ \begin{cases}
+ \tfrac34 f_{n-1,3/4}((2a-1)/3),&a\equiv2,8\pmod9,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+This is precisely~\cite[(6.6)]{AL2}. At each depth the system has a unique
+solution: its matrix is $I-\tfrac34P$, where $P$ permutes the unit residues
+by multiplication by $2$. Since $f_{1,3/4}=(6/7,8/7)$ agrees
+with~\cite[(6.5)]{AL2}, induction gives $f_{n,3/4}(a)=W[a\bmod3^n]$.
+
+Since $f_1$ takes the values $2z/(1+z)$ and $2/(1+z)$, and $K_z$ is positive,
+\begin{equation}\label{eq:Zbounds}
+ \tfrac{1+z}{2}\,\kappa(z)^hf_{h+1}(a)
+ \ \le\ (K_z^h\mathbf 1)(a)\ \le\
+ \tfrac{1+z}{2z}\,\kappa(z)^hf_{h+1}(a)\qquad(a\in\Z_3^\times).
+\end{equation}
+
+\subsection{Branch words}
+A \emph{branch word} from $a\in\Z_3^\times$ is a finite sequence
+$w=(g_1,\dots,g_h)$ such that, with $a_0=a$, each $g_i$ is admissible at $a_{i-1}$ and
+$a_i=\phi_{g_i}(a_{i-1})$. Its cost is $\cost(w)=g_1+\cdots+g_h\ge h$. Let $W_h(a)$ be
+the set of branch words with $h$ letters, and $C_c(a)$ the number of branch words of
+cost $c$, of any length. The empty word has length and cost zero, so $C_0(a)=1$.
+By induction on $h$,
+\begin{equation}\label{eq:Zh}
+ Z_h(z;a):=\sum_{w\in W_h(a)}z^{\cost(w)}=(K_z^h\mathbf 1)(a).
+\end{equation}
+
+\begin{lemma}[branch decomposition]\label{lem:branches}
+For every integer $a\not\equiv0\pmod 3$ and $k\ge0$,
+$N_k^*(a)=\sum_{t=0}^kC_{k-t}(a)$.
+\end{lemma}
+
+\begin{proof}
+The preimages of $m$ under $T$ are $2m$, and $(2m-1)/3$ when $2m\equiv1\pmod 3$, which is
+then odd. If $n\not\equiv0\pmod 3$ then $T(n)\not\equiv0\pmod3$, so every node on the path
+from a counted $n$ down to $a$ is prime to $3$. Read the path upwards from $a$ and cut it
+after each odd inverse step. Each piece consists of $g-1$ doublings followed by an odd
+step, taking $b$ to $(2^gb-1)/3$. This is an integer prime to $3$ exactly when $g$ is
+admissible at $b$. After the last odd step come $t\ge0$ doublings. So the counted $n$
+correspond bijectively to pairs (branch word $w$ from $a$, $t\ge0$) with
+$\cost(w)+t=k$.
+\end{proof}
+
+\subsection{Reduction to two density estimates}
+
+\begin{proposition}\label{prop:reduction}
+Let $z_0=3/4$. Suppose that
+\begin{itemize}
+\item[(U)] $\max_{U_n}f_{n,z}=e^{o(n)}$ for every $z\in(2/3,1)$, and
+\item[(L)] $\min_{U_n}f_{n,z_0}=e^{-o(n)}$.
+\end{itemize}
+Then $(4/3)^{k-o(k)}\le N_k^*(a)\le(4/3)^{k+o(k)}$, uniformly in $a\not\equiv0\pmod 3$.
+\end{proposition}
+
+\begin{proof}
+Note that $\kappa(z_0)=1$, $z_0^{-1}=4/3$, $\min f_{1,z_0}=6/7$ and
+$\max f_{1,z_0}=8/7$. Put $M_n=\max_{j\le n}\max f_{j,z_0}$ and
+$m_n=\min f_{n,z_0}$.
+
+\emph{Upper bound.} By~\eqref{eq:Zh} and~\eqref{eq:Zbounds},
+\[
+ \#\{w\in W_h(a):\cost(w)=c\}\le z_0^{-c}Z_h(z_0;a)\le\tfrac76(4/3)^cM_{h+1}.
+\]
+Since
+$h\le c$ for words of cost $c$,
+$C_c(a)\le\frac76(c+1)(4/3)^cM_{c+1}$. By Lemma~\ref{lem:branches},
+$N_k^*(a)\le\frac76(k+1)^2(4/3)^kM_{k+1}$, and (U) gives $M_{k+1}=e^{o(k)}$.
+
+\emph{Lower bound.} Fix $\varepsilon\in(0,1)$ and put
+$\psi_\pm(z)=\log\kappa(z)-(4\pm\varepsilon)\log(z/z_0)$. Then $\psi_\pm(z_0)=0$ and
+\[
+ \psi_\pm'(z_0)=\frac1{z_0}+\frac1{1-z_0}-\frac{4\pm\varepsilon}{z_0}=\mp\frac{4\varepsilon}3 .
+\]
+Choose $z_+\in(z_0,1)$ and $z_-\in(2/3,z_0)$ with $\psi_+(z_+)<0$ and $\psi_-(z_-)<0$,
+and let $2\delta=\min\{-\psi_+(z_+),-\psi_-(z_-)\}>0$.
+
+For words of cost at least $(4+\varepsilon)h$ we have
+$z_0^{\cost}\le z_+^{\cost}(z_0/z_+)^{(4+\varepsilon)h}$. For words of cost at most
+$(4-\varepsilon)h$ we have $z_0^{\cost}\le z_-^{\cost}(z_0/z_-)^{(4-\varepsilon)h}$. By~\eqref{eq:Zbounds} at
+$z_\pm$, using $(1+z)/(2z)\le5/4$ for $z\ge2/3$, the two tails of $Z_h(z_0;a)$ are at
+most
+\[
+ \tfrac54\,e^{h\psi_\pm(z_\pm)}\max f_{h+1,z_\pm}\le\tfrac54\,e^{-2\delta h+o(h)}
+\]
+by (U), uniformly in $a$. By~\eqref{eq:Zbounds} at $z_0$,
+$Z_h(z_0;a)\ge\frac78m_{h+1}$, and by (L), $m_{h+1}=e^{-o(h)}$. Hence there is $h_0$
+such that, for $h\ge h_0$ and every $a$, the words with
+$(4-\varepsilon)h<\cost<(4+\varepsilon)h$ have total weight at least $\frac7{16}m_{h+1}$.
+There are at most $2\varepsilon h+1$ such costs. So some cost $c$ in this window has
+\[
+ C_c(a)\ge\#\{w\in W_h(a):\cost(w)=c\}\ge\Bigl(\frac43\Bigr)^c\frac{7m_{h+1}}{16(2\varepsilon h+1)} .
+\]
+Given $k\ge(4+\varepsilon)(h_0+1)$, take $h=\lfloor k/(4+\varepsilon)\rfloor$. Then
+$c<(4+\varepsilon)h\le k$, so Lemma~\ref{lem:branches} with $t=k-c$ gives
+$N_k^*(a)\ge C_c(a)$. Since $c>(4-\varepsilon)h\ge\frac{4-\varepsilon}{4+\varepsilon}k-4$,
+\[
+ \liminf_{k\to\infty}\frac1k\log\min_aN_k^*(a)\ge\frac{4-\varepsilon}{4+\varepsilon}\log\frac43 .
+\]
+Let $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B} from Theorem~\ref{thm:C}]
+Let $T^{(k)}(n)=a$ and let $i\le k$ be least with $T^{(i)}(n)\not\equiv0\pmod 3$. Then
+$m=T^{(i)}(n)$ is counted by $N_{k-i}^*(a)$, and $(i,m)$ determines $n$. Indeed, for
+$i\ge1$ the node $T^{(i-1)}(n)$ is the preimage $(2m-1)/3$ of $m$ divisible by $3$. A
+multiple of $3$ whose image is a multiple of $3$ is even, so the earlier iterates are
+obtained by doubling. Hence
+$N_k^*(a)\le n_k(a)\le\sum_{j\le k}N_j^*(a)\le(k+1)\max_{j\le k}N^+(j)$, and
+Theorem~\ref{thm:C} applies.
+\end{proof}
+
+Theorem~\ref{thm:C} follows from Proposition~\ref{prop:reduction}. Condition (U) is the
+last assertion of Theorem~\ref{thm:Lq}, proved in \S\ref{sec:Lq}. Condition (L) is
+proved in \S\ref{sec:quarter}, from Theorem~\ref{thm:negative} and Leen's theorem.
+
+\section{The \texorpdfstring{$L^q$}{Lq} spectrum}\label{sec:Lq}
+
+Fix $q>1$. Write $\|\vartheta\|_q^q=\sum\vartheta(x)^q$ for a probability $\vartheta$ on a
+finite group, and $\vartheta^{(q)}=\vartheta^q/\|\vartheta\|_q^q$ for its escort.
+
+\subsection{Self-similar bounds}
+Summing~\eqref{eq:localq} against $\nu_t(a)^q$ gives
+$\|\nu_{t+j}\|_q^q\le\|\nu_t\|_q^q\,\|\nu_j\|_q^q$. By Fekete's lemma the limit
+$\tau=\tau(q)=\lim_n-\frac1n\log_3\|\nu_n\|_q^q$ exists, and
+\begin{equation}\label{eq:fekete}
+ \begin{gathered}
+ \|\nu_n\|_q^q=3^{-\tau n+e(n)},\qquad e(n)\ge0,\qquad e(n)=o(n),\\
+ \bar e(D):=\max_{j\le D}e(j)=o(D).
+ \end{gathered}
+\end{equation}
+Put $\tau_g(q)=\log_3\frac{1-z^q}{(1-z)^q}$, so that
+$3^{-\tau_g(q)}=\sum_t\Prob(g=t)^q$. Since $\nu_n$ lives on at most $3^n$ residues,
+$\tau\le q-1$. Since $\nu_n(x)=\sum p(w)$ over words with $Y_n(w)\equiv x$, superadditivity
+of $s\mapsto s^q$ gives $\|\nu_n\|_q^q\ge\sum_wp(w)^q=3^{-\tau_g(q)n}$, so
+$\tau\le\tau_g(q)$. Theorem~\ref{thm:Lq} asserts that these are the only constraints.
+
+\subsection{An identity for the \texorpdfstring{$L^q$}{Lq} norm of a convolution}
+
+\begin{proposition}[flattening identity]\label{prop:flat-identity}
+Let $\varrho,\eta$ be probability measures on a finite abelian group and
+$\sigma=\varrho*\eta$. Let $Z$ have law $\sigma^{(q)}$, let
+$\Prob(Y=y\mid Z=s)=\varrho(y)\eta(s-y)/\sigma(s)$, and put $X=Z-Y$. Then
+\begin{equation}\label{eq:flat-identity}
+ \log\frac{\|\eta\|_q^q}{\|\varrho*\eta\|_q^q}
+ =I(X;Y)+(q-1)\,I(Z;Y)+q\,\KL(P_Y\|\varrho)+\KL(P_X\|\eta^{(q)}),
+\end{equation}
+and all four terms are nonnegative.
+\end{proposition}
+
+\begin{proof}
+For a probability $\vartheta$ and a positive function $\phi$, Gibbs' identity reads
+$H(\vartheta)+q\E_\vartheta\log\phi=\log\sum\phi^q-\KL(\vartheta\|\phi^q/\sum\phi^q)$.
+With $\phi=\sigma$ and $\vartheta=\sigma^{(q)}$ it gives
+$\log\|\sigma\|_q^q=H(Z)+q\E\log\sigma(Z)$. On the support of the coupling,
+$\sigma(Z)=\varrho(Y)\eta(X)/\Prob(Y\mid Z)$, so
+$\E\log\sigma(Z)=\E\log\varrho(Y)+\E\log\eta(X)+H(Y\mid Z)$. With $\phi=\eta$ and
+$\vartheta=P_X$ it gives
+$H(X)+q\E\log\eta(X)=\log\|\eta\|_q^q-\KL(P_X\|\eta^{(q)})$. Subtracting,
+\[
+ \log\frac{\|\sigma\|_q^q}{\|\eta\|_q^q}=H(Z)-H(X)+q\E\log\varrho(Y)+qH(Y\mid Z)-\KL(P_X\|\eta^{(q)}).
+\]
+Since $(X,Y)\mapsto(Z,Y)$ is a bijection, $H(Z)-H(X)=H(Y\mid X)-H(Y\mid Z)$. Also
+$\E\log\varrho(Y)=-H(Y)-\KL(P_Y\|\varrho)$. Substituting gives~\eqref{eq:flat-identity}.
+\end{proof}
+
+If $\Delta:=\log(\|\eta\|_q^q/\|\varrho*\eta\|_q^q)$, then
+\begin{equation}\label{eq:flat-consequences}
+ \begin{gathered}
+ I(X;Y)\le\Delta,\quad I(Z;Y)\le\tfrac{\Delta}{q-1},\quad\KL(P_Y\|\varrho)\le\tfrac\Delta q,\\
+ H(X)+q\E\log\eta(X)\ge\log\|\eta\|_q^q-\Delta .
+ \end{gathered}
+\end{equation}
+
+\subsection{A one-window lemma}
+
+\begin{lemma}\label{lem:window}
+For every $D\ge1$ and $\delta>0$ there is $\gamma_0=\gamma_0(D,\delta)>0$ with the following
+property. If $(U,V)$ are random variables on $\Z/3^D$ with $I(U;V)\le\gamma_0$ and
+$H(U+V)\le H(U)+\gamma_0$, then for some $j\in\{0,\dots,D\}$
+\[
+ H(V_{<j})\le\delta\qquad\text{and}\qquad H(U\mid U_{<j})\ge(D-j)\log3-\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+First suppose $U,V$ are independent with $H(U+V)=H(U)$. The law of $U+V$ is a mixture of
+the laws of $U+v$, $v\in\operatorname{supp}V$, all of entropy $H(U)$. By strict
+concavity of entropy these translates coincide. So $P_U$ is invariant under the subgroup
+generated by $\operatorname{supp}V-\operatorname{supp}V$, which is $3^j\Z/3^D$ for some $j$.
+Then $V_{<j}$ is constant and $U$ is uniform on each coset of $3^j\Z/3^D$.
+
+In general, suppose the lemma fails for some $D,\delta$. Then there are joint laws with
+$I(U;V)\to0$ and $\limsup[H(U+V)-H(U)]\le0$, none admitting such a $j$. By compactness
+there is a limit point, which is a product law with $H(U+V)\le H(U)$. That is the exact
+case, so some $j$ works for it, and by continuity this $j$ works along the sequence.
+This is a contradiction.
+\end{proof}
+
+\subsection{Flattening}
+
+\begin{theorem}\label{thm:flattening}
+Suppose $\tau=\tau(q)<q-1$. For every $s\in(0,1]$ there are $\varepsilon>0$ and $m_0$ such
+that for all $m\ge m_0$, every unit $u_0$ and every $F\subseteq\Z/3^m$ with
+$|F|\ge3^{sm}$: if $\eta$ is the law of $u_0\rho\bmod3^m$, then
+$\|\uF*\eta\|_q^q\le3^{-\varepsilon m}\|\eta\|_q^q$.
+\end{theorem}
+
+\begin{proof}
+Put $c=q-1-\tau>0$ and $\Lambda=m\log3$. Fix, in this order: $\delta_1=s/8$; then $D$ so
+large that $\frac1{D\log3}\le\frac s8$, $\frac{\bar e(D)}D\le\frac{cs}{16}$ and
+$\frac{2(q-1)}{D\log3}\le\frac{cs}{16}$; then $\gamma_0\le\gamma_0(D,1)$, also so small
+that two laws on $\Z/3^D$ at Kullback--Leibler distance at most $\gamma_0$ have all their
+conditional entropies $H(A\mid A_{<j})$ within $\delta_2\le1$ of each other (Pinsker and
+uniform continuity of entropy); then $\gamma_1=\gamma_0\delta_1$; then $\varepsilon>0$ with
+$2\varepsilon\le\frac s8$, $(1+\frac1{q-1})\frac{\varepsilon D\log3}{\gamma_1}\le\frac s8$ and
+$\varepsilon\le\frac{cs}{16}$; finally $m_0=16D/s$.
+
+Suppose $\Delta:=\log(\|\eta\|_q^q/\|\uF*\eta\|_q^q)\le\varepsilon\Lambda$. Take the coupling
+of Proposition~\ref{prop:flat-identity} with $\varrho=\uF$. Since $Y\in F$,
+$\KL(P_Y\|\uF)=\log|F|-H(Y)$, so by~\eqref{eq:flat-consequences}
+\begin{equation}\label{eq:HYX}
+ H(Y\mid X)=H(Y)-I(X;Y)\ge s\Lambda-2\Delta .
+\end{equation}
+
+\emph{Windows.} Cut the digits $0,\dots,m-1$ into consecutive windows of length $D$; the
+last one may be shorter, and we call it bad. For the window starting at $t$ let $U,V$ be
+the window digits of $X,Y$ in $\Z/3^D$. Given $(X_{<t},Y_{<t})$, the window of $Z$ is
+$U+V$ plus a carry that is a function of $(X_{<t},Y_{<t})$. Hence
+$H(Z)\ge\sum_WH(U+V\mid X_{<t},Y_{<t})$ and
+$H(X)=\sum_W[H(U\mid X_{<t},Y_{<t})+I(U;Y_{<t}\mid X_{<t})]$. Put
+\[
+ \begin{aligned}
+ a_W&=H(U+V\mid X_{<t},Y_{<t})-H(U\mid X_{<t},Y_{<t}),\\
+ \iota_W&=I(U;V\mid X_{<t},Y_{<t}),\qquad k_W=I(U;Y_{<t}\mid X_{<t}).
+ \end{aligned}
+\]
+The chain rule gives
+$I(U;Y\mid X_{<t})\ge k_W+\iota_W$, hence $\sum_W(k_W+\iota_W)\le I(X;Y)$. Since
+$H(Z)-H(X)=I(Z;Y)-I(X;Y)$, also $\sum_Wa_W\le I(Z;Y)-I(X;Y)+\sum_Wk_W$. Therefore
+\[
+ \sum_W\bigl[(a_W+\iota_W)+\iota_W+k_W\bigr]\le I(Z;Y)+I(X;Y)\le\Bigl(1+\frac1{q-1}\Bigr)\Delta=:\Delta_3 .
+\]
+Each bracket is the average, over $(X_{<t},Y_{<t})=(\alpha,\beta)$, of three pointwise
+nonnegative quantities: $H(U+V\mid\alpha,\beta)-H(U\mid V,\alpha,\beta)$,
+$I(U;V\mid\alpha,\beta)$, and $\KL(P_{U\mid\alpha,\beta}\|P_{U\mid\alpha})$. Call a full window
+good if its bracket is at most $\gamma_1$; at most $\Delta_3/\gamma_1$ windows are not good.
+In a good window call $(\alpha,\beta)$ good if the pointwise sum is at most $\gamma_0$. By
+Markov's inequality the remaining pairs have probability at most $\delta_1$.
+
+\emph{Structure.} For a good pair, Lemma~\ref{lem:window} with $\delta=1$ gives $j$ with
+$H(V_{<j}\mid\alpha,\beta)\le1$ and $H(U\mid U_{<j},\alpha,\beta)\ge(D-j)\log3-1$. The last
+bound transfers to the law of $U$ given $X_{<t}=\alpha$ alone, with loss $\delta_2$. Let
+$j^*(\alpha)$ be the least $j$ with $H(U\mid U_{<j},X_{<t}=\alpha)\ge(D-j)\log3-1-\delta_2$.
+This property persists as $j$ increases, because each digit carries at most $\log3$.
+So $j^*(\alpha)\le j$, and
+$H(V\mid\alpha,\beta)\le1+(D-j^*(\alpha))\log3$ for good $\beta$. Averaging over the window,
+\[
+ \E\bigl[(D-j^*(X_{<t}))\log3\bigr]\ge H(V\mid X_{<t},Y_{<t})-1-\delta_1D\log3 .
+\]
+By the chain rule, $\sum_WH(V\mid X_{<t},Y_{<t})\ge H(Y\mid X)$, and a window that is not
+good contributes at most $D\log3$. With~\eqref{eq:HYX},
+\begin{equation}\label{eq:Slower}
+ \mathcal W_+:=\sum_{\text{good}}\E\bigl[(D-j^*)\log3\bigr]\ge s\Lambda-2\Delta-\Bigl(\frac{\Delta_3}{\gamma_1}+1\Bigr)D\log3
+ -\frac{\Lambda}{D\log3}-\delta_1\Lambda .
+\end{equation}
+
+\emph{Efficiency.} Let $\eta(\cdot\mid\alpha)$ be the local laws of $\eta$ and
+$\Phi_W(\alpha)=H(U\mid X_{<t}=\alpha)+q\E[\log\eta(U\mid\alpha)\mid X_{<t}=\alpha]$, so that
+$H(X)+q\E\log\eta(X)=\sum_W\E\,\Phi_W(X_{<t})$. By Gibbs and~\eqref{eq:localq},
+$\Phi_W(\alpha)\le(-\tau D'+e(D'))\log3$ for a window of length $D'$ and every $\alpha$. In a
+good window, split at $j=j^*(\alpha)$. The lower $j$ digits contribute at most
+$(-\tau j+e(j))\log3$. For the upper digits, Gibbs gives
+$H(\vartheta)+q\E_\vartheta\log\eta'\le(q-1)\E_\vartheta\log\eta'\le-(q-1)H(\vartheta)$.
+With the definition of $j^*$, this gives
+\[
+ \Phi_W(\alpha)\le-\tau D\log3-c(D-j^*(\alpha))\log3+\bar e(D)\log3+(q-1)(1+\delta_2).
+\]
+Sum over windows. Using the last item of~\eqref{eq:flat-consequences} and
+$\log\|\eta\|_q^q=\log\|\nu_m\|_q^q\ge-\tau\Lambda$,
+\begin{equation}\label{eq:Supper}
+ c\mathcal W_+\le\Delta+\frac mD\bigl[\bar e(D)\log3+2(q-1)\bigr]+\bar e(D)\log3 .
+\end{equation}
+
+\emph{Contradiction.} Splitting the parenthesis in~\eqref{eq:Slower}, the five
+subtracted terms are at most
+\[
+ \tfrac s8\Lambda,\quad\tfrac s8\Lambda,\quad\tfrac s{16}\Lambda,\quad
+ \tfrac s8\Lambda,\quad\tfrac s8\Lambda.
+\]
+Thus
+$\mathcal W_+\ge\frac7{16}s\Lambda$. The right side of~\eqref{eq:Supper} is at most
+$(\frac3{16}+\frac1{256})cs\Lambda$, using $D/m\le s/16$ for the last term. This is
+impossible.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:Lq}}
+Suppose $\tau<\min\{q-1,\tau_g(q)\}$. Choose $L$ with $\Prob(\ell_n>Ln)\le3^{-2n}$ for all
+$n$ (Chernoff). Put $R=\lceil(L-1)\log_32\rceil$, $m=Rn$ and
+$s=\min\{1,(\tau_g(q)-\tau)/(2(q-1)R)\}$, and let $\varepsilon$ be given by
+Theorem~\ref{thm:flattening}.
+
+By~\eqref{eq:prefix} and the fibre description, conditionally on $\ell_n=\ell$ and
+$\rho\equiv x_0\pmod{3^n}$, the digits $n,\dots,n+m-1$ of $\rho$ are $y_w+2^{-\ell}\rho^{(n)}$
+modulo $3^m$. Here $y_w=(Y_n(w)-x_0)/3^n$ and $w$ is uniform on $F(x_0,\ell)$. Thus
+\[
+ \nu_{n+m}=\sum_\ell\pi_n(\ell)\nu^{[\ell]},\qquad
+ \nu^{[\ell]}(x_0+3^nx_1)=\nu_{n,\ell}(x_0)\,(\varrho_{x_0,\ell}*\eta_\ell)(x_1),
+\]
+with $\eta_\ell$ the law of $2^{-\ell}\rho\bmod3^m$ and $\varrho_{x_0,\ell}$ the law of
+$y_w\bmod3^m$. For $\ell\le Ln$ we have $3^m\ge2^{\ell-n}$. So by Lemma~\ref{lem:decode}
+the $y_w$ are distinct, and $\varrho_{x_0,\ell}$ is uniform on $|F(x_0,\ell)|$ residues.
+
+Fix $\ell\le Ln$. For $x_0$ with $|F(x_0,\ell)|\ge3^{sm}$ apply
+Theorem~\ref{thm:flattening}. For the others use Young's inequality and
+$\nu_{n,\ell}(x_0)<3^{sm}/N_{n,\ell}$. Then
+\[
+ \|\nu^{[\ell]}\|_q\le\|\nu_m\|_q\Bigl[3^{-\varepsilon m/q}\|\nu_{n,\ell}\|_q
+ +\Bigl(\frac{3^{sm}}{N_{n,\ell}}\Bigr)^{(q-1)/q}\Bigr].
+\]
+Sum over $\ell$ by Minkowski's inequality. For the first term use
+$\pi_n(\ell)\nu_{n,\ell}\le\nu_n$ pointwise. For the second use
+$\pi_n(\ell)N_{n,\ell}^{-(q-1)/q}=p_{n,\ell}N_{n,\ell}^{1/q}$ and Hölder over the at most $Ln$
+values of $\ell$:
+$\sum_\ell p_{n,\ell}N_{n,\ell}^{1/q}\le(Ln)^{1-1/q}(\sum_wp(w)^q)^{1/q}=(Ln)^{1-1/q}3^{-\tau_g(q)n/q}$.
+For $\ell>Ln$ use $\|\nu^{[\ell]}\|_q\le\|\nu_m\|_q$. With~\eqref{eq:fekete},
+\[
+ \begin{aligned}
+ 3^{-\tau(n+m)/q}\le\|\nu_{n+m}\|_q
+ &\le3^{(-\tau m+e(m))/q}\Bigl[Ln\,3^{(-\varepsilon m-\tau n+e(n))/q}\\
+ &\hspace{25mm}+Ln\,3^{(s(q-1)m-\tau_g(q)n)/q}+3^{-2n}\Bigr].
+ \end{aligned}
+\]
+Multiply by $3^{\tau(n+m)/q}$. The three terms become
+$Ln\,3^{(e(n)+e(m)-\varepsilon Rn)/q}$, at most $Ln\,3^{(e(m)-(\tau_g(q)-\tau)n/2)/q}$, and
+$3^{(e(m)+\tau n)/q-2n}$. Since $e=o$ and $\tau<q$, all tend to $0$, which contradicts the
+left side being $1$. So $\tau(q)=\min\{q-1,\tau_g(q)\}$.
+
+For the largest atom,
+$(\max\nu_n)^q\le\|\nu_n\|_q^q\le(\max\nu_n)^{q-1}$, so the exponent of $\max\nu_n$ is
+$\lim_{q\to\infty}\tau(q)/q=\min\{1,\log_3\frac1{1-z}\}$. If $z\ge2/3$ then
+$3^{q-1}(1-z)^q\le1-z\le1-z^q$, so $\tau_g(q)\ge q-1$. Hence $\tau(q)=q-1$,
+$\max\nu_n=3^{-n+o(n)}$ and $\max f_n=2\cdot3^{n-1}\max\nu_n=e^{o(n)}$. \qed
+
+\section{Negative moments and reverse entropy}\label{sec:negative}
+
+Throughout this section $\theta$, $v_n$ are as in Lemma~\ref{lem:theta}. Put
+\[
+ R_n=-\frac1{3^n}\sum_x\log v_n(x),\qquad M_p(n)=\frac1{3^n}\sum_xv_n(x)^{-p}\quad(p>0),
+\]
+with $R_0=0$ and $M_p(0)=1$. By Lemma~\ref{lem:theta}(3), every local $j$-digit law of
+$\theta$, and of any affine unit image of $\theta$, is a mixture of permutations of
+$\theta_j$. Convexity of $-\log$ and of $t\mapsto t^{-p}$ bounds its normalized reverse
+entropy by $R_j$ and its normalized negative moment by $M_p(j)$. The chain rule then
+gives $R_{n+j}\le R_n+R_j$ and $M_p(n+j)\le M_p(n)M_p(j)$. Hence the limits
+\[
+ r=\lim_n\frac{R_n}n\ge0,\qquad\lambda(p)=\lim_n\frac{\log M_p(n)}n\ge pr
+\]
+exist, the inequality being Jensen's. Write $e_R(n)=R_n-rn$ and
+$e_p(n)=\log M_p(n)-\lambda(p)n$. Both are nonnegative and $o(n)$, and their maxima
+$\bar e_R(D),\bar e_p(D)$ over $j\le D$ are $o(D)$. Write $S_p(\vartheta)=\sum_x\vartheta(x)^{-p}$,
+so that $\log S_p(\theta_j)=s_pj+e_p(j)$ with $s_p=(p+1)\log3+\lambda(p)$. Let $a,b$ be as in
+Lemma~\ref{lem:child} and $\Omega=\log(b/a)$.
+
+\subsection{An identity for negative powers}
+
+\begin{proposition}\label{prop:neg-identity}
+Let $\eta>0$ and $\varrho$ be probability measures on a finite abelian group, let
+$\sigma=\varrho*\eta$, and let $p>0$. Let $Z$ have law $\sigma^{-p}/S_p(\sigma)$, let $Y$
+have law $\varrho$ independently of $Z$, and put $X=Z-Y$ and
+$\pi_s(y)=\varrho(y)\eta(s-y)/\sigma(s)$. Then
+\[
+ \Delta:=\log\frac{S_p(\eta)}{S_p(\sigma)}=I(X;Y)+\KL\bigl(P_X\,\|\,\eta^{-p}/S_p(\eta)\bigr)
+ +p\,\E_Z\KL(\varrho\|\pi_Z).
+\]
+In particular $I(X;Y)\le\Delta$ and $H(X)-p\E\log\eta(X)\ge\log S_p(\eta)-\Delta$, and if
+$\varrho$ is uniform on $F$ then $H(Y\mid X)\ge\log|F|-\Delta$.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the law of $(X,Y)$ and $Q(x,y)=\eta(x)^{-p}\varrho(y)/S_p(\eta)$. Directly,
+$\KL(P\|Q)=\Delta+p\E\log(\eta(X)/\sigma(Z))=\Delta-p\E_Z\KL(\varrho\|\pi_Z)$. Since
+$P_Y=\varrho$, the chain rule gives $\KL(P\|Q)=I(X;Y)+\KL(P_X\|\eta^{-p}/S_p(\eta))$.
+\end{proof}
+
+Because $Y$ is independent of $Z$, $I(X;Y)=H(X)-H(Z)$.
+
+\subsection{Flattening above the reverse-entropy rate}
+
+\begin{lemma}\label{lem:neg-flattening}
+Fix $p>0$ and suppose $\mathsf g:=\lambda(p)-pr>0$. For every $s_0\in(0,\log3]$ there are
+$\varepsilon>0$ and $m_0$ such that, for $m\ge m_0$, every affine unit image $\eta$ of
+$\theta_m$ and every $F\subseteq\Z/3^m$ with $|F|\ge e^{s_0m}$,
+\[
+ S_p(\uF*\eta)\le e^{-\varepsilon m}S_p(\theta_m).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix, in this order: $\delta_0>0$ with $p\Omega\sqrt{\delta_0}\le\mathsf gs_0/(16\log3)$; then $D$ with
+$(\bar e_p(D)+p\bar e_R(D))/D\le\mathsf gs_0/(32\log3)$ and $\delta_0/D\le s_0/16$; then
+$\gamma_0\le\gamma_0(D,\delta_0)$ of Lemma~\ref{lem:window}, also so small that KL distance at
+most $\gamma_0$ changes each conditional entropy on the window by at most $\delta_0$; then
+$\delta_1=s_0/(16\log3)$ and $\gamma_1=\delta_1\gamma_0$; then $\varepsilon>0$ with
+$\varepsilon\le\min\{s_0/16,\mathsf gs_0/(16\log3)\}$ and
+$3\varepsilon D\log3/\gamma_1\le s_0/16$; finally $m_0$ with $D\log3/m_0\le s_0/16$.
+
+Suppose the conclusion fails, so $\Delta\le\varepsilon m$ in the coupling of
+Proposition~\ref{prop:neg-identity} with $\varrho=\uF$. Use windows as in
+Theorem~\ref{thm:flattening}, with brackets $a_W+2\iota_W+k_W$. Now
+$\sum_Wa_W\le H(Z)-H(X)+\sum_Wk_W=-I(X;Y)+\sum_Wk_W$, so
+$\sum_W(a_W+2\iota_W+k_W)\le I(X;Y)\le\Delta$. At most $\Delta/\gamma_1$ full windows have
+bracket above $\gamma_1$, and in a good window the pairs with pointwise bracket above
+$\gamma_0$ have probability at most $\delta_1$. For a good pair, Lemma~\ref{lem:window} and
+the transfer to $X_{<t}$ give an index $j$ with $H(V_{<j}\mid\alpha,\beta)\le\delta_0$ and
+$H(U\mid U_{<j},X_{<t}=\alpha)\ge(D-j)\log3-2\delta_0$. Let $j^*(\alpha)$ be the least index with
+the second property. As before,
+$\E(D-j^*)\log3\ge H(V\mid X_{<t},Y_{<t})-\delta_0-\delta_1D\log3$. Summing over good windows and
+using $H(Y\mid X)\ge s_0m-\Delta$,
+\begin{equation}\label{eq:negS}
+ \mathcal W_-\log3\ge s_0m-\Delta-\Bigl(\frac{\Delta}{\gamma_1}+1\Bigr)D\log3-\frac{m\delta_0}D-\delta_1m\log3\ge\frac{s_0m}2 ,
+\end{equation}
+where $\mathcal W_-$ is the total expected upper-window length $\sum_{\text{good}}\E(D-j^*)$.
+
+For the efficiency, let $P$ be a law on $3^{s'}$ points with
+$d=s'\log3-H(P)$, and let $\eta'$ be a local $s'$-digit law of $\eta$ with
+$w=3^{s'}\eta'$. By Lemma~\ref{lem:child}, $\log w$ has range at most $s'\Omega$, and
+$-\E_{\mathrm{unif}}\log w\le R_{s'}$. Pinsker's inequality gives
+$-\E_P\log w\le R_{s'}+s'\Omega\sqrt{d/2}$, hence
+\[
+ H(P)-p\E_P\log\eta'\le(s_p-\mathsf g)s'+pe_R(s')+ps'\Omega\sqrt{d/2}.
+\]
+In a good window split at $j^*$. Bound the lower digits by Gibbs and the local $S_p$
+bound. On the upper $s'=D-j^*$ digits the average deficit is at most $2\delta_0$, and
+Jensen's inequality for $\sqrt{\cdot}$ applies. This gives window efficiency at most
+$s_pD-\mathsf gs'+\bar e_p(D)+p\bar e_R(D)+pD\Omega\sqrt{\delta_0}$. Every other window has efficiency
+at most $s_pD'+\bar e_p(D)$. Summing, and using
+$H(X)-p\E\log\eta(X)\ge\log S_p(\eta)-\Delta\ge s_pm-\Delta$,
+\[
+ \mathsf g\mathcal W_-\le\Delta+\Bigl(\frac mD+1\Bigr)\bigl(\bar e_p(D)+p\bar e_R(D)\bigr)+pm\Omega\sqrt{\delta_0}
+ \le\frac{3\mathsf gs_0m}{16\log3},
+\]
+whereas~\eqref{eq:negS} gives $\mathsf g\mathcal W_-\ge\mathsf gs_0m/(2\log3)$.
+\end{proof}
+
+\subsection{Word fibres and the proof of Theorem~\ref{thm:negative}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}]
+Suppose $\lambda(p)>pr$ for some $p>0$. Fix a parent residue
+$x\in\Z/3^n$ of $\theta$, that is, $\rho\equiv1+3x\pmod{3^{n+1}}$. As in
+Lemma~\ref{lem:theta}(3), group the words $w$ of $n$ gaps and the root classes $d$ of
+$\rho^{(n)}$ by $(\ell,d)$. Let $F(x,\ell,d)$ be the set of words with
+$Y_n(w)+3^n2^{-\ell}d\equiv1+3x\pmod{3^{n+1}}$. Within a group all words have the same
+weight. Its mass under the root-conditioned law $\theta$, before conditioning on
+the parent $x$, is
+$|F(x,\ell,d)|(1-z)^nz^{\ell-n}\pi_d/\pi_1$. Conditionally on the group, the next $m$
+digits have law $\uF*\eta$, where $F$ is the set of offsets
+$(Y_n(w)+3^n2^{-\ell}d-1-3x)/3^{n+1}\bmod3^m$ and $\eta$ is the law of $2^{-\ell}\xi'$ with
+$\xi'\sim\theta^{(d)}$, an affine unit image of $\theta_m$.
+
+Choose $L_0$ with $\Prob(\ell_n>L_0n)=o((\alpha/3)^n)$, using an exponential moment of the
+gaps. Put $\delta=\frac12\log(\alpha/[3(1-z)])>0$, choose an integer
+$R>\max\{(L_0-1)\log_32,\delta/\log3\}$ and let $m=Rn$.
+The condition $R>\delta/\log3$ ensures $0<s_0:=\delta/R<\log3$, as required by
+Lemma~\ref{lem:neg-flattening}. For $\ell\le L_0n$ the offsets in
+a group are distinct modulo $3^m$. Equality would give
+$B_w\equiv B_{w'}\pmod{3^{n+m+1}}$, while
+$0<B_w,B_{w'}<2^{\ell-n}3^n\le2^{(L_0-1)n}3^n<3^{n+m}$, so $w=w'$ by
+Lemma~\ref{lem:decode}.
+
+Call a group large if $|F|\ge e^{\delta n}$. There are at most $2L_0n$ groups with
+$\ell\le L_0n$, so the small ones have total mass at most
+$2L_0n\,e^{\delta n}(1-z)^n/\pi_1=o((\alpha/3)^n)$, since
+$e^\delta(1-z)/(\alpha/3)=\sqrt{3(1-z)/\alpha}<1$. By hypothesis every parent has
+$\theta_n(x)=v_n(x)/3^n\ge C(\alpha/3)^n$. So for large $n$ the clock tail and the small
+groups carry less than half the mass of \emph{every} parent.
+
+Apply Lemma~\ref{lem:neg-flattening} with this $s_0$ to the large groups. For a
+parent of mass $t$, let $\varsigma\ge\frac12$ be its retained conditional mass. Dropping the
+discarded nonnegative component costs a factor $\varsigma^{-p}$, and convexity of
+$S_p$ handles the retained mixture. Hence
+$\sum_{\text{children}}\theta_{n+m}(\cdot)^{-p}\le t^{-p}2^pe^{-\varepsilon m}S_p(\theta_m)$.
+Summing over parents,
+$S_p(\theta_{n+m})\le2^pe^{-\varepsilon m}S_p(\theta_n)S_p(\theta_m)$. Substituting
+$\log S_p(\theta_j)=s_pj+e_p(j)$ gives $0\le p\log2-\varepsilon Rn+e_p(n)+e_p(Rn)$, which
+is impossible for large $n$. Hence $\lambda(p)=pr$.
+
+Finally $M_p(n)\ge3^{-n}(\min v_n)^{-p}$ gives
+$-\frac1n\log\min v_n\le\frac{\log M_p(n)}{pn}+\frac{\log3}p$. Take the limsup, then let
+$p\to\infty$. The reverse inequality follows from $R_n\le-\log\min v_n$.
+\end{proof}
+
+\section{The quarter bias}\label{sec:quarter}
+
+\subsection{Absolute continuity bounds a negative moment}
+
+\begin{proposition}\label{prop:ac}
+If $\nu_z$ is absolutely continuous with respect to Haar measure on $\Z_3$, then there
+are $p>0$ and $C_-<\infty$ with $M_p(n)\le C_-$ for all $n$. In particular $r=0$.
+\end{proposition}
+
+\begin{proof}
+Then $\theta$ is absolutely continuous with respect to Haar probability $m$ on $\Z_3$,
+and so is every affine unit image of $\theta$. Let
+$\omega(\epsilon)=\sup\{\theta(E):m(E)\le\epsilon\}$, so that $\omega(\epsilon)\to0$ as
+$\epsilon\downarrow0$. The proof of Lemma~\ref{lem:theta}(3) gives a mixture of
+affine unit images of $\theta$ as a measure, not just at each finite level.
+Since these maps preserve Haar probability, for every cylinder $Q$ and every
+measurable $E\subseteq Q$,
+\begin{equation}\label{eq:modulus}
+ \theta(E)/\theta(Q)\le\omega\bigl(m(E)/m(Q)\bigr).
+\end{equation}
+Choose $\delta\in(0,\frac12]$ with $\omega(\delta)\le\frac14$, and fix a depth $J$.
+Inside a cylinder $Q$ of relative density $d_Q=\theta(Q)/m(Q)$, mark the maximal
+subcylinders of depth at most $J$ whose density is below $d_Q/2$. Let $S_Q$ be their
+union. Then $\theta(S_Q)\le\frac12d_Qm(S_Q)\le\frac12\theta(Q)$. If
+$m(Q\setminus S_Q)\le\delta m(Q)$, then~\eqref{eq:modulus} would give
+$\theta(Q\setminus S_Q)\le\frac14\theta(Q)$, a contradiction. Hence
+$m(S_Q)<(1-\delta)m(Q)$. By Lemma~\ref{lem:child}, a marked cylinder has density at
+least $\frac a2d_Q$.
+
+Start with $Q=\Z_3$ and repeat inside every marked cylinder. After $k$ rounds the marked
+set has Haar measure at most $(1-\delta)^k$. Put $r_0=a/2\le\frac12$. A depth-$J$
+residue that lies in at most $k-1$ nested marked cylinders has density at least
+$\frac12r_0^{k-1}\ge r_0^k$. Hence $m\{v_J<r_0^k\}\le(1-\delta)^k$ for every $k$. With
+$p=-\log(1-\delta)/(2\log(2/a))$, bound the contribution from $v_J\ge r_0$ by
+$r_0^{-p}$, and for $k\ge1$ bound the band
+$r_0^{k+1}\le v_J<r_0^k$ by $r_0^{-(k+1)p}(1-\delta)^k$. Summing gives
+\[
+ M_p(J)\le\frac{r_0^{-p}}{1-(1-\delta)r_0^{-p}}=\frac{(1-\delta)^{-1/2}}{1-\sqrt{1-\delta}}=:C_- .
+\]
+This holds for every $J$. Finally $R_n\le\frac1p\log M_p(n)$ by Jensen.
+\end{proof}
+
+\subsection{The floor at \texorpdfstring{$z=3/4$}{z=3/4}}
+Put $a_1=\min_{U_1}f_1$ and $b_1=\max_{U_1}f_1$. For $k\ge2$ let
+$a_k=\min f_k(x+3^{k-1}t)/f_{k-1}(x)$ and
+$b_k=\max f_k(x+3^{k-1}t)/f_{k-1}(x)$, over $x\in U_{k-1}$ and $t\in\{0,1,2\}$.
+By Lemma~\ref{lem:theta}(1)--(2), $a_2=a$ and $b_2=b$ for the constants in
+Lemma~\ref{lem:child}.
+
+\begin{lemma}[monotone child ratios]\label{lem:monotone}
+For every $z$ and $k\ge2$, $a_{k+1}\ge a_k$ and $b_{k+1}\le b_k$.
+\end{lemma}
+
+\begin{proof}
+Let $u\in U_k$, represented in $[0,3^k)$. For $k\ge2$, admissibility of $g$ at
+$u+3^kt$ depends only on $u\bmod9$, and
+$\phi_g(u+3^kt)\equiv\phi_g(u)+2^gt\,3^{k-1}\pmod{3^k}$. Write
+$\phi_g(u)\bmod3^k=y_g+3^{k-1}c_g$ with $y_g\in U_{k-1}$. By
+Lemma~\ref{lem:transfer} at depths $k+1$ and $k$,
+\[
+ \frac{f_{k+1}(u+3^kt)}{f_k(u)}=\sum_g\omega_g\,\frac{f_k\bigl(y_g+3^{k-1}(c_g+2^gt)\bigr)}{f_{k-1}(y_g)},
+ \qquad\omega_g=\frac{z^gf_{k-1}(y_g)}{\sum_{g'}z^{g'}f_{k-1}(y_{g'})},
+\]
+with sums over admissible $g$. The map $t\mapsto c_g+2^gt$ permutes $\Z/3$, so each
+ratio vector at depth $k+1$ is a convex combination of permuted ratio vectors at depth
+$k$.
+\end{proof}
+
+\begin{lemma}\label{lem:floor}
+At $z=3/4$:
+$a_1=\frac67$, $a_2=\frac{324}{481}$ and
+$a_3=\frac{2988788544}{3673330021}=0.8136\ldots>\frac45$. Consequently
+$\min_{U_n}f_{n,3/4}\ge a_1a_2a_3^{\,n-2}$ for $n\ge2$, and the hypothesis of
+Theorem~\ref{thm:negative} holds with $\alpha=a_3>\frac34=3(1-z)$.
+\end{lemma}
+
+\begin{proof}
+Appendix~\ref{app:computations} displays the finite recurrence, the depth-two
+density vector and all depth-three ratio vectors up to permutation, giving the
+three exact values without a large computation. By
+Lemma~\ref{lem:monotone}, $a_k\ge a_3$ for $k\ge3$, and the product bound follows.
+By Lemma~\ref{lem:theta}(2), $\min v_n=\min f_{n+1}/(2\pi_1)$.
+Thus one may take $C=a_2/a_3$ and $\alpha=a_3$, including $n=0$.
+\end{proof}
+
+\subsection{Completion of the proof}
+Leen proved that $\nu_{3/4}$ is absolutely continuous, with
+a density of finite entropy~\cite[Theorem~A(a)]{Leen}. By Proposition~\ref{prop:ac},
+$r=0$ at $z=3/4$. By Lemma~\ref{lem:floor} and Theorem~\ref{thm:negative},
+$\min v_n=e^{-o(n)}$, hence $\min_{U_n}f_{n,3/4}=e^{-o(n)}$ by Lemma~\ref{lem:theta}(2).
+This is (L). Condition (U) is part of Theorem~\ref{thm:Lq}.
+Proposition~\ref{prop:reduction} gives Theorem~\ref{thm:C}, and Corollary~\ref{cor:B}
+follows. \qed
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{enumerate}
+\item \emph{Rates.} The proof supplies no explicit error term in $o(k)$.
+In particular, no convergence rate is supplied for the Fekete limits, the
+compactness in Lemma~\ref{lem:window}, or the modulus in Proposition~\ref{prop:ac}.
+\item \emph{Conjecture C$'$.} The subexponential estimates allow unbounded
+factors in $(3/4)^kN^\pm(k)$. They therefore leave C$'$ open. Uniform upper and
+positive lower bounds for the cylinder densities are necessary for C$^\#$, by
+Applegate and Lagarias~\cite[Corollary~6.2 and (6.10)]{AL2}. A possible further
+route is to prove these bounds and obtain a sharper renewal estimate for the
+branch costs. Cf.\ the Limit Function and Extremal Limit
+Conjectures of~\cite[\S6]{AL2}, which together imply C$^\#$.
+\item \emph{External input.} The only nonstandard external theorem used is
+Leen's absolute continuity at the single quarter bias, in the cited version
+of his preprint. Leen reports a Lean verification of that statement~\cite{Leen},
+whose sources were not public in that version and which we have not replayed.
+Our use of it is as a written theorem.
+\item \emph{The unaccelerated map.} For $n\mapsto n/2$, $3n+1$, the corresponding
+partition functions live at the bias $z=1/\gamma$, $\gamma=(3+\sqrt{21})/6$. There
+Theorem~\ref{thm:Lq} gives the upper growth bound. The floor hypothesis of
+Theorem~\ref{thm:negative} holds here: $a_3>87/100>3(1-z)$, as certified in
+Appendix~\ref{app:computations}. The matching lower bound would follow from
+$r(1/\gamma)=0$, which remains open. That problem is separate from
+the shortcut-map result proved here.
+\end{enumerate}
+
+\appendix
+\section{Finite computations}\label{app:computations}
+\subsection{The depth-three certificate}
+Here is the complete small computation needed by Lemma~\ref{lem:floor}.
+Let $[b]_M$ be the representative of $b\bmod M$ in $\{0,\dots,M-1\}$, put
+$\nu_0(0)=1$ and $P_k=2\cdot3^k$, and extend $\nu_k$ by zero off $U_k$ for $k\ge1$.
+The order of $2$ modulo $3^{k+1}$ is $P_k$, so~\eqref{eq:selfsim} gives the finite
+recurrence
+\begin{equation}\label{eq:finite-recursion}
+ \nu_{k+1}(a)=\frac{1-z}{1-z^{P_k}}
+ \sum_{\substack{1\le g\le P_k\\{}[2^ga]_{3^{k+1}}\equiv1\,(3)}}
+ z^{g-1}\nu_k\left(\frac{[2^ga]_{3^{k+1}}-1}{3}\right).
+\end{equation}
+At $z=3/4$, this gives $f_1=(6/7,8/7)$, as in~\cite[(6.5)]{AL2}, and, in the
+order $1,2,4,5,7,8$,
+\[
+ f_2=\frac1{3367}(3456,4608,3258,2592,1944,4344).
+\]
+This is the vector in~\cite[(6.8)]{AL2}; Table~3 of that paper lists the
+minimum and maximum of $f_{n,3/4}$ for $n\le11$.
+Dividing each entry by its parent in $f_1$ gives $a_2=324/481$.
+At depth three the vectors
+$\bigl(f_3(x+9t)/f_2(x)\bigr)_{t=0,1,2}$ are permutations of just two vectors:
+\begin{align*}
+ &\frac1{20294641}(18573327,20171952,22138644),
+ &&x\in\{1,2,5,7\},\\
+ &\frac1{3673330021}(2988788544,3883327131,4147874388),
+ &&x\in\{4,8\}.
+\end{align*}
+Their least entry is $a_3=2988788544/3673330021>4/5$.
+For example, the last inequality is the integer comparison
+$5\cdot2988788544>4\cdot3673330021$.
+Together with the monotonicity in Lemma~\ref{lem:monotone}, this finite table proves
+the all-depth floor. No computation above depth three is needed for the theorem.
+
+For the unaccelerated-map remark, $z=1/\gamma=(\sqrt{21}-3)/2$ lies between
+$79128/10^5$ and $79130/10^5$, as checked by squaring $2z+3$ at those endpoints.
+Rational interval evaluation of~\eqref{eq:finite-recursion} through depth three
+gives $a_3>87/100>63/100>3(1-z)$. The accompanying verifier includes this check;
+Lemma~\ref{lem:monotone} then supplies the required all-depth floor.
+
+\subsection{Reproduction and additional checks}
+The accompanying verifier uses Python's standard library for exact rational
+and integer arithmetic. From the archive root, run:
+\begin{verbatim}
+python3 scripts/verify-tree-counts.py
+\end{verbatim}
+It reproduces~\eqref{eq:finite-recursion} through depth six, checks the displayed
+certificate, and checks Haar
+normalization and projectivity, and Lemma~\ref{lem:transfer} for $k\le4$ at two biases.
+At $z=3/4$ it gives the minima of Lemma~\ref{lem:floor}, together with
+$a_4=0.8720\ldots$, $a_5=0.9131\ldots$ and
+$b_2,\dots,b_5=1.1975,1.1292,1.0935,1.0609$, consistent with
+Lemma~\ref{lem:monotone}. It also checks Lemma~\ref{lem:branches} against breadth-first
+inverse trees of integers for $k\le16$ and thirteen roots, including the cyclic roots
+$1,2$ and negative roots. It confirms $N^-(5)=2$ and $N^+(5)=8$, the values
+of~\cite[Fig.~2]{AL2}, and the mean $(4/3)^k$ over $a\bmod3^{k+1}$ for $k\le6$. Finally it
+checks the comparison $N^*_k(a)\le n_k(a)\le\sum_{j\le k}N^*_j(a)$ for small roots. These
+finite checks support the displayed constants and definitions. The all-depth arguments
+are the proofs above.
+
+\section*{AI Declaration}
+This paper was developed iteratively with extensive assistance from AI tools,
+including Claude Fable~5.2 and Claude Opus~5.5 (Anthropic), and gpt-6-astra
+(OpenAI Codex). These tools contributed to the development and checking of the
+$L^q$ spectrum theorem, negative-moment transfer and tree-counting reduction;
+computational experiments and exact verification code; literature checks; and
+manuscript drafting and revision. Arguments were repeatedly revised and combined
+across these tools, building on earlier work in the project. The author has
+reviewed the manuscript and is responsible for its content. The AI-assisted
+checks do not constitute formal verification.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AL1} D.~Applegate and J.~C.~Lagarias,
+\emph{Density bounds for the $3x+1$ problem.~I. Tree-search method},
+Math.\ Comp.\ \textbf{64} (1995), 411--426.
+\bibitem{AL2} D.~Applegate and J.~C.~Lagarias,
+\emph{The distribution of $3x+1$ trees},
+Experiment.\ Math.\ \textbf{4} (1995), 193--209.
+\bibitem{EJA} N.~El Jaouhari,
+\emph{A proof of the Applegate--Lagarias Conjecture A and the $3x+1$ growth exponent
+conjecture}, preprint, v1, 29 September 2026,
+\href{https://doi.org/10.5281/zenodo.23025918}{doi:10.5281/zenodo.23025918}.
+\bibitem{EJatoms} N.~El Jaouhari,
+\emph{Uniform Syracuse atoms and exact density regularity with quantitative Collatz
+predecessor counts}, preprint, v1, 14 October 2026,
+\href{https://doi.org/10.5281/zenodo.23377671}{doi:10.5281/zenodo.23377671}.
+\bibitem{EJcounts} N.~El Jaouhari,
+\emph{Uniform Collatz predecessor counts and conditioned residue laws}, preprint,
+v1, 11 November 2026,
+\href{https://doi.org/10.5281/zenodo.24143728}{doi:10.5281/zenodo.24143728}.
+\bibitem{KK} S.~Kittle and C.~Kogler,
+\emph{On $L^p$ density of self-similar measures and Bernoulli convolutions},
+\href{https://arxiv.org/abs/2611.17277v1}{arXiv:2611.17277v1}, 12 November 2026.
+\bibitem{KL} A.~V.~Kontorovich and J.~C.~Lagarias,
+\emph{Stochastic models for the $3x+1$ and $5x+1$ problems and related problems},
+in: J.~C.~Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem},
+Amer.\ Math.\ Soc., 2010, 131--188.
+\bibitem{LW} J.~C.~Lagarias and A.~Weiss,
+\emph{The $3x+1$ problem: two stochastic models},
+Ann.\ Appl.\ Probab.\ \textbf{2} (1992), 229--261.
+\bibitem{Leen} D.~Leen,
+\emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits
+of $L^2$}, preprint, v1, 9 October 2026,
+\href{https://doi.org/10.5281/zenodo.23268832}{doi:10.5281/zenodo.23268832}.
+\bibitem{Shmerkin} P.~Shmerkin,
+\emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$
+norms of convolutions}, Ann.\ of Math.\ (2) \textbf{189} (2019), 319--391.
+\bibitem{Tao} T.~Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math.\ Pi \textbf{10} (2022), e12.
+\end{thebibliography}
+\end{document}
