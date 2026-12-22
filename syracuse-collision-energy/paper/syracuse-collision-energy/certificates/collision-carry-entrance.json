@@ -1,0 +1,49 @@
+{
+  "source": "verify-collision-carry-entrance.py",
+  "scope": "Finite examples at q=2,3 and exact comparisons for the uniform entrance bound on [8/3,27/10]. No occupation after entrance is certified.",
+  "checks": {
+    "exterior": {
+      "states": 286,
+      "drift_comparisons": 572,
+      "independent_transition_comparisons": 1144,
+      "rational_drift_margin": [
+        14572657,
+        44452800
+      ]
+    },
+    "entrance": {
+      "cases": 24,
+      "maximum_time": 9,
+      "first_entrance_edges": 488,
+      "rational_exponents": [
+        2,
+        3
+      ]
+    },
+    "word_pairs": {
+      "maximum_word_height": 9,
+      "carry_cap_for_reverse_enumeration": 15,
+      "admissible_word_pairs": 593,
+      "independently_recovered_pairs": 224,
+      "recovered_pairs_sha256": "ff8941a10d49100e0ed31621364a5e26303df1cb93b72664df4d47600a886f3c"
+    },
+    "prefixes": {
+      "prefix_cases": 721,
+      "maximum_height_difference": 14
+    },
+    "constants": {
+      "q_interval": [
+        "8/3",
+        "27/10"
+      ],
+      "exterior_constant": 13448,
+      "source_constant": 94136,
+      "height_tail_constant": 26358080,
+      "height_tail_ratio": [
+        4,
+        5
+      ]
+    }
+  },
+  "proof_reference": "Collision energy, Section 7.3 (weighted-occupation.tex), prefix and entrance mass bounds."
+}

@@ -1,0 +1,995 @@
+{
+  "source": "verify-collision-barrier-overlap.py",
+  "scope": "Exact finite checks of crossing-cover identities. This script alone does not prove Green-series summability, uniform crossing-overlap powers, joint integrability or finite collision slope.",
+  "cover_checks": {
+    "cases": 25,
+    "stopped_words": 11646,
+    "independent_composition_matches": 54,
+    "records": [
+      {
+        "depth": 4,
+        "threshold": [
+          1,
+          1
+        ],
+        "first_crossings": 4,
+        "retained_balls": 3,
+        "cover_mass": [
+          37,
+          81
+        ],
+        "joint_cover": [
+          10,
+          81
+        ],
+        "critical_survival": [
+          143,
+          2048
+        ],
+        "later_joint_error_upper": [
+          143,
+          512
+        ]
+      },
+      {
+        "depth": 4,
+        "threshold": [
+          5,
+          4
+        ],
+        "first_crossings": 5,
+        "retained_balls": 4,
+        "cover_mass": [
+          32,
+          81
+        ],
+        "joint_cover": [
+          4,
+          81
+        ],
+        "critical_survival": [
+          349,
+          4096
+        ],
+        "later_joint_error_upper": [
+          349,
+          1600
+        ]
+      },
+      {
+        "depth": 4,
+        "threshold": [
+          2,
+          1
+        ],
+        "first_crossings": 3,
+        "retained_balls": 3,
+        "cover_mass": [
+          11,
+          81
+        ],
+        "joint_cover": [
+          1,
+          81
+        ],
+        "critical_survival": [
+          143,
+          512
+        ],
+        "later_joint_error_upper": [
+          143,
+          512
+        ]
+      },
+      {
+        "depth": 4,
+        "threshold": [
+          4,
+          1
+        ],
+        "first_crossings": 1,
+        "retained_balls": 1,
+        "cover_mass": [
+          1,
+          81
+        ],
+        "joint_cover": [
+          0,
+          1
+        ],
+        "critical_survival": [
+          175,
+          256
+        ],
+        "later_joint_error_upper": [
+          175,
+          1024
+        ]
+      },
+      {
+        "depth": 4,
+        "threshold": [
+          8,
+          1
+        ],
+        "first_crossings": 0,
+        "retained_balls": 0,
+        "cover_mass": [
+          0,
+          1
+        ],
+        "joint_cover": [
+          0,
+          1
+        ],
+        "critical_survival": [
+          1,
+          1
+        ],
+        "later_joint_error_upper": [
+          1,
+          16
+        ]
+      },
+      {
+        "depth": 6,
+        "threshold": [
+          1,
+          1
+        ],
+        "first_crossings": 11,
+        "retained_balls": 5,
+        "cover_mass": [
+          335,
+          729
+        ],
+        "joint_cover": [
+          92,
+          729
+        ],
+        "critical_survival": [
+          13201,
+          262144
+        ],
+        "later_joint_error_upper": [
+          13201,
+          65536
+        ]
+      },
+      {
+        "depth": 6,
+        "threshold": [
+          5,
+          4
+        ],
+        "first_crossings": 14,
+        "retained_balls": 7,
+        "cover_mass": [
+          97,
+          243
+        ],
+        "joint_cover": [
+          37,
+          729
+        ],
+        "critical_survival": [
+          15775,
+          262144
+        ],
+        "later_joint_error_upper": [
+          631,
+          4096
+        ]
+      },
+      {
+        "depth": 6,
+        "threshold": [
+          2,
+          1
+        ],
+        "first_crossings": 10,
+        "retained_balls": 8,
+        "cover_mass": [
+          104,
+          729
+        ],
+        "joint_cover": [
+          10,
+          729
+        ],
+        "critical_survival": [
+          13201,
+          65536
+        ],
+        "later_joint_error_upper": [
+          13201,
+          65536
+        ]
+      },
+      {
+        "depth": 6,
+        "threshold": [
+          4,
+          1
+        ],
+        "first_crossings": 5,
+        "retained_balls": 5,
+        "cover_mass": [
+          13,
+          729
+        ],
+        "joint_cover": [
+          1,
+          729
+        ],
+        "critical_survival": [
+          2071,
+          4096
+        ],
+        "later_joint_error_upper": [
+          2071,
+          16384
+        ]
+      },
+      {
+        "depth": 6,
+        "threshold": [
+          8,
+          1
+        ],
+        "first_crossings": 1,
+        "retained_balls": 1,
+        "cover_mass": [
+          1,
+          729
+        ],
+        "joint_cover": [
+          0,
+          1
+        ],
+        "critical_survival": [
+          3367,
+          4096
+        ],
+        "later_joint_error_upper": [
+          3367,
+          65536
+        ]
+      },
+      {
+        "depth": 8,
+        "threshold": [
+          1,
+          1
+        ],
+        "first_crossings": 41,
+        "retained_balls": 13,
+        "cover_mass": [
+          1013,
+          2187
+        ],
+        "joint_cover": [
+          287,
+          2187
+        ],
+        "critical_survival": [
+          72803,
+          2097152
+        ],
+        "later_joint_error_upper": [
+          72803,
+          524288
+        ]
+      },
+      {
+        "depth": 8,
+        "threshold": [
+          5,
+          4
+        ],
+        "first_crossings": 51,
+        "retained_balls": 19,
+        "cover_mass": [
+          877,
+          2187
+        ],
+        "joint_cover": [
+          340,
+          6561
+        ],
+        "critical_survival": [
+          766843,
+          16777216
+        ],
+        "later_joint_error_upper": [
+          766843,
+          6553600
+        ]
+      },
+      {
+        "depth": 8,
+        "threshold": [
+          2,
+          1
+        ],
+        "first_crossings": 40,
+        "retained_balls": 25,
+        "cover_mass": [
+          329,
+          2187
+        ],
+        "joint_cover": [
+          32,
+          2187
+        ],
+        "critical_survival": [
+          72803,
+          524288
+        ],
+        "later_joint_error_upper": [
+          72803,
+          524288
+        ]
+      },
+      {
+        "depth": 8,
+        "threshold": [
+          4,
+          1
+        ],
+        "first_crossings": 23,
+        "retained_balls": 19,
+        "cover_mass": [
+          53,
+          2187
+        ],
+        "joint_cover": [
+          4,
+          2187
+        ],
+        "critical_survival": [
+          46589,
+          131072
+        ],
+        "later_joint_error_upper": [
+          46589,
+          524288
+        ]
+      },
+      {
+        "depth": 8,
+        "threshold": [
+          8,
+          1
+        ],
+        "first_crossings": 7,
+        "retained_balls": 7,
+        "cover_mass": [
+          1,
+          243
+        ],
+        "joint_cover": [
+          1,
+          2187
+        ],
+        "critical_survival": [
+          20375,
+          32768
+        ],
+        "later_joint_error_upper": [
+          20375,
+          524288
+        ]
+      },
+      {
+        "depth": 10,
+        "threshold": [
+          1,
+          1
+        ],
+        "first_crossings": 154,
+        "retained_balls": 41,
+        "cover_mass": [
+          9145,
+          19683
+        ],
+        "joint_cover": [
+          2626,
+          19683
+        ],
+        "critical_survival": [
+          7094605,
+          268435456
+        ],
+        "later_joint_error_upper": [
+          7094605,
+          67108864
+        ]
+      },
+      {
+        "depth": 10,
+        "threshold": [
+          5,
+          4
+        ],
+        "first_crossings": 224,
+        "retained_balls": 72,
+        "cover_mass": [
+          23732,
+          59049
+        ],
+        "joint_cover": [
+          3095,
+          59049
+        ],
+        "critical_survival": [
+          38862475,
+          1073741824
+        ],
+        "later_joint_error_upper": [
+          1554499,
+          16777216
+        ]
+      },
+      {
+        "depth": 10,
+        "threshold": [
+          2,
+          1
+        ],
+        "first_crossings": 153,
+        "retained_balls": 84,
+        "cover_mass": [
+          3020,
+          19683
+        ],
+        "joint_cover": [
+          98,
+          6561
+        ],
+        "critical_survival": [
+          7094605,
+          67108864
+        ],
+        "later_joint_error_upper": [
+          7094605,
+          67108864
+        ]
+      },
+      {
+        "depth": 10,
+        "threshold": [
+          4,
+          1
+        ],
+        "first_crossings": 93,
+        "retained_balls": 65,
+        "cover_mass": [
+          523,
+          19683
+        ],
+        "joint_cover": [
+          37,
+          19683
+        ],
+        "critical_survival": [
+          2292791,
+          8388608
+        ],
+        "later_joint_error_upper": [
+          2292791,
+          33554432
+        ]
+      },
+      {
+        "depth": 10,
+        "threshold": [
+          8,
+          1
+        ],
+        "first_crossings": 34,
+        "retained_balls": 28,
+        "cover_mass": [
+          34,
+          6561
+        ],
+        "joint_cover": [
+          10,
+          19683
+        ],
+        "critical_survival": [
+          2076559,
+          4194304
+        ],
+        "later_joint_error_upper": [
+          2076559,
+          67108864
+        ]
+      },
+      {
+        "depth": 12,
+        "threshold": [
+          1,
+          1
+        ],
+        "first_crossings": 3331,
+        "retained_balls": 767,
+        "cover_mass": [
+          247889,
+          531441
+        ],
+        "joint_cover": [
+          72491,
+          531441
+        ],
+        "critical_survival": [
+          1091864797,
+          68719476736
+        ],
+        "later_joint_error_upper": [
+          1091864797,
+          17179869184
+        ]
+      },
+      {
+        "depth": 12,
+        "threshold": [
+          5,
+          4
+        ],
+        "first_crossings": 1095,
+        "retained_balls": 329,
+        "cover_mass": [
+          71453,
+          177147
+        ],
+        "joint_cover": [
+          9469,
+          177147
+        ],
+        "critical_survival": [
+          467504563,
+          17179869184
+        ],
+        "later_joint_error_upper": [
+          467504563,
+          6710886400
+        ]
+      },
+      {
+        "depth": 12,
+        "threshold": [
+          2,
+          1
+        ],
+        "first_crossings": 3330,
+        "retained_balls": 1609,
+        "cover_mass": [
+          83585,
+          531441
+        ],
+        "joint_cover": [
+          2710,
+          177147
+        ],
+        "critical_survival": [
+          1091864797,
+          17179869184
+        ],
+        "later_joint_error_upper": [
+          1091864797,
+          17179869184
+        ]
+      },
+      {
+        "depth": 12,
+        "threshold": [
+          4,
+          1
+        ],
+        "first_crossings": 2115,
+        "retained_balls": 1284,
+        "cover_mass": [
+          15752,
+          531441
+        ],
+        "joint_cover": [
+          1028,
+          531441
+        ],
+        "critical_survival": [
+          2858798725,
+          17179869184
+        ],
+        "later_joint_error_upper": [
+          2858798725,
+          68719476736
+        ]
+      },
+      {
+        "depth": 12,
+        "threshold": [
+          8,
+          1
+        ],
+        "first_crossings": 901,
+        "retained_balls": 618,
+        "cover_mass": [
+          3538,
+          531441
+        ],
+        "joint_cover": [
+          284,
+          531441
+        ],
+        "critical_survival": [
+          675069131,
+          2147483648
+        ],
+        "later_joint_error_upper": [
+          675069131,
+          34359738368
+        ]
+      }
+    ]
+  },
+  "kernel_checks": {
+    "direct_comparisons": 24,
+    "transition_checks": 981,
+    "finite_alphabet": [
+      1,
+      2,
+      3
+    ],
+    "maximum_depth": 3
+  },
+  "full_alphabet_checks": {
+    "identities": 18,
+    "independent_folded_entries": 360,
+    "records": [
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 1,
+        "energy": {
+          "lower_numerator": 1754325259515,
+          "upper_numerator": 1754325259516,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 882352941176,
+          "upper_numerator": 882352941177,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 7,
+        "law_sha256": "08d8558fc25a70f493f1efa5e732fef60e7a891cf706bbf7ad1f4fb54523a061"
+      },
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 2,
+        "energy": {
+          "lower_numerator": 2505084540880,
+          "upper_numerator": 2505084540881,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 574560674513,
+          "upper_numerator": 574560674514,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 29,
+        "law_sha256": "08c48849d7030f7d36896eb357f9ae09853fd07f1d881efb4159693322d869f0"
+      },
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 3,
+        "energy": {
+          "lower_numerator": 3456982012499,
+          "upper_numerator": 3456982012500,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 616191885400,
+          "upper_numerator": 616191885401,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 93,
+        "law_sha256": "168c8b0e5a4448adcac6d809d7929d7ead1252bea3b274f990edfb38c6470491"
+      },
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 4,
+        "energy": {
+          "lower_numerator": 4674734329365,
+          "upper_numerator": 4674734329366,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 687386133672,
+          "upper_numerator": 687386133673,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 287,
+        "law_sha256": "1435b1fc0cff6d7014e2b4c965587d14caef4cdb4899fd30a7441667dc7085b9"
+      },
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 5,
+        "energy": {
+          "lower_numerator": 6222058632627,
+          "upper_numerator": 6222058632628,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 760557583799,
+          "upper_numerator": 760557583800,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 868,
+        "law_sha256": "290249cd409f746404ff500425cf376d511afddf469094a75f910f9e5a529a6d"
+      },
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 6,
+        "energy": {
+          "lower_numerator": 8176113303112,
+          "upper_numerator": 8176113303113,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 833069486773,
+          "upper_numerator": 833069486774,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 2610,
+        "law_sha256": "e39ef7099f374fee01c06b9dc194121b5f33471d2780ab49f8dfb705a7b3998b"
+      },
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 7,
+        "energy": {
+          "lower_numerator": 10632974917354,
+          "upper_numerator": 10632974917355,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 906219422965,
+          "upper_numerator": 906219422966,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 7837,
+        "law_sha256": "f254e7fdf1c5ee4a5b5f23bf19967218a010d06e36bd2fd70ea5d49bb36c2723"
+      },
+      {
+        "parameter": [
+          5,
+          12
+        ],
+        "depth": 8,
+        "energy": {
+          "lower_numerator": 13713730264700,
+          "upper_numerator": 13713730264701,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 984094123546,
+          "upper_numerator": 984094123547,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 23518,
+        "law_sha256": "c39ee9ce528368defb90c1e50d63d7d2bfedb04dff845cf08d9675a6edb880eb"
+      },
+      {
+        "parameter": [
+          1,
+          2
+        ],
+        "depth": 1,
+        "energy": {
+          "lower_numerator": 1666666666666,
+          "upper_numerator": 1666666666667,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 1000000000000,
+          "upper_numerator": 1000000000001,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 2,
+        "law_sha256": "08e5658b7a4dc1e3e808d8000705d0d1c76e7fb9156de2095c4db465c00ee2ec"
+      },
+      {
+        "parameter": [
+          1,
+          2
+        ],
+        "depth": 2,
+        "energy": {
+          "lower_numerator": 2142857142857,
+          "upper_numerator": 2142857142858,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 714285714285,
+          "upper_numerator": 714285714286,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 8,
+        "law_sha256": "1400cf81056f28dc4e07e527f38e99741559c6421177eec1e5b6185baf61aba4"
+      },
+      {
+        "parameter": [
+          1,
+          2
+        ],
+        "depth": 3,
+        "energy": {
+          "lower_numerator": 2604431823197,
+          "upper_numerator": 2604431823198,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 692362020511,
+          "upper_numerator": 692362020512,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 26,
+        "law_sha256": "8dc125bc35eed3752e6ac340f61b01a0ecd5bcf0da8ee93d9ba3991ac4d7002e"
+      },
+      {
+        "parameter": [
+          1,
+          2
+        ],
+        "depth": 4,
+        "energy": {
+          "lower_numerator": 3068646231616,
+          "upper_numerator": 3068646231617,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 696321612627,
+          "upper_numerator": 696321612628,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 80,
+        "law_sha256": "30ba9dcdd2b7d378ce8f6cee01acdeee717d24dc729a7d4edd3a0a80091459b5"
+      },
+      {
+        "parameter": [
+          1,
+          2
+        ],
+        "depth": 5,
+        "energy": {
+          "lower_numerator": 3534161151367,
+          "upper_numerator": 3534161151368,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 698272379627,
+          "upper_numerator": 698272379628,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 242,
+        "law_sha256": "517747655c3a32f0dc9bb58354173d671369994630f4a64e06c58bd08e17b87e"
+      },
+      {
+        "parameter": [
+          2,
+          5
+        ],
+        "depth": 1,
+        "energy": {
+          "lower_numerator": 1775510204081,
+          "upper_numerator": 1775510204082,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 857142857142,
+          "upper_numerator": 857142857143,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 5,
+        "law_sha256": "fced816777b01bc3bf42cb22a5747df036c469661a2ad1a38001b1e71b5d252c"
+      },
+      {
+        "parameter": [
+          2,
+          5
+        ],
+        "depth": 2,
+        "energy": {
+          "lower_numerator": 2594976452119,
+          "upper_numerator": 2594976452120,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 546310832025,
+          "upper_numerator": 546310832026,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 19,
+        "law_sha256": "73e7a9c69c6423b64127f2000abc0127a9809af4d07da815ded851a1835776ac"
+      },
+      {
+        "parameter": [
+          2,
+          5
+        ],
+        "depth": 3,
+        "energy": {
+          "lower_numerator": 3681499336033,
+          "upper_numerator": 3681499336034,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 603926820789,
+          "upper_numerator": 603926820790,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 61,
+        "law_sha256": "31fa6a54b3fbfe723914566883d7355d0ad0cbbeb60192839528165c14c7dd58"
+      },
+      {
+        "parameter": [
+          2,
+          5
+        ],
+        "depth": 4,
+        "energy": {
+          "lower_numerator": 5130989584450,
+          "upper_numerator": 5130989584451,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 695858266713,
+          "upper_numerator": 695858266714,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 186,
+        "law_sha256": "a1f6772b334dee054f66229fc85ed9d58867396714959e7c1ab87795bb2cb766"
+      },
+      {
+        "parameter": [
+          2,
+          5
+        ],
+        "depth": 5,
+        "energy": {
+          "lower_numerator": 7051848450754,
+          "upper_numerator": 7051848450755,
+          "denominator": 1000000000000
+        },
+        "overlap": {
+          "lower_numerator": 796008223807,
+          "upper_numerator": 796008223808,
+          "denominator": 1000000000000
+        },
+        "common_denominator_bits": 562,
+        "law_sha256": "a1c754091c198e654ac2e8ab27d18179ec9d2274931e036bc61fdaa95fb0fd3b"
+      }
+    ]
+  },
+  "proof_reference": "paper/syracuse-collision-energy/weighted-occupation.tex proves Green-series summability using the separate occupation certificate and its analytic extension."
+}

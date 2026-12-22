@@ -1,0 +1,22 @@
+{
+  "title": "Collision energy and Fourier analysis of the 3-adic Syracuse law",
+  "version": "v1",
+  "doi": "10.5281/zenodo.25213363",
+  "published": "2026-12-14",
+  "files": {
+    "syracuse-collision-energy-v1.zip": {
+      "bytes": 878268,
+      "md5": "df1d120cc8302b05a3796b44899f9cd6",
+      "sha256": "56a3db397ac8c7eb4fa1df31bc58aef8ac6ee039ed5d351b5429e61570ba0fb8"
+    },
+    "syracuse-collision-energy.pdf": {
+      "bytes": 573985,
+      "md5": "399aef49047c7f7c4857f33df3f88792",
+      "sha256": "f7e524e65336bdf7db8807d571b4113420bb0d4c3b16f76e0c583d2050bb865d"
+    }
+  },
+  "archive_members": 21,
+  "archive_crc_checked": true,
+  "zenodo_files_verified": true,
+  "verified_sha256_entries": 20
+}

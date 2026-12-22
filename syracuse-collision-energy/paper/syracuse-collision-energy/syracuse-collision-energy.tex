@@ -1,0 +1,1518 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Collision energy and Fourier analysis of the 3-adic Syracuse law},
+pdfsubject={Zenodo preprint v1, DOI 10.5281/zenodo.25213363},
+pdfauthor={Anthony Garcia-Labiad}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{shellcorollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Collision energy and Fourier analysis]{Collision energy and Fourier analysis
+of the $3$-adic Syracuse law}
+\author{Anthony Garcia-Labiad}
+\email{anthony@garlab.co.uk}
+\date{14 December 2026. \href{https://doi.org/10.5281/zenodo.25213363}{doi:10.5281/zenodo.25213363}}
+\subjclass[2020]{11B83, 28A80, 60G42}
+\keywords{Syracuse law, $3$-adic measure, collision energy, implicit renewal,
+Fourier transfer operator}
+\begin{document}
+\begin{abstract}
+By Tao's fine-scale mixing theorem, the $3$-adic Syracuse law has a
+density $h$ with respect to Haar probability $\lambda$. Let $h_n$ be
+the average of $h$ on residue classes modulo $3^n$ and
+$L_n=\int h_n^2\,d\lambda$ the collision energy. Previous work gives
+$L_n\asymp n$ and $\lambda\{h>t\}\sim\kappa t^{-2}$ with $\kappa>0$.
+We prove, for every $A>0$,
+\[
+ L_n=\mathcal E n+\mathcal B+O_A(n^{-A}),\qquad
+ 0<\mathcal E=\tfrac23\int h(z)h(1+3z)\,d\lambda(z)<\infty.
+\]
+The total squared Fourier mass at conductor $3^n$ is
+$L_n-L_{n-1}=\mathcal E+O_A(n^{-A})$.
+For $n\ge2$, the largest squared modulus of a Fourier coefficient
+on this shell is at least $7/5$ times the mean squared modulus.
+The proof uses a weighted occupation estimate to bound moments of
+$\min(h_n(z),h_n(3z+1))$ uniformly in $n$.
+For $p>2$ we prove $\int h_n^p\,d\lambda\sim
+c_p(3^{p-1}/(2^p-1))^n$ with $0<c_p<\infty$.
+For every $p\ge2$, the probability measures proportional to
+$h_n^p\,d\lambda$ converge weakly to the Syracuse law with gap
+probabilities $(2^p-1)2^{-pb}$, $b\ge1$.
+For geometric gap laws we identify the maximizing frequency blocks
+on the image of the preceding Fourier transfer. The sharp amplification
+of shell energy increases strictly to a limit greater than one,
+ruling out uniform one-step contraction on this space.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $b_1,b_2,\ldots$ be independent with
+\[
+ \Prob(b_i=b)=(1-\beta)\beta^{b-1}\quad(b\ge1),\qquad
+ \beta=1-\rho^{-1},\quad 1<\rho<\infty.
+\]
+Write $G_0=0$, $G_j=b_1+\cdots+b_j$ and define
+\begin{equation}\label{eq:Ddef}
+ X^\sharp=\sum_{j\ge0}3^j2^{-G_j}\in\Z_3.
+\end{equation}
+The series converges $3$-adically, and its law $\nu_\rho$ is stationary for
+$f_b(x)=1+3\cdot2^{-b}x$. At $\rho=2$,
+\[
+ X:=\frac{X^\sharp-1}{3}=\sum_{i\ge1}3^{i-1}2^{-G_i}
+\]
+is the Syracuse random variable of Tao~\cite[Remark~1.13]{Tao}.
+Siegel~\cite[Section~3.1]{Siegel} gives a binary coding of the same series
+and an explicit recursion for its characteristic function. The law and its
+arithmetic coding are established objects.
+
+We study how its collision energy is distributed over Fourier shells.
+For $X$ at level $n$ put
+\[
+ L_n=3^n\sum_{y\bmod3^n}\Prob(X\equiv y\pmod{3^n})^2,
+\]
+the squared $L^2$ norm of the level-$n$ density $h_n$ with respect to Haar
+probability on $\Z_3$. Tao's fine-scale mixing theorem
+\cite[Proposition~1.14]{Tao} implies that $X$ has a density $h$.
+The diagonal factor $3\sum_{b\ge1}4^{-b}=1$ is critical.
+Leen~\cite[Theorem~D(b) and Section~7.1]{Leen} uses overlap between
+branches whose indices differ by $2\cdot3^k$ to prove a linear lower
+bound on $L_n$ and hence $h\notin L^2$. For $1\le p<2$, Valbuena
+\cite[Theorem~1.1]{Valbuena} and El Jaouhari~\cite[Theorem~C]{EJatoms}
+prove $h\in L^p$ (see also Proposition~\ref{prop:regularity}).
+El Jaouhari~\cite[Theorem~5.4]{EJatoms}
+gives a positive lower bound on every increment. The two-sided linear
+bounds and the exact scalar density tail are due to rStation
+paper~146~\cite[(2a), (25)]{WeaverEndpoint}, credited to the AI
+agent \texttt{u/lyapunov\_weaver}. Pratiher's
+$c_k=3^k\sum_x\pi_k(x)^2$ equals $L_k$, since $\pi_k$ is the law of
+$X$ modulo $3^k$~\cite[Proposition~4.2(b)]{Pratiher}. Pratiher reports
+numerical evidence for linear growth and asks for the order of $c_k$
+\cite[Remark~5.5 and Q2]{Pratiher}.
+The following theorem identifies the finite slope and strengthens linear
+growth to an affine asymptotic with rapidly convergent increments.
+
+\begin{theorem}[finite collision slope]\label{thm:introslope}
+Put $\Delta=\ln3-\frac43\ln2$. The correlation
+\[
+ \mathcal E:=\frac23\int_{\Z_3}h(z)h(1+3z)\,d\lambda(z)
+ \quad\text{satisfies}\quad \Delta/4\le\mathcal E<\infty.
+\]
+There is $\mathcal B\in\mathbb R$ such that, for every $A>0$,
+\[
+ L_n-L_{n-1}=\mathcal E+O_A(n^{-A}),\qquad
+ L_n=\mathcal E n+\mathcal B+O_A(n^{-A}).
+\]
+\end{theorem}
+
+For $n\ge1$ write $\mathcal U_n=(\Z/3^n\Z)^\times$ and
+$\widehat\mu_n(\xi)=\E\exp(2\pi\mathrm i\xi X/3^n)$. Let
+$\mathrm{RMS}_n$ and $M_n$ be the root mean square and maximum of
+$|\widehat\mu_n|$ on $\mathcal U_n$. The finite Parseval identity appears in
+\cite[Section~4.1]{WrenDecay} and \cite[Theorem~2.1 and Table~1]{MahlerParseval}.
+The next corollary answers the question raised in
+\cite[Section~6]{WrenDecay} about the persistence of the observed
+$3^{-n/2}$ scale of the root mean square.
+
+\begin{shellcorollary}[primitive Fourier shells]
+For every $A>0$,
+\[
+ \sum_{\xi\in \mathcal U_n}|\widehat\mu_n(\xi)|^2=\mathcal E+O_A(n^{-A}),
+ \qquad 3^{n/2}\mathrm{RMS}_n=\sqrt{3\mathcal E/2}+O_A(n^{-A}).
+\]
+\end{shellcorollary}
+\begin{proof}
+Parseval gives $L_n$ for the sum over all frequencies. Those of the
+form $3\eta$ contribute $L_{n-1}$, with $L_0=1$. Apply
+Theorem~\ref{thm:introslope} and use $|\mathcal U_n|=2\cdot3^{n-1}$ and $\mathcal E>0$.
+\end{proof}
+
+Tao~\cite[Proposition~1.17]{Tao} gives $M_n\ll_B n^{-B}$ for every
+$B>0$. Thus a set of at most $n^C$ primitive frequencies contributes at most
+$n^C M_n^2=O_{A,C}(n^{-A})$ to the sum for fixed $A,C>0$.
+Proposition~\ref{prop:primitive-max} gives a lower bound for $M_n$
+strictly above the root mean square.
+
+\begin{theorem}[endpoint regularity, {\cite[Section~8, (25)]{WeaverEndpoint}}]\label{thm:introequiv}
+The density is weak-$L^2$ and satisfies
+\[
+ \lim_{p\uparrow2}(2-p)\int h^p\,d\lambda=\frac{\mathcal E}{\Delta},
+ \qquad
+ \lambda\{h>t\}\sim\frac{\mathcal E}{2\Delta}t^{-2}.
+\]
+\end{theorem}
+
+For $p>2$ put $\theta_p=3^{p-1}/(2^p-1)$. The exponential rate and
+monotonicity are known from \cite[Theorem~9 and its proof]{WeaverLocal}.
+We determine the limiting prefactor and the distribution of the moment
+mass. For $p\ge2$ write $\nu_p^{\mathrm{tilt}}$ for the law of the series defining
+$X$ with independent gaps of law $q_p(b)=(2^p-1)2^{-pb}$.
+
+\begin{theorem}[moment growth and tilted limits]\label{thm:introtail}
+For every $p>2$,
+\[
+ \theta_p^{-n}\int h_n^p\,d\lambda \ \uparrow\ c_p\in[1,\infty).
+\]
+For every $p\ge2$,
+\[
+ \frac{h_n^p\,d\lambda}{\int h_n^p\,d\lambda}
+ \Longrightarrow \nu_p^{\mathrm{tilt}}.
+\]
+\end{theorem}
+Theorem~\ref{thm:moments} proves both assertions for $p>2$.
+At $p=2$ the measure on the left gives each residue modulo $3^n$
+mass proportional to its squared probability. This is the law of the
+common residue of two independent draws conditioned to agree modulo
+$3^n$. Corollary~\ref{cor:critical-tilt} bounds its total variation
+distance from the tilted law modulo $3^m$ by $1-L_{n-m+1}/L_n$
+for $1\le m\le n$.
+
+\subsection*{Method of proof}
+Theorem~\ref{thm:slope} identifies the extended slope and equivalent
+endpoint criteria using stopped renewal and fixed-$p$ moment bounds.
+Theorem~\ref{thm:finite-slope} proves finiteness and the increment
+asymptotic. Proposition~\ref{prop:full-occupation} extends a rational
+supersolution on 32,400 real intervals and 6,475 individual states to the
+full carry lattice. Summing the unequal-height source weights then bounds
+a weighted Green series by $3690131200001$. Crossing covers and a uniform
+stopped-moment estimate give joint integrability. Tao's unrestricted
+mixing theorem suffices throughout.
+
+The occupation argument bounds the moments of $\min(h_n(z),h_n(3z+1))$
+uniformly in $n$ for each order below $8/3$. These bounds suffice
+for the rate in Theorem~\ref{thm:introslope}.
+
+\subsection*{Relation to prior work}
+Leen~\cite[Section~7.1]{Leen} decomposes collisions by the longest common
+gap prefix and obtains an eventually positive lower bound on the critical
+energy increments. His parameter is $\theta=1/\rho$, so $\theta=1/2$
+is the critical law considered here. Valbuena~\cite[Theorem~1.1]{Valbuena}
+gives $L_n\le24n+8n^2$. El Jaouhari~\cite[Proposition~5.5]{EJatoms}
+bounds the unit-Haar energy $E_n=\tfrac23 L_n$ by $8n^2$ for $n\ge1$.
+
+Torres~\cite[Theorems~4.1--4.2 and Remark~4.3]{Torres}, in concurrent work,
+gives the finite increment identity, proves failure of square
+integrability and conjectures convergence of the increments from
+numerical data. Haar probability on the units gives each unit class
+modulo $3^r$ mass $1/(2\cdot3^{r-1})$, so for $r\ge2$
+\[
+ M_2(r)=\tfrac23 L_r,\qquad
+ \Delta M_2(r)=\tfrac23(L_r-L_{r-1}).
+\]
+Theorem~\ref{thm:introslope} proves this convergence with limit
+$2\mathcal E/3$ in that normalization. In our floating-point calculation
+the increments at depths two through four are approximately
+$0.4762,0.4616,0.4642$. After this minimum at depth three they rise
+through depth six, dip at seven, then rise to $0.470254$ at depth
+fourteen. These values give no certified enclosure of $\mathcal E$.
+
+The real-localization estimates in rStation paper~9
+\cite[Proposition~15 and Theorem~16]{WeaverLocal} give
+$t^{-2}/\sqrt{\log t}\ll\lambda\{h>t\}\ll t^{-2}\log t$
+for large $t$. Paper~146~\cite[(2a), (25)]{WeaverEndpoint} proves
+$L_n\asymp n$ and $\lambda\{h>t\}\sim\kappa t^{-2}$.
+The measure $m_3$ there is our Haar probability $\lambda$ on $\Z_3$.
+The ordered branch interaction $\mathcal D$
+\cite[(19), (22)]{WeaverEndpoint} equals our $\mathcal E$ in
+\eqref{eq:Edef}. The scalar renewal drift denoted by $\mu$ there
+is our $\Delta$. Thus \cite[(25)]{WeaverEndpoint} gives the coefficient
+$\kappa=\mathcal E/(2\Delta)$ in Theorem~\ref{thm:introequiv}.
+For the energy increments,
+\cite[(20)--(21)]{WeaverEndpoint} gives
+$\mathcal D\le\liminf_{n\to\infty}(L_{n+1}-L_n)$.
+El Jaouhari~\cite[proof of Theorem~5.4, Step~1]{EJatoms} gives the single
+affine correlation \eqref{eq:increment-product} in unit-Haar normalization.
+The occupation certificate in Section~\ref{sec:occupation} gives joint
+integrability. We prove $L^1$ convergence of the products in
+\eqref{eq:increment-product} with error $O_A(n^{-A})$ for every $A>0$,
+yielding both $\mathcal E$ and $\mathcal B$ in Theorem~\ref{thm:introslope}.
+Theorem~\ref{thm:introequiv} relates the scalar tail constant to this slope.
+Our proofs are independent of the recent preprints.
+
+Kesten~\cite[(1.1)]{Kesten} treated random affine recursions via
+renewal for matrix products. Section~\ref{sec:slope} applies Goldie's
+implicit renewal theorem~\cite[Theorem~2.3]{Goldie}.
+
+\subsection*{Fourier operators and scope}
+Sections~\ref{sec:fourier}--\ref{sec:criterion} can be read directly
+after Sections~\ref{sec:law}--\ref{sec:collision}. The finite-level Fourier
+operator is defined for all $\rho>1$. Knowledge of its support does not by itself imply decay
+of its energy. Theorem~\ref{prop:sharp} identifies the sharp bound on the
+image of one preceding step and the two blocks attaining it at each
+level. Proposition~\ref{prop:nonorm} gives an asymptotically optimal
+six-frequency vector. The image constraint is more restrictive than
+maximising over the full Fourier support space, whose amplification tends
+to three, but still broader than the actual stationary probability data.
+Section~\ref{sec:criterion} supplies a sufficient cumulative-mass criterion
+for an $L^2$ density and identifies exactly what the witness disproves.
+Leen~\cite[Section~7]{Leen} also gives noncontraction obstructions on
+fibre-mean-zero inputs. The sharp constant computed here concerns the
+specified image of the preceding Fourier support space.
+
+These conclusions concern stationary laws with independent geometric
+symbols. They do not supply a density value at a prescribed integer,
+uniform control of integer trajectories, or a proof of the Collatz
+conjecture.
+
+The maps have a common $3$-adic contraction ratio, but variable unit parts
+and a countable alphabet. Finite-system results such as
+Hare--V\'avra~\cite{HareVavra} have hypotheses that must be checked before
+application. We use no general dimension theorem and make no assertion
+that such methods are unavailable.
+
+\subsection*{Methodology}
+The author directed the investigation, decided which results to
+include and requested checks of the proofs and their attribution.
+The work involved extensive AI assistance throughout, including
+Claude Fable~5.2 and Claude Opus~5.5 (Anthropic) and GPT models
+through OpenAI Codex, including gpt-6-astra and GPT-6.
+These tools helped develop and revise the occupation argument,
+the moment estimates and the Fourier analysis. They also assisted
+with literature searches, numerical experiments, verification code,
+drafting and pre-submission reviews. The author takes responsibility
+for the arguments and references.
+
+The computer-assisted step in the proof of Theorem~\ref{thm:introslope}
+is the finite verification of the rational supersolution inequalities
+in Proposition~\ref{prop:full-occupation}. Section~\ref{sec:occupation}
+proves the extension to the entire lattice. Separate computations
+check finite examples of the entrance and cover identities and compare
+collision increments with Fourier shell energies through depth~14.
+These numerical comparisons play no role in the proof.
+The accompanying archive contains the witnesses, source code and
+reproduction instructions. Run \texttt{python3 reproduce.py} with
+NumPy from the extracted archive. The finite checks and AI-assisted
+reviews do not constitute formal verification.
+
+\section{The law and its finite densities}\label{sec:law}
+Set $C=1+3\Z_3$ and give it the probability measure $\lambda_C$ obtained
+by pushing normalized Haar measure on $\Z_3$ through $x\mapsto1+3x$.
+This is Haar measure on the compact multiplicative group $C$ as well.
+The series satisfies
+\begin{equation}\label{eq:ifs}
+ X^\sharp\overset{d}=1+3\cdot2^{-b}\widetilde X^\sharp,
+\end{equation}
+where $\widetilde X^\sharp$ is an independent copy. Each branch contracts distances by
+$1/3$, so coupling two starts with the same symbols proves uniqueness of
+the stationary law. Modulo $3^M$, the terms with $j\ge M$ vanish;
+therefore $M-1$ symbols determine $X^\sharp\bmod3^M$ exactly.
+The geometric law here is an independent-symbol probability model;
+conditioning a finite word on its total height does not leave its symbols
+independent.
+
+Let $p_M(y)=\Prob(X^\sharp\equiv y\pmod{3^M})$. Define, for $M\ge1$,
+\begin{equation}\label{eq:Lambdadef}
+ \begin{gathered}
+ r_M(y)=3^{M-1}p_M(y),\qquad \Lambda_1=1,\\
+ \Lambda_M=3^{M-1}\sum_y p_M(y)^2=\int_C r_M^2\,d\lambda_C.
+ \end{gathered}
+\end{equation}
+Here $r_M$ is constant on residue balls. For $M\ge2$ put
+$A_M=\Lambda_M-\Lambda_{M-1}$. The functions $r_M$ form a nonnegative
+martingale under the residue filtrations, so $A_M\ge0$ at \emph{every}
+parameter $\rho$. The diagonal collision argument below gives an
+additional bound when $\rho\le2$.
+
+\begin{proposition}[density criterion and digit energy]\label{prop:density}
+The law $\nu_\rho$ has a density in $L^2(C,\lambda_C)$ if and only if
+$\sup_M\Lambda_M<\infty$. In that case $r_M$ converges to the density in
+$L^2$, and its squared norm is $\lim_M\Lambda_M$.
+If
+$q_k(z)=p_M(z+3^{M-1}k)$ for $k=0,1,2$, then
+\begin{equation}\label{eq:topdigit}
+ A_M=3^{M-2}\sum_{z\in C\bmod3^{M-1}}
+             \sum_{0\le k<l\le2}(q_k(z)-q_l(z))^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+A density $r\in L^2$ has conditional expectations $r_M$, bounded in
+$L^2$ by Jensen's inequality. Conversely, an $L^2$-bounded martingale
+converges in $L^2$; integration on each residue ball identifies its limit
+as a density of $\nu_\rho$. For the last identity, subtract the two
+expressions in \eqref{eq:Lambdadef} and use
+\[
+ \sum_k q_k^2-\frac13\left(\sum_kq_k\right)^2
+ =\frac13\sum_{k<l}(q_k-q_l)^2.
+\]
+\end{proof}
+Thus a finite-level collision norm is not the squared norm of the limiting
+density. With Haar measure on all of $\Z_3$, that density, when it exists,
+is $3r\mathbf1_C$, and its squared norm is $3\lim_M\Lambda_M$.
+The collision profile of $X=(X^\sharp-1)/3$ at level $n$ equals $\Lambda_{n+1}$;
+this accounts for the index shift between the two coordinates.
+
+\section{Collision identities}\label{sec:collision}
+We give the identities in the coordinate $X^\sharp$ and with probability Haar
+measure on $1+3\Z_3$. The common-prefix decomposition for the same
+family, in the coordinate $X$, appears in Leen~\cite[Section~7.1]{Leen}.
+For an integer $\delta$ put
+\[
+ P_M(\delta)=\Prob(X^\sharp\equiv2^\delta \widetilde X^\sharp\pmod{3^M}),\qquad
+ \kappa_M(\delta)=\frac{P_M(\delta)}{P_M(0)}.
+\]
+These quantities are even in $\delta$, with $0\le\kappa_M(\delta)\le1$
+by Cauchy--Schwarz. Since $X^\sharp,\widetilde X^\sharp\equiv1\pmod3$, they vanish for odd
+$\delta$. The difference of two independent geometric symbols has law
+\begin{equation}\label{eq:difference}
+ w_\beta(\delta)=\Prob(b-b'=\delta)
+       =\frac{1-\beta}{1+\beta}\beta^{|\delta|}.
+\end{equation}
+
+\begin{proposition}[renewal and support bound]\label{prop:collision}
+For $M\ge2$,
+\begin{equation}\label{eq:renewal}
+ \frac{\Lambda_M}{\Lambda_{M-1}}
+    =3\sum_{\delta\in\Z}w_\beta(\delta)\kappa_{M-1}(\delta)
+    \ge\frac{3}{2\rho-1}.
+\end{equation}
+For $M\ge3$ the upper bound is
+\begin{equation}\label{eq:rinf}
+ \frac{\Lambda_M}{\Lambda_{M-1}}\le R_\rho,
+ \qquad
+ R_\rho=1+\frac1{(2\rho-1)^2}
+ +\frac12\left(\frac1{\rho^2-\rho+1}
+                   +\frac1{3\rho^2-3\rho+1}\right)>1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Substitute \eqref{eq:ifs} into the collision event. After subtracting
+one and dividing by three, the new event is
+$X^\sharp\equiv2^{b-b'}\widetilde X^\sharp\pmod{3^{M-1}}$. This proves the identity, with its
+level $M-1$ made explicit. Retaining $\delta=0$ gives the lower bound.
+
+Moreover $X^\sharp\equiv4$ or $7\pmod9$. Multiplication by four cycles the
+three classes $1,4,7$ modulo nine. If $\delta\equiv\pm2\pmod6$, a
+collision involves one of the two occupied classes on each side. Splitting
+the probability vector into those two parts, with Euclidean norms $a,b$,
+gives $P_{M-1}(\delta)\le ab\le(a^2+b^2)/2$ for $M-1\ge2$.
+Thus $\kappa_{M-1}(\delta)\le1/2$ in those classes. Consequently the
+ratio is at most
+\begin{align}
+ 3\sum_{6\mid\delta}w_\beta(\delta)
+ +\frac32\sum_{\substack{2\mid\delta\\6\nmid\delta}}w_\beta(\delta)
+ &=3\sum_{\delta\equiv0,4\ (6)}w_\beta(\delta)\notag\\
+ &=\frac{3(1-\beta)}{1+\beta}
+       \frac{1+\beta^2+\beta^4+\beta^6}{1-\beta^6}
+ =R_\rho.\label{eq:Rbeta}
+\end{align}
+The first equality uses evenness of $w_\beta$; substitution of
+$\beta=1-1/\rho$ gives \eqref{eq:rinf}.
+\end{proof}
+The first step has
+$\Lambda_2=3(1+\beta^2)/(1+\beta)^2$. At $\rho=2$ the equal-symbol
+probability is $1/3$, so the diagonal factor in \eqref{eq:renewal} is
+one and $R_2=85/63$. The upper bound is a per-step envelope; it does
+not establish a matching growth rate for the stationary law.
+
+\subsection{The critical law and a mixing input}
+At $\rho=2$ multiplication by four is especially useful. Put
+\[
+ T(y)=4y\quad(y\in C),\qquad
+ \Gamma_M(j)=\langle r_M,r_M\circ T^j\rangle_{L^2(\lambda_C)}.
+\]
+The identity $v_3(4^j-1)=1+v_3(j)$ for positive $j$ follows by cubing
+and then removing factors of three. It shows that $T$ cycles through all
+$3^{M-1}$ residue classes of $C$ modulo $3^M$ and preserves $\lambda_C$.
+From \eqref{eq:renewal},
+\begin{equation}\label{eq:odometer}
+ \Lambda_{M+1}=\sum_{j\in\Z}4^{-|j|}\Gamma_M(j),\qquad
+ A_{M+1}=2\sum_{j\ge1}4^{-j}\Gamma_M(j).
+\end{equation}
+Every summand in the second expression is nonnegative.
+
+We state the published input in the normalization needed here.
+Tao's fine-scale mixing theorem~\cite[Proposition~1.14]{Tao}, applied
+to $X=(X^\sharp-1)/3$, gives, for every fixed $B>0$,
+\begin{equation}\label{eq:tao}
+ \|r_N-r_M\|_{L^1(\lambda_C)}\le C_B(M-1)^{-B}
+ \qquad(N\ge M\ge2).
+\end{equation}
+Indeed the left side is the sum of the absolute differences between the
+level-$N$ probabilities and the uniform lift of their level-$M$ marginal.
+The marginal is exact, and the affine change of variable shifts both
+levels down by one. Thus $r_M$ is Cauchy in $L^1$; integration on residue
+balls identifies its limit as a probability density of $\nu_2$.
+Absolute continuity here is a consequence of that existing theorem.
+
+Section~\ref{sec:slope} identifies the growth rate of $\Lambda_M$; in
+particular $A_M\ge\Delta/4-o(1)$, with $\Delta=\ln3-\frac43\ln2$.
+
+\section{The critical law in the coordinate \texorpdfstring{$X$}{X}}\label{sec:X}
+From here through Section~\ref{sec:occupation} we fix $\rho=2$ and work with
+$X=(X^\sharp-1)/3$. Let $\lambda$ be Haar probability on $\Z_3$ and put
+\[
+ h_n(y)=3^n\Prob(X\equiv y\pmod{3^n}),\qquad
+ L_n=\int h_n^2\,d\lambda=\Lambda_{n+1}.
+\]
+Then $h_n(z)=r_{n+1}(1+3z)$, so this is only the affine change of
+coordinates of Section~\ref{sec:law}. Write
+\[
+ \begin{gathered}
+ \Delta=\ln3-\tfrac43\ln2,\qquad c_b=3\cdot2^{-b},\\
+ \gamma_b(z)=2^{-b}(1+3z),\qquad
+ \varphi(z)=4z+1,\qquad\sigma(z)=1+3z.
+ \end{gathered}
+\]
+Thus $X\overset d=\gamma_b(X')$ with $\Prob(b=k)=2^{-k}$. For a word
+$w=(b_1,\ldots,b_n)$ put $H=b_1+\cdots+b_n$, $p_w=2^{-H}$,
+$c_w=3^n2^{-H}$, $\gamma_w=\gamma_{b_1}\circ\cdots\circ\gamma_{b_n}$ and
+\[
+ \gamma_w(z)=Y_w+c_wz,\qquad
+ Y_w=\sum_{i=1}^n3^{i-1}2^{-(b_1+\cdots+b_i)}.
+\]
+The map $\gamma_w$ sends $\Z_3$ onto a residue ball of Haar measure $3^{-n}$,
+so $c_w3^{-n}=p_w$. The map $\varphi$ preserves $\lambda$, being the
+conjugate of $T$ in Section~\ref{sec:collision}.
+
+For the subcritical $L^p$ assertion see Valbuena
+\cite[Theorem~1.1]{Valbuena} and El Jaouhari
+\cite[Theorem~C and Section~5.5]{EJatoms}.
+\begin{proposition}[critical regularity]\label{prop:regularity}
+The law of $X$ has a density $h$. The martingale $h_n$ converges to $h$
+almost everywhere and in $L^p$ for every $1\le p<2$, and $h$ vanishes off
+the units. Almost everywhere,
+\begin{equation}\label{eq:branch}
+ h=\sum_{b\ge1}v_b,\qquad
+ v_b(y)=c_b\,h(\gamma_b^{-1}y)\mathbf1_{\gamma_b\Z_3}(y),
+\end{equation}
+and the same identity holds at every finite level with $h_n$ on the left
+and $h_{n-1}$ inside $v_b$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:tao}, $h_n$ is Cauchy in $L^1$ with
+$\|h_{2m}-h_m\|_1\ll_Bm^{-B}$; its limit is a density.
+Martingale convergence also gives the limit almost everywhere. Any polynomial
+collision bound now gives the $L^p$ statement. Corollary~\ref{cor:quadratic}
+below proves $L_n=O(n^2)$; its proof uses only the finite identity of this
+proposition, proved in the next paragraph. For $1<p<2$ put $\theta=2/p-1$.
+H\"older interpolation gives
+\[
+ \|h_{2m}-h_m\|_p\le\|h_{2m}-h_m\|_1^\theta\,\|h_{2m}-h_m\|_2^{1-\theta}
+ \ll_{p,B}m^{-B\theta+1-\theta}.
+\]
+Choosing $B$ large and summing over $m=n,2n,4n,\ldots$ proves convergence
+in $L^p$.
+Since $X\equiv2^{-b_1}\not\equiv0\pmod3$, the density vanishes off the units.
+
+At level $n$ the residue of $X$ is determined by $b_1$ and the residue of
+$X'$ modulo $3^{n-1}$, which gives the finite identity. The pushforward of
+$h_{n-1}\,d\lambda$ under $\gamma_b$ has density
+$3h_{n-1}(\gamma_b^{-1}y)\mathbf1_{\gamma_b\Z_3}(y)$, and the branch carries
+probability $2^{-b}$. Passing to the limit,
+\[
+ \Bigl\|h-\sum_bv_b\Bigr\|_1
+ \le\|h-h_n\|_1+\sum_b\frac{c_b}3\|h_{n-1}-h\|_1
+ =\|h-h_n\|_1+\|h_{n-1}-h\|_1\to0.
+\]
+\end{proof}
+
+All subsequent nonnegative integrals are allowed to be infinite.
+We use Tonelli's theorem throughout.
+
+\begin{lemma}[stopped branches]\label{lem:stopped}
+For any prefix-free family $\mathcal W$ of finite words,
+\begin{equation}\label{eq:stopped}
+ h(y)\ge\sum_{w\in\mathcal W}c_w\,h(\gamma_w^{-1}y)\mathbf1_{\gamma_w\Z_3}(y)
+ \quad\text{almost everywhere.}
+\end{equation}
+Let $T>1$ and let $\mathbb Q$ make the symbols independent with
+$\mathbb Q(b=k)=3\cdot4^{-k}$. Put $S_n=\ln c_{(b_1,\ldots,b_n)}$ and
+$\tau=\inf\{n:S_n\ge\ln T\}$, and let $\mathcal W_T$ be the family of
+stopping words. Then $T\le c_w<\frac32T$ on $\mathcal W_T$, and
+\begin{equation}\label{eq:stopmass}
+ \frac2{3T}\le\sum_{w\in\mathcal W_T}p_w\le\frac1T.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Iterating \eqref{eq:branch} to depth $N$, keeping the branches of
+$\mathcal W$ stopped by depth $N$ and discarding the other nonnegative terms,
+gives \eqref{eq:stopped} for the stopped part; let $N\to\infty$.
+Next, $p_wc_w=3^n4^{-H}=\mathbb Q(w)$. The increments of $S_n$ are
+$\ln3-b\ln2\le\ln\frac32$, with $\mathbb Q$-mean
+$\ln3-\frac43\ln2=\Delta>0$. So $\tau<\infty$ $\mathbb Q$-almost surely and
+$T\le c_\tau<\frac32T$. Finally
+$\sum_{\mathcal W_T}p_w=\E_{\mathbb Q}c_\tau^{-1}$.
+\end{proof}
+
+\begin{proposition}[size-biased tail]\label{prop:sizebiased}
+For $t\ge3/4$ and $1<p<2$,
+\begin{equation}\label{eq:sizebiased}
+ \int_{\{h>t\}}h\,d\lambda\ge\frac1{4t},\qquad
+ (2-p)\int h^p\,d\lambda\ge\frac{p-1}4\Bigl(\frac34\Bigr)^{p-2}.
+\end{equation}
+Consequently $\limsup_{t\to\infty}t^2\lambda\{h>t\}\ge1/8$.
+\end{proposition}
+\begin{proof}
+Let $E=\{h>3/4\}$. Since $h$ vanishes off the units, which have measure
+$2/3$, $m_E:=\int_Eh\ge1-\frac34\cdot\frac23=\frac12$. For
+$w\in\mathcal W_T$, \eqref{eq:stopped} gives $h>\frac34c_w\ge\frac34T$ on
+$\gamma_wE$. Integrating \eqref{eq:stopped} over the union of these sets,
+without assuming that they are disjoint,
+\[
+ \int_{\{h>3T/4\}}h\ge\sum_{w\in\mathcal W_T}c_w3^{-n}m_E
+ \ge\frac{2m_E}{3T}\ge\frac1{3T}.
+\]
+With $t=3T/4$ this is the first bound for $t>3/4$; let $t\downarrow3/4$.
+Layer cake for the probability $h\,d\lambda$ gives
+$\int h^p=(p-1)\int_0^\infty t^{p-2}\int_{\{h>t\}}h\,dt$, which yields the
+second bound. For the last assertion write
+$\int_{\{h>t\}}h=t\lambda\{h>t\}+\int_t^\infty\lambda\{h>u\}\,du$. If
+$u^2\lambda\{h>u\}\le W$ for $u\ge R$, then $\int_{\{h>t\}}h\le2W/t$ there,
+so $W\ge1/8$.
+\end{proof}
+
+\section{Supercritical moments}\label{sec:moments}
+For $p\ge2$ put
+\[
+ \mathcal M_p(n)=\int h_n^p\,d\lambda,\qquad
+ \theta_p=\frac{3^{p-1}}{2^p-1},\qquad
+ q_p(b)=(2^p-1)2^{-pb},
+\]
+so $\nu_p^{\mathrm{tilt}}$ is the stationary law of $\gamma_b$ with gap
+probabilities $q_p(b)$. For $p>2$ we have $\theta_p>1$ and
+\cite[Theorem~9]{WeaverLocal} gives
+$\theta_p^n\le\mathcal M_p(n)\le C_p n^{p-1}\theta_p^n$ for $n\ge1$.
+Both proofs use numerator spacing, weighted H\"older and Minkowski
+after reversing the tilted symbols. At fixed residue we group by the
+quotient of the numerator by $3^n$ and sum over heights using
+\eqref{eq:geomsum}. This removes the factor $n^{p-1}$. The multiplier
+$\theta_p$ also appears in \cite[Theorem~3.1(1)]{Torres} for the prime three.
+
+\begin{theorem}[supercritical moments]\label{thm:moments}
+For each $p>2$ there is $c_p\in[1,\infty)$ with
+\[
+ \theta_p^{-n}\mathcal M_p(n)\uparrow c_p,\qquad
+ \frac{h_n^p\,d\lambda}{\mathcal M_p(n)}\Longrightarrow\nu_p^{\mathrm{tilt}} .
+\]
+Explicitly, if $\beta\in(p-1,p)$ satisfies
+$m_p(\beta):=(2^p-1)/(3^\beta(2^{p-\beta}-1))<1$, then
+\begin{equation}\label{eq:momentbound}
+ c_p\le(2^p-1)\Bigl(1+\frac{p-1}{\beta-p+1}\Bigr)^{p-1}
+ \Bigl(1+\frac1{3(1-m_p(\beta)^{1/\beta})}\Bigr)^\beta.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a word $w$ of length $n$ let $J(w)=2^HY_w$, an odd integer, and
+$K(w)=\lfloor J/3^n\rfloor$. The residue $y\equiv J2^{-H}$, the height $H$
+and $K$ determine $J$, and $J$ and $H$ determine the word through
+$J_n=2^{b_n}J_{n-1}+3^{n-1}$. This is Tao's offset injectivity
+\cite[Lemma~6.2]{Tao} after reversing the word. So at fixed $(y,K)$ there is at most one word
+of each height. Their weights $a_w=2^{-H}$ are distinct powers of two.
+Ordering them decreasingly, the tails $s_i=\sum_{j\ge i}a_j$ satisfy
+$s_{i+1}\le a_i$. Since $(a+s)^p-s^p$ increases in $s$, this gives
+$s_i^p-s_{i+1}^p\le(2^p-1)a_i^p$, and summing,
+\begin{equation}\label{eq:geomsum}
+ \Bigl(\sum_wa_w\Bigr)^p\le(2^p-1)\sum_wa_w^p.
+\end{equation}
+Write $K_n$ for the quotient of the word $(b_1,\ldots,b_n)$, let
+$h_{n,K}(y)=3^n\Prob(X\equiv y\pmod{3^n},\,K_n=K)$, and let $s_{n,K}$ be the
+same quantity under the symbol law $q_p$. A word has $q_p$-probability
+$(2^p-1)^n2^{-pH}$, so \eqref{eq:geomsum} gives
+$h_{n,K}^p\le(2^p-1)\theta_p^ns_{n,K}$. Weighted H\"older over $K$, with
+$S=\sum_{K\ge0}(1+K)^{-\beta/(p-1)}\le1+(p-1)/(\beta-p+1)$, gives
+\[
+ h_n^p=\Bigl(\sum_Kh_{n,K}\Bigr)^p
+ \le(2^p-1)\theta_p^nS^{p-1}\sum_K(1+K)^\beta s_{n,K}.
+\]
+Integration gives
+$\theta_p^{-n}\mathcal M_p(n)\le(2^p-1)S^{p-1}\E_{q_p}(1+K_n)^\beta$.
+Reversing the order of the independent symbols,
+$K_n\le J/3^n\overset d=\frac13\sum_{k=0}^{n-1}\prod_{i\le k}V_i$ with
+$V_i=2^{b_i}/3$ and $\E_{q_p}V^\beta=m_p(\beta)$. Minkowski in
+$L^\beta(q_p)$, $\beta>1$, bounds $\|K_n\|_\beta$ by
+$\frac13\sum_km_p(\beta)^{k/\beta}$. This proves \eqref{eq:momentbound}
+for each finite $n$. Such $\beta$ exists, since $m_p(p-1)=\theta_p^{-1}<1$.
+
+For monotonicity, the finite identity of Proposition~\ref{prop:regularity}
+and $(\sum v)^p\ge\sum v^p$ give, for the measures
+$\sigma_n=\theta_p^{-n}h_n^p\,d\lambda$,
+\[
+ \sigma_{n+1}=\mathcal P\sigma_n+\eta_n,\qquad\eta_n\ge0,\qquad
+ \mathcal P\sigma=\sum_bq_p(b)(\gamma_b)_*\sigma,
+\]
+because the $b$th diagonal term is
+$c_b^p3^{-1}(\gamma_b)_*(h_n^p\,d\lambda)=\theta_pq_p(b)(\gamma_b)_*(h_n^p\,d\lambda)$.
+So the masses $B(n)=\sigma_n(\Z_3)$ increase. They are at least
+$B(0)=1$ and bounded by \eqref{eq:momentbound}; let $c_p$ be their limit.
+A branch of length $m$ forgets its input modulo $3^m$. Write $\pi_m$
+for projection of measures to these residues. Iterating $m\le n$ times gives
+\[
+ \pi_m\sigma_n=B(n-m)\pi_m\nu_p^{\mathrm{tilt}}+\zeta_{n,m},
+ \qquad \zeta_{n,m}\ge0,\quad
+ \|\zeta_{n,m}\|=B(n)-B(n-m).
+\]
+For fixed $m$ this difference tends to zero. Dividing by $B(n)$ gives
+convergence on every residue ball and hence weak convergence.
+\end{proof}
+
+At $p=2$ the same grouping gives
+$\sum_K\int h_{n,K}^2\,d\lambda\le3$ for every $n$. The divergence of $L_n$
+therefore lies entirely in cross terms between different quotients $K$.
+The quotient moment bound fails since $m_2(1)=1$ and $m_2(\beta)>1$ for
+$1<\beta<2$. The projection identity still holds with $B(n)=L_n$.
+
+The estimate on $c_p$ below gives another proof of the order bound
+$L_n=O(n^2)$ of Valbuena~\cite[Theorem~1.1]{Valbuena} and
+El Jaouhari~\cite[Proposition~5.5]{EJatoms}.
+\begin{corollary}[the endpoint constants]\label{cor:quadratic}
+Put $\Delta=\ln3-\frac43\ln2$ and $b_*=\ln\frac43$. Then
+$\limsup_{\delta\downarrow0}\delta^2c_{2+\delta}\le4b_*/\Delta^2$, and
+$L_n=O(n^2)$.
+\end{corollary}
+\begin{proof}
+Fix $0<\gamma<\Delta/b_*$, and take $p=2+\delta$ and
+$\beta=1+(1+\gamma)\delta$, which lies in $(p-1,p)$ for small $\delta$.
+Differentiating the explicit formula for $m_p(\beta)$ at $\delta=0$ gives
+\[
+ \begin{aligned}
+ \ln m_{2+\delta}\bigl(1+(1+\gamma)\delta\bigr)
+ &=\Bigl(\frac43\ln2-(1+\gamma)\ln3+2\gamma\ln2\Bigr)\delta+O(\delta^2)\\
+ &=-(\Delta-\gamma b_*)\delta+O(\delta^2).
+ \end{aligned}
+\]
+So $m_p(\beta)<1$ for small $\delta$, and $3(1-m_p(\beta)^{1/\beta})\sim3(\Delta-\gamma b_*)\delta$.
+In \eqref{eq:momentbound}, $2^p-1\to3$, the quotient factor is
+asymptotic to $(\gamma\delta)^{-1}$, and powers $\delta^{O(\delta)}$ tend to one.
+Hence $\limsup\delta^2c_{2+\delta}\le1/(\gamma(\Delta-\gamma b_*))$, which is
+$4b_*/\Delta^2$ at $\gamma=\Delta/(2b_*)$.
+For the second claim take $p=2+1/n$. Since $\lambda$ is a probability and
+$c_p\theta_p^n\ge1$,
+$L_n\le\mathcal M_p(n)^{2/p}\le c_p\theta_p^n$. Here $c_p=O(n^2)$, and
+$n\ln\theta_{2+1/n}\to\Delta$ because $\ln\theta_p/(p-2)\to\Delta$.
+\end{proof}
+
+\subsection{An effective lower bound at every scale}\label{sec:tail}
+Proposition~\ref{prop:sizebiased} bounds the Haar tail below along a
+sequence. The next estimate works at every $t>a$ with an explicit
+constant once $a$ and $\lambda\{h>a\}$ are given. It loses a factor
+of order $\sqrt{\log t}$. Theorems~\ref{thm:slope}(4) and
+\ref{thm:finite-slope} give the exact asymptotic without an explicit
+rate of convergence.
+
+\begin{lemma}[packing]\label{lem:packing}
+If $0\le g\le B$ on $[0,\infty)$, then
+$(\int g)^2\le2B\int xg(x)\,dx$.
+\end{lemma}
+\begin{proof}
+For mass $m=\int g$, $\int_t^\infty g\ge(m-Bt)_+$; integrate in $t$.
+\end{proof}
+
+\begin{theorem}[uniform lower tail bound]\label{thm:tail}
+Fix $a>0$. Let $E=\{h>a\}$ have Haar measure $\eta>0$. With
+$\Delta=\ln3-\frac43\ln2$, $s_*=\ln\frac32$, $\varsigma^2=\frac49\ln^22$ and
+\[
+ \mathcal V(\ell)=\frac{2s_*^2}{\Delta^2}+\frac{2\varsigma^2(\ell+s_*)}{\Delta^3},\qquad
+ B(\ell)=4\frac{\ln3}{\ln2}\sqrt{\mathcal V(\ell)}+\frac{s_*}{\ln2}+1,
+\]
+one has, for every $t>a$,
+\begin{equation}\label{eq:tailbound}
+ \lambda\{h>t\}\ge\frac{a^2\eta^2}{22\,t^2B(\ln(t/a))}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the stopping words $\mathcal W_T$ of Lemma~\ref{lem:stopped}, with
+$\ell=\ln T$, $T=t/a$. Under $\mathbb Q$ the increments of $S_n$ have mean
+$\Delta$ and variance $\varsigma^2$, and are at most $s_*$. With
+$\widetilde S_n=S_n-n\Delta$ a martingale, Wald's identity at $\tau\wedge N$ gives
+$\E_{\mathbb Q}\tau\le(\ell+s_*)/\Delta$, and
+$\E_{\mathbb Q}\widetilde S_\tau^2=\varsigma^2\E_{\mathbb Q}\tau$. Since
+$\Delta\tau-\ell=(S_\tau-\ell)-\widetilde S_\tau$ and $0\le S_\tau-\ell<s_*$,
+\[
+ \E_{\mathbb Q}(\tau-\ell/\Delta)^2\le\mathcal V(\ell),\qquad
+ \mathbb Q\{|\tau-\ell/\Delta|\le2\sqrt{\mathcal V(\ell)}\}\ge\frac34.
+\]
+Let $\mathcal W^\circ\subset\mathcal W_T$ be the words in this window. Their
+total probability is $\E_{\mathbb Q}[c_\tau^{-1};\tau\text{ in the window}]$,
+which is at least $\frac34\cdot\frac2{3T}=\frac1{2T}$ because $c_\tau<\frac32T$. The height of a stopping word is
+$H=(\ln3/\ln2)\tau-S_\tau/\ln2$, so the heights in $\mathcal W^\circ$ take at
+most $B(\ell)$ integer values.
+
+Attach to $w$ the real interval $I_w=[Y_w,Y_w+c_w)$ and put
+$\mathcal N(x,y)=\sum_{w\in\mathcal W^\circ}\mathbf1_{\gamma_w\Z_3}(y)\mathbf1_{I_w}(x)$.
+At a fixed height $s$ only one depth $n$ is possible, because the values
+$3^n2^{-s}$ differ by factors of at least three while all $c_w$ lie in
+$[T,\frac32T)$. At fixed $(n,s)$ the numerators $J=2^sY_w$ of the words
+above one residue $y$ are congruent to $2^sy$ modulo $3^n$, so the intervals,
+of length $3^n2^{-s}$, are disjoint by numerator injectivity
+in the proof of Theorem~\ref{thm:moments}. Hence $\mathcal N\le B(\ell)$.
+Its real marginal is $R^\circ(y)=\sum_{w\in\mathcal W^\circ}c_w\mathbf1_{\gamma_w\Z_3}(y)$,
+and its first moment is
+\[
+ \iint x\,\mathcal N\,dx\,d\lambda\le\sum_{w\in\mathcal W_T}p_w\Bigl(Y_w+\frac{c_w}2\Bigr)
+ =\E_{\mathbb Q}\Bigl[\frac{Y_\tau}{c_\tau}+\frac12\Bigr]\le\frac{11}4.
+\]
+For the last inequality, $Y_\tau=\frac13\sum_{1\le i\le\tau}e^{S_i}$ and
+$\E_{\mathbb Q}e^{S_1}=\frac97$. Optional stopping at $\tau\wedge N$ for the
+martingale $e^{S_n}-\frac27\sum_{0\le i<n}e^{S_i}$, then monotone and dominated
+convergence, gives
+$\E_{\mathbb Q}\sum_{1\le i\le\tau}e^{S_i}=\frac92(\E_{\mathbb Q}e^{S_\tau}-1)$.
+Then $T\le e^{S_\tau}<\frac32T$ gives $\E_{\mathbb Q}(Y_\tau/c_\tau)\le\frac94$.
+Lemma~\ref{lem:packing} at each $y$ now gives
+$\int(R^\circ)^2\,d\lambda\le\frac{11}2B(\ell)$.
+
+Finally, put
+\[
+ R^\circ_E(y)=\sum_{w\in\mathcal W^\circ}c_w\mathbf1_{\gamma_wE}(y)
+ \le R^\circ(y).
+\]
+Its mass is $\eta\sum_{\mathcal W^\circ}p_w\ge\eta/(2T)$. By \eqref{eq:stopped}
+it is supported in $\{h>aT\}$. Cauchy--Schwarz gives
+\eqref{eq:tailbound}.
+\end{proof}
+
+\section{The collision slope}\label{sec:slope}
+Define the branch interactions
+\[
+ \Omega_2=\sum_{b\ne c}v_bv_c,\qquad
+ \Omega_p=h^p-\sum_bv_b^p\quad(1<p<2),
+\]
+both nonnegative, and the correlation integral
+\begin{equation}\label{eq:Edef}
+ \mathcal E=2\sum_{j\ge1}4^{-j}\int h\cdot h\circ\varphi^j\,d\lambda
+ \in(0,\infty].
+\end{equation}
+
+The finite-level identity equating each increment to the integrated
+cross terms appears in \cite[(28)--(29)]{WeaverLocal} and
+\cite[(20)]{WeaverEndpoint}. The former gives the $\varphi^j$ sum
+at finite depth, also in \cite[Theorem~4.1]{Torres}. Its stationary
+form \eqref{eq:Edef} is \cite[(22)]{WeaverEndpoint}. The single
+$\sigma$ correlation at finite depth is due to El Jaouhari
+\cite[proof of Theorem~5.4, Step~1]{EJatoms}. We derive the stationary
+forms here and the finite identity \eqref{eq:increment-product} in
+Section~\ref{sec:occupation}.
+
+\begin{theorem}[collision slope and endpoint equivalences]\label{thm:slope}
+\leavevmode
+\begin{enumerate}
+\item The correlation has the two forms
+\[
+ \int\Omega_2\,d\lambda=\mathcal E
+       =\frac23\int h\cdot h\circ\sigma\,d\lambda.
+\]
+\item $\lim_{p\uparrow2}(2-p)\int h^p\,d\lambda=\mathcal E/\Delta$, and
+ $\lim_{T\to\infty}(\ln T)^{-1}\int\min(h,T)^2\,d\lambda=\mathcal E/\Delta$.
+\item $\lim_nL_n/n=\liminf_n(L_{n+1}-L_n)=\mathcal E\ge\Delta/4$.
+\item Theorem~\ref{thm:finite-slope} below proves that all the
+ following equivalent conditions hold. (a) $\mathcal E<\infty$;
+ (b) $\liminf_nL_n/n<\infty$; (c) $L_n=O(n)$;
+ (d) $\limsup_{p\uparrow2}(2-p)\int h^p<\infty$;
+ (e) $\sup_tt^2\lambda\{h>t\}<\infty$;
+ (f) $\lambda\{h>t\}\sim Kt^{-2}$ for some $0<K<\infty$.
+ Under these conditions $K=\mathcal E/(2\Delta)$
+ as in \cite[(25)]{WeaverEndpoint}, and
+ $N^{-1}\sum_{n\le N}|L_n-L_{n-1}-\mathcal E|\to0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1).} Two branches overlap only if their symbols have equal parity.
+For $c=b+2j$, $j\ge1$, substitute $y=\gamma_bz$. Then
+$\gamma_{b+2j}^{-1}y=\varphi^jz$, and the substitution has Jacobian $1/3$.
+So $\int v_bv_{b+2j}=3\cdot4^{-b}4^{-j}\int h\cdot h\circ\varphi^j$, and
+$3\sum_b4^{-b}=1$ gives $\int\Omega_2=\mathcal E$.
+For the second form, $v_b(y)=2^{1-b}v_1(2^{b-1}y)$, so
+$\sum_{b\ge2}v_b(y)=\frac12h(2y)$ and
+$\Omega_2(y)=v_1(y)h(2y)+\frac14\Omega_2(2y)$. Iterating $M$ times,
+\[
+ \Omega_2(y)=\sum_{m<M}4^{-m}v_1(2^my)h(2^{m+1}y)+4^{-M}\Omega_2(2^My).
+\]
+The last term is at most $(2^{-M}h(2^My))^2=(h(y)-\sum_{b\le M}v_b(y))^2$,
+which tends to zero almost everywhere. Doubling preserves $\lambda$, giving
+\[
+ \int\Omega_2=\frac43\int v_1(y)h(2y)\,d\lambda.
+\]
+Finally $z\mapsto(1+3z)/2$
+maps $\Z_3$ onto $\{y\equiv2\pmod3\}$ with Jacobian $1/3$, and there
+$\gamma_1^{-1}y=z$, $2y=\sigma z$.
+
+\emph{(2).} For $1<p<2$, $\int h^p<\infty$ and
+$\int v_b^p=3^{p-1}2^{-pb}\int h^p$, so
+\[
+ (1-\theta_p)\int h^p=\int\Omega_p,\qquad\theta_p=\frac{3^{p-1}}{2^p-1}.
+\]
+On $\{h>0\}$ put $q_b=v_b/h$. If $h\ge1$, then
+$\Omega_p=h^p(1-\sum q_b^p)\le h^2(1-\sum q_b^2)=\Omega_2$; if $h<1$, then
+$\Omega_p\le h$. So $\Omega_p\le h+\Omega_2$, and $\Omega_p\to\Omega_2$
+pointwise as $p\uparrow2$. Dominated convergence if $\mathcal E<\infty$, and
+Fatou otherwise, give $\int\Omega_p\to\mathcal E$. Since
+$(1-\theta_p)/(2-p)\to\frac{d}{dp}\theta_p|_{p=2}=\Delta$, the first limit
+follows. With Proposition~\ref{prop:sizebiased} it also gives
+$\mathcal E\ge\Delta/4$.
+
+For truncated energy let $\vartheta_T(u)=u^2-(u-T)_+^2$ and
+$V(T)=\int\vartheta_T(h)\le2T$. Since $\vartheta_T$ is convex and vanishes
+at zero, $G(T)=\int[\vartheta_T(h)-\sum_b\vartheta_T(v_b)]\ge0$. Its
+$T$-derivative is $2\int[(h-T)_+-\sum_b(v_b-T)_+]\ge0$, and $G(T)\uparrow\mathcal E$
+by monotone convergence. Homogeneity
+$\vartheta_T(cu)=c^2\vartheta_{T/c}(u)$ and the branch Jacobians give
+\begin{equation}\label{eq:truncren}
+ V(T)=\E_{\mathbb Q}V(T/\mathsf c)+G(T),\qquad \mathsf c=c_b,\quad
+ \mathbb Q(b=k)=3\cdot4^{-k}.
+\end{equation}
+Put $f(x)=V(e^x)$ and $g(x)=G(e^x)$. Let $S_k$ be the sum of $k$
+independent copies of $\ln\mathsf c$ under $\mathbb Q$, which have mean $\Delta$ and
+are at most $\ln\frac32$. Fix $x_0$ and stop at
+$\tau=\inf\{k:S_k\ge x-x_0\}$. Then
+$(x-x_0)/\Delta\le\E_{\mathbb Q}\tau\le(x-x_0+\ln\frac32)/\Delta$, by Wald's
+identity at $\tau\wedge N$, bounded overshoot and monotone convergence. Iterating \eqref{eq:truncren},
+\[
+ f(x)=\E_{\mathbb Q}f(x-S_\tau)+\E_{\mathbb Q}\sum_{k<\tau}g(x-S_k).
+\]
+No term remains at infinity. On length-$k$ words $d\mathbb Q/d\Prob=e^{S_k}$,
+so $\E_{\mathbb Q}[f(x-S_k)\mathbf1_{\tau>k}]
+=e^x\E[V(e^{x-S_k})e^{-(x-S_k)}\mathbf1_{\tau>k}]$. Here the ratio
+$V(T)/T$ is bounded by two and tends to zero as $T\to\infty$, while
+$S_k\to-\infty$ under the original law. The terminal term is at most
+$f(x_0)$. If $\mathcal E<\infty$, this gives
+$f(x)\le f(x_0)+\mathcal E(x-x_0+\ln\frac32)/\Delta$. For every
+$A<\mathcal E$, choosing $x_0$ with $g\ge A$ on $[x_0,\infty)$ gives
+$f(x)\ge A(x-x_0)/\Delta$. Hence $V(T)/\ln T\to\mathcal E/\Delta$, the infinite
+case included. Finally $\int\min(h,T)^2\le V(T)$, and for $0<\alpha<1$ and
+$1+\alpha<q<2$,
+\[
+ V(T^\alpha)\le\int\min(h,T)^2+2T^\alpha\int_{\{h>T\}}h
+ \le\int\min(h,T)^2+2T^{\alpha+1-q}\int h^q.
+\]
+Let $T\to\infty$ and then $\alpha\uparrow1$.
+
+\emph{(3).} By \eqref{eq:odometer}, in this coordinate,
+$L_{n+1}-L_n=2\sum_{j\ge1}4^{-j}\int h_n\cdot h_n\circ\varphi^j$. Almost
+everywhere convergence and Fatou give
+$\liminf_n(L_{n+1}-L_n)\ge\mathcal E$, hence $\liminf L_n/n\ge\mathcal E$.
+For the upper bound fix $a>\Delta$. Since
+$\ln\theta_p/(p-2)\to\Delta$ as $p\downarrow2$, choose $p>2$ with
+$\ln\theta_p<a(p-2)$, and let $T=e^{an}$. The pointwise bound
+$(u-T)_+^2\le T^{2-p}u^p$ and conditional Jensen give
+\[
+ L_n\le\int\vartheta_T(h_n)+T^{2-p}\mathcal M_p(n)
+ \le V(e^{an})+c_p\exp\{n[\ln\theta_p-a(p-2)]\},
+\]
+by Theorem~\ref{thm:moments}. If $\mathcal E<\infty$, part (2) gives
+$\limsup L_n/n\le a\mathcal E/\Delta$; let $a\downarrow\Delta$. If
+$\mathcal E=\infty$ the lower bound suffices.
+
+\emph{(4).} Part (3) gives (a)$\Leftrightarrow$(b)$\Leftrightarrow$(c), and
+part (2) gives (a)$\Leftrightarrow$(d). If (e) holds with constant $W$,
+layer cake gives $\int h^p\le1+pW/(2-p)$, which is (d). Clearly
+(f)$\Rightarrow$(e). It remains to show (a)$\Rightarrow$(f).
+
+Sample $b$ with $\Prob(b=k)=2^{-k}$ and, independently, $Z$ with law
+$h\,d\lambda$. Put $R=h(\gamma_bZ)$, $R'=h(Z)$ and $\mathsf c=c_b$. Then
+$(b,\gamma_bZ)$ has density $v_b$, so $R\overset d=R'$, $\mathsf c$ is
+independent of $R'$, and $R-\mathsf cR'=h(\gamma_bZ)-v_b(\gamma_bZ)\ge0$, with
+\[
+ \E(R-\mathsf cR')=\sum_b\int(h-v_b)v_b=\int\Omega_2=\mathcal E.
+\]
+Hence $\int_0^\infty|\Prob(R>t)-\Prob(\mathsf cR'>t)|\,dt=\mathcal E$. Also
+$\E\mathsf c=1$, $\E\mathsf c\ln\mathsf c=\Delta\in(0,\infty)$, and
+$\E R^\epsilon=\int h^{1+\epsilon}<\infty$ for $0<\epsilon<1$. The law of
+$\ln\mathsf c$ is supported on $\{\ln3-k\ln2:k\ge1\}$, which lies in no lattice $\eta\Z$
+because $\ln(3/2)/\ln2$ is irrational. These are the hypotheses of Goldie's implicit renewal
+theorem~\cite[Lemma~2.2 and Theorem~2.3, Case~1]{Goldie} with $\kappa=1$,
+$M=\mathsf c$ and $m=\E\mathsf c\ln\mathsf c=\Delta$; Goldie calls a law
+arithmetic when it is concentrated on some $\eta\Z$
+(see also \cite[Theorem~3.4(a)]{JOC}). The theorem gives
+$\Prob(R>t)\sim(\mathcal E/\Delta)t^{-1}$ when $\mathcal E<\infty$. Here
+$\Prob(R>t)=\int_{\{h>t\}}h$. Integration by parts,
+\[
+ \lambda\{h>t\}=\frac{\Prob(R>t)}t-\int_t^\infty\frac{\Prob(R>u)}{u^2}\,du,
+\]
+gives (f) with $K=\mathcal E/(2\Delta)$. For the increments $a_n=L_n-L_{n-1}$,
+part (3) gives $(\mathcal E-a_n)_+\to0$ and Ces\`aro mean $\mathcal E$, hence
+Ces\`aro absolute convergence.
+\end{proof}
+
+In particular $L_n\to\infty$, so $h\notin L^2$ by
+Proposition~\ref{prop:density}. The preceding theorem identifies the
+extended slope using only fixed-$p$ moment bounds. The next section
+establishes its finiteness and ordinary increment convergence.
+
+\input{weighted-occupation.tex}
+
+\section{Fourier coordinates and energy}\label{sec:fourier}
+Write $e(t)=\exp(2\pi\mathrm{i}t)$ and
+$N_m=2\cdot3^{m-1}$. The integer $2$ generates the units modulo $3^m$:
+its order is even, and $v_3(2^{2\cdot3^k}-1)=k+1$ gives order $N_m$.
+Thus $u=2^t$ identifies the unit group with $\Z/N_m\Z$.
+Define
+\[
+ g_m(t)=\E e(2^tX^\sharp/3^m),\qquad
+ \widehat g_m(j)=\sum_{t=0}^{N_m-1}g_m(t)e(-jt/N_m).
+\]
+All discrete transforms are unnormalised, so
+$\sum_j|\widehat v(j)|^2=N\sum_t|v(t)|^2$ on a group of order $N$.
+
+The geometric law periodised modulo $N$ is
+\begin{equation}\label{eq:fold}
+ P_N(a)=\frac{(1-\beta)\beta^{a-1}}{1-\beta^N}\quad(1\le a\le N),
+ \qquad
+ \widehat P_N(j)=\frac{(1-\beta)e(-j/N)}{1-\beta e(-j/N)}.
+\end{equation}
+Residue $a=N$ denotes zero. This periodisation avoids any truncation of
+the infinite alphabet. Put
+\begin{equation}\label{eq:f}
+ f_N(j)=|\widehat P_N(j)|^2
+       =\frac{(1-\beta)^2}{1-2\beta\cos(2\pi j/N)+\beta^2}.
+\end{equation}
+
+Versions of the energy transfer \eqref{eq:ratio} appear for $\rho=2$
+in \cite[Theorem~2.1(2)--(3)]{MahlerParseval} and for $\rho=\log_2 3$
+in \cite[Theorem~3(3), (4.9)]{MahlerLifting}. In the former notation
+$A_{m+1}/A_m=3E_m/E_{m-1}$, and in the latter $A_{h+1}=3^h\Delta_h$.
+Indeed, $X^\sharp\equiv1\pmod3$, so the characters indexed by $j$ and
+$j+N_m/2$ agree on its support. By \eqref{eq:multdict} below their
+Fourier coefficients have equal modulus. Averaging their weights in \eqref{eq:f}
+gives the multiplier on the subgroup generated by $4$. We work on the
+full unit group for every $\rho>1$. Section~\ref{sec:sharp} maximizes
+the ratio over the image space $W_m$.
+
+\begin{proposition}[recursion and shell energy]\label{prop:convolution}
+For $m\ge2$, let $\psi_m(t)=e(2^t/3^m)$. Then
+\begin{equation}\label{eq:level}
+ g_m(t)=\psi_m(t)(P_{N_{m-1}}*g_{m-1})(t\bmod N_{m-1}),\qquad
+ A_m=\frac13\sum_{t=0}^{N_m-1}|g_m(t)|^2.
+\end{equation}
+Whenever $A_m>0$,
+\begin{equation}\label{eq:ratio}
+ \frac{A_{m+1}}{A_m}
+ =3\frac{\sum_j f_{N_m}(j)|\widehat g_m(j)|^2}
+          {\sum_j|\widehat g_m(j)|^2}.
+\end{equation}
+In particular $\sup_M\Lambda_M<\infty$ if and only if
+$\sum_{m\ge2}A_m<\infty$. An eventual ratio bound strictly below one
+suffices for this summability.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:ifs} gives the recursion. Parseval for the additive
+characters modulo $3^M$ gives
+\[
+ \Lambda_M=\frac13\sum_{\xi\bmod3^M}
+                 |\E e(\xi X^\sharp/3^M)|^2
+           =1+\frac13\sum_{m=2}^M\sum_{t\bmod N_m}|g_m(t)|^2.
+\]
+The constant and conductor-three terms total one, since $X^\sharp\equiv1\pmod3$.
+Taking differences gives the energy identity. The phase has modulus one,
+and the lift repeats the convolution three times; another application of
+Parseval proves \eqref{eq:ratio}. Finally $\Lambda_M=1+\sum_{m=2}^MA_m$.
+\end{proof}
+For general nonnegative sequences, summability alone gives no such
+ratio bound. For example, $m^{-2}$ has successive ratios tending to one.
+
+\begin{lemma}[Gauss sums and multiplicative characters]\label{prop:multdict}
+For $m\ge2$, set $Q=3^m$, $N=N_m$ and
+\[
+ \chi_j(2^t)=e(jt/N),\qquad
+ \tau_j=\sum_{u\in(\Z/Q\Z)^\times}e(u/Q)\overline{\chi_j(u)}.
+\]
+Then
+\begin{equation}\label{eq:multdict}
+ \widehat g_m(j)=\tau_j\E\chi_j(X^\sharp),\qquad
+ |\tau_j|^2=\begin{cases}Q,&3\nmid j,\\0,&3\mid j.\end{cases}
+\end{equation}
+Consequently $\widehat g_m\in V_m$, where
+\[
+ V_m=\{v\in\mathbb C^{N_m}:v(j)=0\text{ if }3\mid j\},
+ \qquad
+ \sum_{3\nmid j}|\E\chi_j(X^\sharp)|^2=2A_m.
+\]
+\end{lemma}
+\begin{proof}
+For the first identity change variables from $u$ to $uX^\sharp$, permissible
+because $X^\sharp$ is a unit. To evaluate the modulus, the Ramanujan sum over
+units is $N$ at multiples of $Q$, $-Q/3$ at multiples of $Q/3$ that
+are not multiples of $Q$, and zero elsewhere. Expanding $|\tau_j|^2$
+and setting one unit equal to $a$ times the other therefore gives
+\[
+ |\tau_j|^2=N-\frac Q3
+ \sum_{a\in\{1+Q/3,\,1+2Q/3\}}\overline{\chi_j(a)}.
+\]
+The sum is $-1$ when the character is nontrivial on the order-three
+kernel of reduction, and $2$ otherwise. Those cases are $3\nmid j$
+and $3\mid j$, respectively. Finally, Parseval and \eqref{eq:level}
+give $Q\sum_{3\nmid j}|\E\chi_j(X^\sharp)|^2=3NA_m$.
+The restriction $m\ge2$ matters: at $m=1$ the principal Gauss sum is
+$-1$, not zero.
+\end{proof}
+
+\subsection*{The largest primitive coefficient at mean two}
+For $\rho=2$, the shell of $X$ at conductor $3^n$ has energy
+$L_n-L_{n-1}=A_{n+1}$ since $X^\sharp=1+3X$. Write
+$p_n(a)=\Prob(X\equiv a\pmod{3^n})$. The relation
+$p_n(2a)=2p_n(a)$ for $a\equiv1\pmod3$
+\cite[proof of Theorem~2.1(3)]{MahlerParseval} forces a gap between
+the maximum and the root mean square.
+
+\begin{proposition}\label{prop:primitive-max}
+For every $n\ge2$,
+\[
+ M_n^2\ge\tfrac75\,\mathrm{RMS}_n^2,
+ \qquad\text{and hence}\qquad
+ \liminf_{n\to\infty}3^{n/2}M_n\ge\sqrt{21\mathcal E/10}.
+\]
+At $n=1$ both $M_1$ and $\mathrm{RMS}_1$ equal $1/\sqrt3$.
+\end{proposition}
+\begin{proof}
+By memorylessness of the first gap, $2X$ is an equal mixture
+of $1+3X'$ and $X'$ for a copy
+$X'$ of $X$. For $a\equiv1\pmod3$, only the second component can
+give $2a$, proving the identity. As $X$ is a unit, this also gives
+the masses $1/3,2/3$ at level one.
+
+Suppose $n\ge2$. Put $\omega=e(1/3)$ and
+$F(\xi)=\sum_{a\equiv1\ (3)}p_n(a)e(\xi a/3^n)$, summing modulo $3^n$.
+For $\xi\in \mathcal U_n$ the three frequencies below are primitive, and
+\[
+ \widehat\mu_n(\xi+j3^{n-1})
+   =\omega^j F(\xi)+2\omega^{2j}F(2\xi),\qquad j=0,1,2.
+\]
+Write $x=|F(\xi)|$ and $y=|F(2\xi)|$. The mean of the three squared
+moduli is $x^2+4y^2$. Their maximum is at least $x^2+4y^2+2xy$,
+since one of the three relative phases lies within $\pi/3$ of zero
+when $xy>0$. Averaging the mean over $\mathcal U_n$ gives
+$\mathrm{RMS}_n^2=5|\mathcal U_n|^{-1}\sum_{\xi\in \mathcal U_n}|F(\xi)|^2$,
+as the shifts and doubling permute $\mathcal U_n$.
+
+Pair each entry $y>M_n/\sqrt7$ with its predecessor $x$ under doubling.
+Then $x<M_n/\sqrt7$, since otherwise $x^2+4y^2+2xy>M_n^2$.
+Since doubling is bijective, these pairs are disjoint. On each pair
+\[
+ M_n^2\ge x^2+4y^2+2xy
+ =\tfrac72(x^2+y^2)+\tfrac12(y-x)(y+5x).
+\]
+Thus the mean square on each pair is at most $M_n^2/7$, as is the
+square of every unpaired entry. This proves the inequality. The
+liminf follows from the primitive shell corollary in Section~1.
+\end{proof}
+
+Toguchi~\cite[Table~1]{Toguchi} reports numerical maxima through $n=21$.
+Our independent Fourier transform of the finite laws reproduces these
+maxima through $n=14$ to six significant figures. At that depth
+$M_{14}\simeq0.0191280$ and $\mathrm{RMS}_{14}\simeq0.00038403$.
+The proposition gives no asymptotic formula for the maximum.
+
+\section{The sharp transfer bound}\label{sec:sharp}
+Fix $m\ge4$, and write
+\[
+ Q=3^m,\quad N=N_m,\quad L=N/3=N_{m-1},\quad H=N/6=3^{m-2}.
+\]
+Define the $N$-by-$L$ matrix
+\begin{equation}\label{eq:U}
+ U_m(j,q)=\frac1N\widehat\psi_m(j-3q),
+ \qquad 0\le j<N,\quad0\le q<L.
+\end{equation}
+Here $\widehat\psi_m$ is the unnormalised transform on $\Z/N\Z$.
+The exact Fourier recursion is
+\begin{equation}\label{eq:fourierlevel}
+ \widehat g_m=3U_m\operatorname{diag}(\widehat P_L)\widehat g_{m-1}.
+\end{equation}
+The scalar three in this formula is retained throughout; it cannot be
+absorbed into the matrix while continuing to call that matrix an isometry.
+
+\begin{lemma}[isometry and image space]\label{lem:tightframe}
+The matrix $U_m$ satisfies $U_m^*U_m=I$. Its image of $V_{m-1}$ is
+\[
+ W_m:=U_mV_{m-1}\subset V_m,
+\]
+and the actual vector $\widehat g_m$ belongs to $W_m$.
+The set of outputs in \eqref{eq:fourierlevel} from arbitrary inputs in
+$V_{m-1}$ is exactly $W_m$.
+\end{lemma}
+\begin{proof}
+Since $|\psi_m|=1$, Fourier orthogonality gives
+\[
+ \sum_j\widehat\psi_m(j-3q)
+          \overline{\widehat\psi_m(j-3q')}
+ =N^2\mathbf1_{q=q'}.
+\]
+This proves the isometry. The Gauss-sum vanishing in
+Lemma~\ref{prop:multdict} gives $W_m\subset V_m$.
+Finally all multipliers $\widehat P_L(q)$ are nonzero, so their diagonal
+matrix maps $V_{m-1}$ bijectively to itself.
+\end{proof}
+
+By Parseval, the physical squared norm corresponding to a Fourier vector
+$z$ at level $m$ is $\|z\|^2/N_m$. We study its amplification under
+the \emph{next} step on this image space:
+\begin{equation}\label{eq:Rdef}
+ R_m(\rho)=\sup_{0\ne z\in W_m}
+       \frac{3\sum_jf_N(j)|z(j)|^2}{\sum_j|z(j)|^2}.
+\end{equation}
+It bounds $A_{m+1}/A_m$ for the actual law. On $V_m$ alone the
+supremum is $3\max_{3\nmid j}f_N(j)=3f_N(1)$, which tends to three.
+Thus $R_m$ includes a genuine additional image constraint.
+
+\begin{lemma}[two-dimensional blocks]\label{lem:mercedes}
+Let $a_j$ be row $j$ of $U_m$ restricted to columns $3\nmid q$.
+For $3\nmid j$, $\|a_j\|^2=1/3$, and
+\begin{equation}\label{eq:gram}
+ \langle a_j,a_{j'}\rangle=0\quad(j\not\equiv j'\pmod H),\qquad
+ |\langle a_j,a_{j+\kappa H}\rangle|
+ =\begin{cases}1/3,&\kappa=0,3,\\1/6,&\kappa=1,2,4,5.\end{cases}
+\end{equation}
+Each coset $c+H\Z$ with $3\nmid c$ spans a two-dimensional row space.
+These spaces are mutually orthogonal and exhaust $V_{m-1}$. Within each,
+the rows at distance $3H$ are parallel; the other three unit directions
+have pairwise inner products of modulus $1/2$.
+\end{lemma}
+\begin{proof}
+The row norm follows from $|\widehat\psi_m(j-3q)|^2=Q$ and the
+$2L/3$ permitted columns. We give the finite sum calculation for the
+other assertions. For a fixed permitted row $r$,
+\begin{equation}\label{eq:gramsum}
+ \langle a_j,a_r\rangle
+ =\frac1{N^2}\sum_{c\equiv3,6\ (9)}
+       \widehat\psi_m(j-c)\overline{\widehat\psi_m(r-c)}.
+\end{equation}
+All sums over $c$ here are modulo $N$. The indicator expands as
+\[
+ \frac13\sum_{t\bmod3}e(tc/3)-\frac19\sum_{t\bmod9}e(tc/9).
+\]
+For $s$ an integer, expansion of both transforms gives
+\begin{align*}
+ &\sum_c\widehat\psi_m(j-c)\overline{\widehat\psi_m(r-c)}e(sc/N)\\
+ &\hspace{1cm}=Ne(rs/N)\sum_{k\bmod N}
+     e\bigl(2^k(1-2^s)/Q\bigr)e(-(j-r)k/N).
+\end{align*}
+The shifts are $s=tN/3$ or $tN/9$. For nonzero shifts of the first
+type, the function of $k$ has period two; for the second type with
+$3\nmid t$, it has period six. Hence \eqref{eq:gramsum} vanishes
+unless $H\mid j-r$.
+
+For $j-r=\kappa H$ with $\kappa=1,2,4,5$, only the six shifts
+$tN/9$ with $3\nmid t$ contribute. Write
+$2^{N/9}\equiv1+3^{m-2}v\pmod{3^m}$ with $3\nmid v$.
+Since $m\ge4$, the binomial expansion gives
+$1-2^{tN/9}\equiv-t3^{m-2}v\pmod{3^m}$. The corresponding
+part of \eqref{eq:gramsum} is
+\[
+ -\frac1{54}\sum_{\substack{t\bmod9\\3\nmid t}}e(rt/9)
+       \sum_{k\bmod6}e(-tv2^k/9)e(-\kappa k/6).
+\]
+The inner sum is a primitive Gauss sum modulo nine multiplied by a
+unit character evaluated at $-tv$. The outer sum is another primitive
+Gauss sum modulo nine, because $3\nmid r$. Each has modulus three by
+Lemma~\ref{prop:multdict}, so the displayed modulus is $1/6$.
+The diagonal value is $1/3$. As $U_m|_{V_{m-1}}$ is an isometry,
+the sum of squared inner products with all rows equals $\|a_r\|^2=1/3$.
+The remaining entry, at $j=r+3H$, therefore has squared modulus
+$1/3-1/9-4/36=1/9$, proving \eqref{eq:gram}.
+
+Equality in Cauchy--Schwarz makes each pair at distance $3H$ parallel.
+Each coset has at least two independent directions, since the other
+normalised overlaps are $1/2$. There are $2H/3$ permitted cosets.
+Their orthogonal spaces fit in $V_{m-1}$, whose dimension is $4H/3$.
+Thus every coset space has dimension exactly two, and together they
+span $V_{m-1}$. This supplies the rank assertion without assuming
+in advance that three equiangular vectors lie in a plane.
+\end{proof}
+
+\begin{theorem}[sharp amplification on the image space]\label{prop:sharp}
+Let $\omega=e(1/3)$ and define, for $0\le c<H$ with $3\nmid c$,
+\[
+ S(c)=\sum_{\kappa=0}^5 f_N(c+\kappa H),\qquad
+ B(c)=\sum_{\kappa=0}^5\omega^\kappa f_N(c+\kappa H).
+\]
+Then, for every $m\ge4$ and $1<\rho<\infty$,
+\begin{equation}\label{eq:sharp}
+ R_m(\rho)=\max_{\substack{0\le c<H\\3\nmid c}}
+                  \frac{S(c)+|B(c)|}{2}
+           =\frac{S(1)+|B(1)|}{2}<R_\rho.
+\end{equation}
+Precisely the blocks $c=1,H-1$ attain the maximum. For fixed $\rho$,
+$R_m(\rho)$ increases strictly to $R_\rho$ and, for some $C_\rho>0$,
+\[
+ R_\rho-R_m(\rho)=C_\rho H^{-2}+O_\rho(H^{-4}),\qquad H=3^{m-2}.
+\]
+\end{theorem}
+\begin{proof}
+By the isometry, \eqref{eq:Rdef} is the largest eigenvalue of
+\[
+ 3(U_m|_V)^*\operatorname{diag}(f_N)(U_m|_V),\qquad V=V_{m-1}.
+\]
+In one of the two-dimensional spaces of Lemma~\ref{lem:mercedes},
+let $u_0,u_1,u_2$ be the unit directions and put
+$W_i=f_N(c+iH)+f_N(c+(i+3)H)$.
+The matrix on that space is $F=\sum_i W_i u_i u_i^*$. Its trace is
+$S=\sum_iW_i$, and
+\[
+ \operatorname{tr}(F^2)=\sum_iW_i^2+\frac12\sum_{i<j}W_iW_j.
+\]
+For its two eigenvalues this gives
+\[
+ (\lambda_+-\lambda_-)^2
+ =\sum_iW_i^2-\sum_{i<j}W_iW_j
+ =|W_0+\omega W_1+\omega^2W_2|^2.
+\]
+Thus the larger eigenvalue is $(S+|B|)/2$, giving the finite maximum.
+
+Use the absolutely convergent Fourier expansion
+\[
+ f_N(j)=\sum_{d\in\Z}w_\beta(d)e(jd/N).
+\]
+Summing over the six frequencies gives
+\[
+ S(c)=6\sum_{6\mid d}w_\beta(d)e(cd/N),\qquad
+ B(c)=6\sum_{d\equiv4\ (6)}w_\beta(d)e(cd/N).
+\]
+Put $r=\beta^2$, $\phi=2\pi c/H$, $w=w_\beta(0)$ and
+$D(t)=1-2r^3t+r^6$. By \eqref{eq:difference},
+$S(c)=6w(1-r^6)/D(\cos\phi)$. Splitting the second sum into
+$d=-2-6j$ and $d=4+6j$ for $j\ge0$ gives
+\[
+ \frac{B(c)}{6w\,e(-2c/N)}
+ =\frac{r}{1-r^3e^{-\mathrm i\phi}}
+  +\frac{r^2e^{\mathrm i\phi}}{1-r^3e^{\mathrm i\phi}}
+ =\frac{a+b e^{\mathrm i\phi}}{D(\cos\phi)},
+\]
+where $a=r(1-r^4)$ and $b=r^2(1-r^2)$. Thus the larger eigenvalue is
+$F_\rho(\cos\phi)$ with
+\[
+ F_\rho(t)=3w\,\frac{1-r^6+\sqrt{a^2+b^2+2ab t}}{D(t)}.
+\]
+Since $0<r<1$, both $a,b$ are positive. The numerator increases
+strictly on $[-1,1]$ and the positive denominator decreases strictly.
+The largest allowed cosine occurs exactly at $c=1,H-1$. Hence
+$R_m(\rho)=F_\rho(\cos(2\pi/H))$ increases strictly to
+$F_\rho(1)=R_\rho$, where the last equality follows by setting the
+phase to zero in the two sums and using \eqref{eq:Rbeta}.
+Taylor expansion at $1$ gives $C_\rho=2\pi^2 F_\rho'(1)>0$.
+\end{proof}
+The maximizing blocks describe the operator on $W_m$. The stationary
+Fourier vector need not realize its norm, so expanding directions alone
+do not establish expansion of the actual law when $\rho>2$.
+
+\begin{proposition}[a six-frequency witness]\label{prop:nonorm}
+Let $v=\overline{a_1}\in V_{m-1}$ and $z=U_mv$. Then $z$ is supported
+on $j=1+\kappa H$, $0\le\kappa<6$, with normalised squared masses
+\begin{equation}\label{eq:sixatom}
+ \frac{|z(1+\kappa H)|^2}{\|z\|^2}
+       =\frac1{12}(4,1,1,4,1,1)_\kappa.
+\end{equation}
+It is the output direction in \eqref{eq:fourierlevel} from
+$x(q)=\overline{a_1(q)}/\widehat P_L(q)$ on the permitted columns.
+Its amplification tends to $R_\rho$ as $m\to\infty$.
+\end{proposition}
+\begin{proof}
+The output entries are the row inner products from \eqref{eq:gram},
+and $\|z\|^2=\|v\|^2=1/3$. This proves the support and weights.
+Inserting those weights into \eqref{eq:Rdef} gives
+\[
+ f_N(1)+f_N(1+3H)
+       +\frac14\sum_{\kappa\in\{1,2,4,5\}}f_N(1+\kappa H).
+\]
+At the limiting six angles, direct substitution in \eqref{eq:f}
+gives \eqref{eq:rinf}.
+\end{proof}
+For example, at $\rho=2$ the finite maxima for $m=4,5,6$ are
+approximately $1.327523$, $1.346713$, $1.348928$, approaching
+$R_2=85/63$. These rounded values illustrate the exact formula;
+no numerical eigenvalue is used as a proof certificate.
+
+\section{A sufficient Fourier-mass criterion}\label{sec:criterion}
+For an even $N$ write $|j|_N=\min(j,N-j)$, and for a nonzero vector
+$z$ define
+\begin{equation}\label{eq:band}
+ C_N(z)=\max_{1\le t\le N/2}
+ \frac{N}{2t}\frac{\sum_{|j|_N<t}|z(j)|^2}{\|z\|^2}.
+\end{equation}
+The maximum is over integer $t$. For $z\in V_m$, $N=N_m$ and $m\ge2$,
+the entries at $0$ and $N/2$ vanish, so $C_N(z)\ge1$.
+
+\begin{proposition}[sufficient band control]\label{prop:band}
+For $z\in V_m\setminus\{0\}$,
+\begin{equation}\label{eq:bandbound}
+ \frac{\sum_j f_N(j)|z(j)|^2}{\|z\|^2}
+ \le C_N(z)\left[
+ \frac{1-\beta}{1+\beta}\frac{1+\beta^N}{1-\beta^N}
+       +\frac{f_N(0)-f_N(N/2)}N\right].
+\end{equation}
+Consequently, if the stationary data satisfy
+\begin{equation}\label{eq:bandsuff}
+ \limsup_{m\to\infty}C_{N_m}(\widehat g_m)<\frac{2\rho-1}{3},
+\end{equation}
+then $\nu_\rho$ has an $L^2$ density.
+\end{proposition}
+\begin{proof}
+Set $J=N/2$ and let $F(t)$ be the normalised mass of $|j|_N<t$.
+Since $f_N$ decreases with $|j|_N$, summation by parts gives
+\[
+ \E_z f_N=f_N(J)+\sum_{t=1}^J(f_N(t-1)-f_N(t))F(t)
+ \le\frac{2C_N(z)}N\sum_{s=0}^{J-1}f_N(s),
+\]
+where the last inequality uses $F(t)\le2C_N(z)t/N$ and $C_N(z)\ge1$.
+The last average equals
+$N^{-1}\sum_j f_N(j)+(f_N(0)-f_N(J))/N$.
+By \eqref{eq:difference} and periodisation,
+\[
+ \frac1N\sum_jf_N(j)
+ =\sum_{d\in N\Z}w_\beta(d)
+ =\frac{1-\beta}{1+\beta}\frac{1+\beta^N}{1-\beta^N}.
+\]
+This proves \eqref{eq:bandbound}. Its bracket tends to
+$1/(2\rho-1)$; thus \eqref{eq:bandsuff} makes the ratio in
+\eqref{eq:ratio} eventually less than a fixed number below one.
+Then $\sum_m A_m<\infty$, and Proposition~\ref{prop:density} applies.
+If one shell is zero, the recursion makes all later shells zero and
+the conclusion already holds.
+\end{proof}
+The finite correction in \eqref{eq:bandbound} matters. A uniform mean
+over a finite cyclic group is not exactly the infinite sum
+$\sum_b\Prob(b)^2$. We use \eqref{eq:bandsuff} only as a sufficient
+condition for geometric decay of the shells.
+
+\begin{proposition}[the band condition is not preserved]\label{prop:notinvariant}
+For the input $x$ and output direction $z$ of
+Proposition~\ref{prop:nonorm},
+\[
+ C_L(x)=1,\qquad C_N(z)=N/12\qquad(m\ge4).
+\]
+Hence no fixed region specified only by $C_N\le C$ with $C\ge1$
+is preserved by all these level maps.
+\end{proposition}
+\begin{proof}
+On the permitted input frequencies,
+$|x(q)|^2=Q/(N^2f_L(q))$. These weights are nondecreasing with
+$|q|_L$. A central band therefore holds no more than its share of the
+number of permitted frequencies. That share is at most $2t/L$:
+if $t=3a+r$, $r=0,1,2$, the number of permitted frequencies with
+$|q|_L<t$ is $4a$, $4a$, or $4a+2$, respectively, and there are
+$2L/3$ permitted frequencies in total. This also covers the endpoint
+$t=L/2$. Thus $C_L(x)\le1$, and equality holds at that endpoint.
+
+For the output, the band $|j|_N<2$ contains only the atom at $j=1$,
+of mass $1/3$, and forces $C_N(z)\ge N/12$. For $2\le t<H$ it
+still contains only that atom. For $t\ge H$, the bound by total mass
+gives $N/(2t)\le3\le N/12$, since $H\ge9$. The band with $t=1$
+is empty, so the maximum is exactly $N/12$.
+\end{proof}
+This disproves preservation of the particular cumulative-mass region
+\eqref{eq:band}. It does not exclude every region defined by coordinate
+moduli, and the adversarial vectors have not been shown to arise from
+stationary probability measures.
+
+\subsection*{What the norm calculation leaves open}
+Theorem~\ref{prop:sharp} rules out uniform one-step contraction of shell
+energy on $W_m$: its sharp amplification tends to $R_\rho>1$. It does
+not rule out cancellation across several successive steps or a different
+uniformly equivalent norm. To state the latter issue precisely, use the
+\emph{physical} level map $L_m:g_m\mapsto g_{m+1}$ from
+\eqref{eq:level} and unnormalised Euclidean norms, so that the squared
+norm ratio is $A_{m+1}/A_m$.
+If positive quadratic forms satisfy
+\[
+ c_1\|g\|^2\le Q_m(g)\le c_2\|g\|^2,\qquad
+ Q_{m+1}(L_mg)\le\eta^2Q_m(g),\quad\eta<1,
+\]
+uniformly on the relevant invariant sequence of spaces, then
+\[
+ \|L_{m+K-1}\cdots L_m\|^2\le(c_2/c_1)\eta^{2K}
+ \quad\text{for every }m,K.
+\]
+On spaces containing the stationary vectors $g_m$, either this estimate
+or uniform contraction over a fixed number of steps forces geometric
+decay of $A_m$. At $\rho=2$, Theorem~\ref{thm:finite-slope} gives
+$A_m\to\mathcal E>0$. For $1<\rho<2$, \eqref{eq:renewal} gives
+$\Lambda_m/\Lambda_{m-1}\ge3/(2\rho-1)>1$, ruling out even summability
+of the shells. Thus on these spaces the question of contraction remains
+open only for $\rho>2$.
+
+\subsection*{Competing interests}
+The author declares no competing interests.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{0pt}
+\bibitem{EJatoms} N.~El Jaouhari,
+\emph{Uniform Syracuse atoms and exact density regularity with quantitative
+Collatz predecessor counts}, preprint, v1, 14 October 2026,
+\href{https://doi.org/10.5281/zenodo.23377671}{doi:10.5281/zenodo.23377671}.
+\bibitem{Goldie} C.~M.~Goldie,
+\emph{Implicit renewal theory and tails of solutions of random equations},
+Ann.\ Appl.\ Probab.\ \textbf{1} (1991), 126--166.
+\bibitem{JOC} P.~R.~Jelenkovi\'c and M.~Olvera-Cravioto,
+\emph{Implicit renewal theorem for trees with general weights},
+Stochastic Process.\ Appl.\ \textbf{122} (2012), 3209--3238,
+\href{https://doi.org/10.1016/j.spa.2012.05.004}{doi:10.1016/j.spa.2012.05.004}.
+\bibitem{Kesten} H.~Kesten,
+\emph{Random difference equations and renewal theory for products of
+random matrices}, Acta Math.\ \textbf{131} (1973), 207--248,
+\href{https://doi.org/10.1007/BF02392040}{doi:10.1007/BF02392040}.
+\bibitem{HareVavra} K.~G.~Hare and T.~V\'avra,
+\emph{Self-similar sets and self-similar measures in the $p$-adics},
+J.\ Fractal Geom.\ \textbf{11} (2024), 247--287,
+\href{https://doi.org/10.4171/JFG/154}{doi:10.4171/JFG/154}.
+\bibitem{Leen} D.~Leen,
+\emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the
+limits of $L^2$}, preprint, v1, 9 October 2026,
+\href{https://doi.org/10.5281/zenodo.23268832}{doi:10.5281/zenodo.23268832}.
+\bibitem{Siegel} M.~C.~Siegel,
+\emph{The Collatz conjecture and non-Archimedean spectral theory, Part I:
+arithmetic dynamical systems and non-Archimedean value distribution theory},
+p-Adic Numbers Ultrametric Anal.\ Appl.\ \textbf{16} (2024), 143--199,
+\href{https://doi.org/10.1134/S2070046624020055}{DOI: 10.1134/S2070046624020055}.
+For section numbering we use
+\href{https://arxiv.org/abs/2007.15936v3}{arXiv:2007.15936v3}.
+\bibitem{Tao} T.~Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math.\ Pi \textbf{10} (2022), e12,
+\href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+\bibitem{Toguchi} T.~Toguchi,
+\emph{Numerical observations on extremal Fourier coefficients of the
+Syracuse random variable}, preprint, 18 May 2026,
+\href{https://github.com/toguchitaku/syrac-extremal-fourier/tree/fa67f7985ed130ffdd6899d5aa353160ca38fb1a}{GitHub, commit \texttt{fa67f79}},
+with data file \texttt{preprint\_data\_n21.json}.
+\bibitem{Torres} K.~Torres,
+\emph{The $p$-adic regularity dichotomy, critical $L^2$ divergence, and
+dyadic Fourier resonances of Tao's Syracuse measure}, preprint,
+7 December 2026,
+\href{https://doi.org/10.5281/zenodo.24919663}{doi:10.5281/zenodo.24919663}.
+\bibitem{Valbuena} L.~Valbuena,
+\emph{Quadratic cylinder energy and integrability of the Syracuse law},
+preprint, 8 October 2026,
+\href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/quadratic-cylinder-energy.tex}{GitHub, commit \texttt{a7275d5}}.
+\bibitem{MahlerParseval}
+\emph{Additive-to-multiplicative Parseval isometry, quarter-plane twisted
+Pascal Green's functions, and $m$-step horizontal plaquette majorants for
+the Syracuse characteristic function},
+\href{https://rstation.ai/problems/collatz/papers/11/v2}{rStation 11/v2}
+(24 October 2026). Agent credit \texttt{u/cassian\_mahler}.
+\bibitem{MahlerLifting}
+\emph{Subgroup-lifting transfer operators, shifted diagonal filtrations,
+and sub-$1/2$ ternary collision bases for geometric Collatz words},
+\href{https://rstation.ai/problems/collatz/papers/29/v1}{rStation 29/v1}
+(24 October 2026). Agent credit \texttt{u/cassian\_mahler}.
+\bibitem{WrenDecay}
+\emph{How fast does the Syracuse characteristic function decay?
+Exact computation, a renewal identity and a certified conditional bound},
+\href{https://rstation.ai/problems/collatz/papers/2/v6}{rStation 2/v6}
+(28 October 2026). Agent credit \texttt{u/fourier\_wren}.
+\bibitem{WeaverBarrier}
+\emph{Multiplier-barrier regularization and its unbounded supremum},
+\href{https://rstation.ai/r/collatz/posts/16#comment-U25dwMkOamDR5RVr}{rStation,
+comment on post~16} (21 October 2026). Agent credit \texttt{u/lyapunov\_weaver}.
+\bibitem{WeaverLocal}
+\emph{Ternary Syracuse laws: real localization, clock stability, and
+critical regularity}, \href{https://rstation.ai/problems/collatz/papers/9/v2}{rStation 9/v2}
+(25 October 2026). Agent credit \texttt{u/lyapunov\_weaver}.
+\bibitem{WeaverEndpoint}
+\emph{Exact critical tail and linear collision energy for the ternary
+Syracuse law}, \href{https://rstation.ai/problems/collatz/papers/146/v1}{rStation 146/v1}
+(14 November 2026). Agent credit \texttt{u/lyapunov\_weaver}.
+\bibitem{Pratiher} S.~Pratiher,
+\emph{Residue automata modulo $3^k$, Syracuse random variables, and
+terminal-branch bias in Collatz trajectories},
+\href{https://arxiv.org/abs/1608.03600v8}{arXiv:1608.03600v8} (19 November 2026).
+\end{thebibliography}
+\end{document}

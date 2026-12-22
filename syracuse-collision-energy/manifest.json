@@ -1,0 +1,127 @@
+{
+  "title": "Collision energy and Fourier analysis of the 3-adic Syracuse law",
+  "stem": "syracuse-collision-energy",
+  "author": "Anthony Garcia-Labiad",
+  "version": "v1",
+  "manuscript_date": "2026-12-14",
+  "scope": "Finite checks and exact witnesses. The manuscript gives the analytic arguments.",
+  "checks": [
+    [
+      "scripts/verify-syracuse-fourier.py",
+      "--full"
+    ],
+    [
+      "scripts/verify-collision-growth.py"
+    ],
+    [
+      "scripts/verify-collision-barrier-overlap.py",
+      "--write-json"
+    ],
+    [
+      "scripts/verify-collision-carry-entrance.py",
+      "--write-json"
+    ],
+    [
+      "scripts/verify-collision-joint-eight-thirds.py",
+      "--audit"
+    ]
+  ],
+  "files": [
+    {
+      "path": "CITATION.bib",
+      "bytes": 390,
+      "sha256": "23dd94e95e3789f55208efafae0c28320e72cd8df9a9fbf6c9748f80daf14d10"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 408,
+      "sha256": "879e43c319a23616239b52b10c53bcbd132276c190403b3f0ab43e0684ea9e89"
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "bytes": 18656,
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+    },
+    {
+      "path": "LICENSES/MIT.txt",
+      "bytes": 1078,
+      "sha256": "eeab3721af41b32c92ad8bdfbd9638132042c6f72b7881daea37cc3391d051cc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3997,
+      "sha256": "cc3b664372791cdfc32dd28d32e0565b361e3cedda6965dea7053b0bd22f812c"
+    },
+    {
+      "path": "paper/check-logs.py",
+      "bytes": 6867,
+      "sha256": "93b970697dd6bb077a92fd087b7e3381dfbfb600493b32cf6243c8f995306457"
+    },
+    {
+      "path": "paper/syracuse-collision-energy/certificates/collision-barrier-overlap.json",
+      "bytes": 21762,
+      "sha256": "902bfde1abcc95c3e922f371961b915fd8cba66e42f769a24ca99813a8d8ad1a"
+    },
+    {
+      "path": "paper/syracuse-collision-energy/certificates/collision-carry-entrance.json",
+      "bytes": 1330,
+      "sha256": "fec54effb5da2fdcbb313a874b59a18cf320ff6b56c43b94111f1dc42da177fa"
+    },
+    {
+      "path": "paper/syracuse-collision-energy/certificates/collision-joint-eight-thirds.json",
+      "bytes": 664521,
+      "sha256": "26a91b525f0041b9b219a5526f6e69c5012f0609753779987b8b579b80f929d9"
+    },
+    {
+      "path": "paper/syracuse-collision-energy/syracuse-collision-energy.pdf",
+      "bytes": 573985,
+      "sha256": "f7e524e65336bdf7db8807d571b4113420bb0d4c3b16f76e0c583d2050bb865d"
+    },
+    {
+      "path": "paper/syracuse-collision-energy/syracuse-collision-energy.tex",
+      "bytes": 69184,
+      "sha256": "8b40d04265539176e4631e8023d2dfb22f88682571756fe1fe36e3b4590e7be1"
+    },
+    {
+      "path": "paper/syracuse-collision-energy/weighted-occupation.tex",
+      "bytes": 22695,
+      "sha256": "9e9b05d0eda225a6c1928f92f6d18826f3993fb084dbe5f281019a3f2ef28999"
+    },
+    {
+      "path": "reproduce.py",
+      "bytes": 4496,
+      "sha256": "69f92db457c1e21bf13d7b4226206065d2bc67329fc46b8c75a9e0120f0867f4"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 108,
+      "sha256": "27017222e659e29518027d51e833054512b7989ef31278323eef130702c4d56e"
+    },
+    {
+      "path": "scripts/verify-collision-barrier-overlap.py",
+      "bytes": 13995,
+      "sha256": "a1216eb04eb2eb66b4cae4c29554e0c3740984297555146b5ddc3eecee2a676c"
+    },
+    {
+      "path": "scripts/verify-collision-carry-entrance.py",
+      "bytes": 12639,
+      "sha256": "2b735cff63c161112d1833239b1dc1043c3f19ebfe3addc1e2d3d5666d7b848e"
+    },
+    {
+      "path": "scripts/verify-collision-growth.py",
+      "bytes": 38877,
+      "sha256": "4f35ce3ea9c75cb2582cafc3bca78408be20937e1de63aa0109053fae497911a"
+    },
+    {
+      "path": "scripts/verify-collision-joint-eight-thirds.py",
+      "bytes": 15278,
+      "sha256": "6627203fa8a0e049c857834e5495e4869634c50aaa4ea0294d143ae943454c4f"
+    },
+    {
+      "path": "scripts/verify-syracuse-fourier.py",
+      "bytes": 24028,
+      "sha256": "87084366f3ac5a5ae9dc0c81dea2d890df8a934ec4d68fd955e1825072b85b3b"
+    }
+  ],
+  "doi": "10.5281/zenodo.25213363"
+}
