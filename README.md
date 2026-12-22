@@ -2,7 +2,7 @@
 
 This repository collects the sources, data and verification programs for mathematical papers. Each paper's guide explains how to reproduce the calculations and which parts of the proofs they support.
 
-Select a title to browse the latest published version. The date and DOI refer to that version. Each archive link leads to the original ZIP, its SHA-256 checksum and a verification record.
+Select a title to browse the latest published version. The date and DOI refer to that version. Each archive link leads to the SHA-256 checksum and verification record of a ZIP deposited on Zenodo. Each version is also tagged under its archive folder's name, such as `syracuse-joint-extremes-v1`.
 
 ## Papers
 

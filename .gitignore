@@ -7,3 +7,6 @@ __pycache__/
 *.out
 *.toc
 reproduction.json
+
+# Release ZIPs are on Zenodo; a copy downloaded for checking stays local.
+releases/*/*.zip
