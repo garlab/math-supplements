@@ -1,0 +1,39 @@
+{
+  "title": "Quantitative limit laws for Collatz inverse trees in shortcut and ordinary time",
+  "version": "v1",
+  "doi": "10.5281/zenodo.25507978",
+  "published": "2026-12-21",
+  "files": {
+    "collatz-tree-limits-v1.zip": {
+      "bytes": 482440,
+      "md5": "94ab9b6fcdf6520915360226c696d88e",
+      "sha256": "06cfa5db11635c71edd475f98a6595ee9fe4c134688e1591c40633399d076d88"
+    },
+    "collatz-tree-limits.pdf": {
+      "bytes": 448174,
+      "md5": "971e3a6a0fd444bf85f25441e23f82a4",
+      "sha256": "b4d38e2247b5e6403c76fcb4f47d4d6076ec414a5785079c816fffee5a440872"
+    }
+  },
+  "archive_members": 16,
+  "archive_crc_checked": true,
+  "zenodo_files": [
+    "collatz-tree-limits.pdf"
+  ],
+  "zenodo_files_verified": true,
+  "verified_sha256_entries": 15,
+  "archive_deposited_on_zenodo": false,
+  "finite_checks": [
+    "PASS 15 file digests",
+    "PASS scripts/verify-tree-transfer.py matches reference output",
+    "PASS scripts/two_digit_entropy.py matches reference output",
+    "PASS scripts/tree_bias_information.cpp matches reference output",
+    "PASS scripts/tree_bias_moments.py matches reference output"
+  ],
+  "toolchain": {
+    "python": "3.15.2",
+    "python-flint": "0.9.0",
+    "cxx": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)"
+  }
+}

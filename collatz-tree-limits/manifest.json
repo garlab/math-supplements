@@ -1,0 +1,25 @@
+{
+  "author": "Anthony Garcia-Labiad",
+  "author_review": "completed",
+  "doi": "10.5281/zenodo.25507978",
+  "formal_verification": false,
+  "manuscript_date": "2026-12-21",
+  "sha256": {
+    "CITATION.bib": "bfd0c448d153ed89033c9515890049477949201365596a6da3cdc5b9a2c4e366",
+    "LICENSE.md": "e33af86c2d0560913dc8f4301c4f4c77305e0c46a46521f9b48719a696b95bc5",
+    "LICENSES/CC-BY-4.0.txt": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+    "LICENSES/MIT.txt": "eeab3721af41b32c92ad8bdfbd9638132042c6f72b7881daea37cc3391d051cc",
+    "README.md": "36153eb3fbcb63f7da237ca8b8df471c33c4d42ddcb4cf07952b35ffe192e870",
+    "paper/collatz-tree-limits.pdf": "b4d38e2247b5e6403c76fcb4f47d4d6076ec414a5785079c816fffee5a440872",
+    "paper/collatz-tree-limits.tex": "d34a5a5c3e9a4727a8ac42eb46c3b264fec13636f75f25944c2c1e1f77776ead",
+    "reference-output.txt": "7abf26798de0ed59cc29f5a5c831c48adcbb7c48d80a7eb481ea997479fc1ebc",
+    "reproduce.py": "57a8a53e7936034341d427704a314b3923974d8c5a9cd8071a99a7f34228760a",
+    "scripts/dyadic_resolvent.py": "0ae9046e6ebff6fcac052db44f66fb08508891cfb4cb73c802ce1905c053ff7f",
+    "scripts/tree_bias_information.cpp": "c2e22b4194ccc646b9b54969f3585b4286c33d9663510f3c4577d3cd73149727",
+    "scripts/tree_bias_moments.py": "40aac040d43737356087f62e90e5cc172a5033b63f9396cedddf5674598fc150",
+    "scripts/two_digit_entropy.py": "f1bb81be32d9974f3b628e1d87ff34445754b58aa1c780ca2725b4bdcb168e8d",
+    "scripts/verify-tree-transfer.py": "c466a100151acd7af21747818f29b805935dc1a96b2510537d804fa28fedad3f"
+  },
+  "title": "Quantitative limit laws for Collatz inverse trees in shortcut and ordinary time",
+  "version": "v1"
+}

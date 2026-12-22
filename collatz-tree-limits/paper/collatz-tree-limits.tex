@@ -1,0 +1,1009 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Quantitative limit laws for Collatz inverse trees in shortcut and ordinary time},
+  pdfsubject={Zenodo preprint, version 1, 21 December 2026, DOI 10.5281/zenodo.25507978},
+  pdfauthor={Anthony Garcia-Labiad}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\title[Limit laws for Collatz inverse trees]{Quantitative limit laws for Collatz
+inverse trees in shortcut and ordinary time}
+\author{Anthony Garcia-Labiad}
+\email{anthony@garlab.co.uk}
+\date{Version 1, 21 December 2026. \href{https://doi.org/10.5281/zenodo.25507978}{doi:10.5281/zenodo.25507978}}
+
+\begin{document}
+\begin{abstract}
+Let $T_N(x)$ count inverse Collatz paths of length $N$ from a
+$3$-adic root $x$, with cycles unfolded. Shortcut time includes
+the halving after each odd step. Ordinary time counts the two
+steps separately and we fix even initial parity. Write $f_z$ for
+the Syracuse density with gap probabilities $(1-z)z^{j-1}$
+relative to additive Haar probability. We prove almost-everywhere
+and $L^2$ convergence along all levels,
+\[
+ z^N T_N(x)\longrightarrow
+ \begin{cases}
+ f_z(x),& z=3/4\quad\text{(shortcut)},\\
+ f_z(x/2)/[z(2-z)],& z=(\sqrt{21}-3)/2\quad\text{(ordinary)}.
+ \end{cases}
+\]
+The respective $L^2$ errors are $O(N^{-1/525})$ and $O(N^{-1/8000})$.
+Restricting to unit endpoints multiplies both limits by $2/3$.
+
+For Haar-almost every unit root, both successive ratios tend to
+$1/z$ and the following endpoint law holds. On a uniformly chosen
+path, the joint probabilities of terminal ternary digits and forward
+shortcut parities agree with the product of uniform and Bernoulli$(1-z)$
+laws up to relative error $o(1)$, uniformly for windows of total
+length at most $\rho\log N$ for small $\rho>0$. We prove a common
+estimate for the fluctuations at exact cost. In shortcut time we
+condition on the gap total. In ordinary time we prove a stationary
+$L^{7/3}$ bound, add independent noise to the cost and recover the
+exact cost by a three-term convolution inverse. The successive ratio
+of first-hit counts at $1$ remains open.
+\end{abstract}
+\maketitle
+
+\section{Two clocks and their limits}
+An inverse path of length $N$ from $x$ is a sequence
+$x=x_0,x_1,\ldots,x_N$ with $C_a(x_i)=x_{i-1}$, where
+\[
+ C_a(y)=
+ \begin{cases}
+ y/2,& y\text{ even},\\
+ (3y+1)/2^{1-a},& y\text{ odd}.
+ \end{cases}
+\]
+Here $a=0$ denotes shortcut time and $a=1$ ordinary time.
+The uniform growth theorems in \cite[Theorem~1.3 and Corollary~1.4]{Trees}
+and \cite[Theorem~1.1 and Corollary~5.3]{FullGrowth} determine
+exponential rates. We ask for the leading term along the full
+sequence of levels at a single typical root, and for the distribution
+of the last vertex of a uniform path.
+
+Write $T_N(x)$ for the number of paths, including earlier visits to
+the root and all endpoints divisible by three. Write $T_N^{\rm live}$
+for the count with endpoint prime to three and $T_{N,b,r}$ for the
+count ending at $r\bmod3^b$. In ordinary time start at an even root.
+The current parity then determines whether an odd inverse step is
+possible, together with the ternary residue. Doubling always produces
+even parity and taking an odd inverse step produces odd parity.
+In shortcut time only the ternary residue is needed to test the step.
+Thus the finite branch tests extend all these functions to
+$\Z_3$, with the initial parity a separate state in ordinary time.
+Use additive Haar probability $\mu$ on $\Z_3$.
+
+Let $3(1-z)=z^{1+a}$, $0<z<1$, and $\theta=1-z$. For independent
+positive gaps with $\Pr(g_i=e)=\theta z^{e-1}$ put
+\[
+ S_h=\sum_{i\le h}g_i,\qquad
+ Y_h=\sum_{i=1}^h 3^{i-1}2^{-S_i},\qquad X_h=2^aY_h.
+\]
+Set $S_0=X_0=0$. The series defining $Y_\infty$ converges in $\Z_3$.
+Write $f_z$ for its density relative to $\mu$, which exists by
+\cite[Theorem~A(a)]{Leen} for shortcuts and
+\cite[Theorem~1.2]{FullGrowth} for ordinary time. Thus
+$F(x)=f_z(2^{-a}x)$ is the density of $X_\infty$. Define
+\[
+ \gamma=(3+\sqrt{21})/6,\qquad K=(1+z)/(1-z).
+\]
+We use the following constants throughout.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Clock & $z$ & $c_a$ & $\delta$ & $\delta/2$\\
+\midrule
+Shortcut & $3/4$ & $1$ & $2/525$ & $1/525$\\
+Ordinary & $1/\gamma$ & $1/[z(2-z)]$ & $1/4000$ & $1/8000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Counts and ratios]\label{thm:counts}
+For either clock, almost everywhere and in $L^2(\mu)$,
+\begin{equation}\label{eq:countlimit}
+ z^N T_N \longrightarrow c_a F,\qquad
+ z^N T_N^{\rm live} \longrightarrow \tfrac23 c_a F.
+\end{equation}
+Both $L^2$ errors are $O(N^{-\delta/2})$. For almost every unit root
+both successive ratios tend to $1/z$.
+\end{theorem}
+
+Applegate and Lagarias~\cite[Theorems~6.1 and~6.3]{AL2} first average
+the live shortcut counts over a fixed root class and let the level
+tend to infinity. They then let the precision of the class increase.
+Their martingale limit is $(2/3)F$, the density relative to unit Haar
+probability~\cite[\S3.1]{Trees}. In Theorem~\ref{thm:counts} the root
+stays fixed as the level increases.
+
+The concurrent preprint~\cite[Theorem~1(2)--(3)]{Mahler422} gives the
+same identification and states almost-everywhere Ces\`aro limits over
+levels for the normalized live shortcut counts and both normalized
+ordinary counts. Its gap parameter is $\theta=1-z$. In ordinary time
+the initial parity there is odd, so the first inverse step must double
+$x$. For $N\ge1$ the unrestricted count is $T_{N-1}(2x)$. Since doubling
+preserves Haar measure, \eqref{eq:countlimit} gives, almost everywhere
+on the units,
+\[
+ z^N T_{N-1}(2x)\longrightarrow
+ z\,c_1 F(2x)=\frac{f_z(x)}{2-z}=\frac{f_z(x)}{1+\theta}.
+\]
+The live limit has the additional factor $2/3$. These are the constants
+in the Ces\`aro limits.
+
+\begin{theorem}[Terminal digits and parities]\label{thm:digits}
+Fix either clock. For Haar-almost every unit root, both of the following
+hold for the endpoint $y$ of a uniform path of length $N$.
+The law of $y\bmod3^b$ tends to uniform in total variation,
+uniformly for $0\le b\le\rho\log N$ whenever $0<\rho<\delta/(2\log K)$.
+
+Let $\omega$ be a word of $q$ forward \emph{shortcut} parities
+starting at $y$, and $j$ its number of ones. For $0<\rho<\delta/\log(3K^2)$,
+\begin{equation}\label{eq:joint}
+ \Pr_N(\omega,\ y\equiv r\bmod3^b)
+ = (1+o(1))\,3^{-b} z^{q-j}\theta^j,
+\end{equation}
+uniformly over all words, residues and $q,b\ge0$ with
+$q+b\le \rho\log N$.
+\end{theorem}
+
+For ternary roots we read the parities from the inverse path.
+The finite identities below extend from integer roots by local constancy.
+In particular the product law concerns the shortcut parities for
+\emph{both} clocks.
+
+For each node of unit type modulo $3^b$, $b\ge1$, the Lagarias--Weiss
+branching model $B[3^b]$~\cite{LW} chooses uniformly among the three
+lifts modulo $3^{b+1}$~\cite[\S6.2, p.~37]{KL}.
+For a uniform shortcut path from a Haar-typical unit root, condition on
+the endpoint's unit class modulo $3^b$. Dividing \eqref{eq:joint} at
+precisions $b+1$ and $b$ with $q=0$ gives probability $1/3+o(1)$ for
+each lift, uniformly over the classes and $b+1\le\rho\log N$ for
+$0<\rho<\delta/\log(3K^2)$. This endpoint estimate does not imply
+independence between nodes.
+
+The Limit Function and Extremal Limit Conjectures of \cite[\S6]{AL2}
+remain open. The former is equivalent to the bounded-factor
+Conjecture~C$'$ by \cite[Theorem~7.2]{Trees}.
+
+Let $a_N$ count positive integers first reaching $1$ after $N$
+ordinary steps. Deleting the inverse edge $4\to1$ leaves the initial
+path $1,2,4,8$, and no path from $8$ can revisit that edge.
+Thus $T_N(8)=a_{N+3}$. The exceptional set may contain every integer.
+Whether $a_{N+1}/a_N\to\gamma$ remains open
+\cite[\S1]{FullGrowth}.
+
+\subsection{Method}
+A completed list of $h$ gaps of total $t$ costs $m=t+ah$.
+We bound the fluctuations of its density from one ternary digit
+to the next, keeping each cost separate. Section~\ref{sec:energy}
+gives the common stopping argument. For shortcuts
+Section~\ref{sec:shortcut} estimates the information in a digit
+given the exact total. For ordinary time
+Sections~\ref{sec:moment} and~\ref{sec:noise} supply a higher
+moment and estimate information given a noisy cost.
+Sections~\ref{sec:sum} and~\ref{sec:end} pass to time order and
+to terminal residues.
+
+\section{Energy at exact cost}\label{sec:energy}
+Let $\Pi_i$ be averaging on balls of depth $i$, and put
+\[
+ p_{h,t}(x)=3^h\Pr(S_h=t,\ X_h\equiv x\bmod3^h),\qquad
+ v_h=\sum_t p_{h,t}=\Pi_h F .
+\]
+Here $p_{0,t}=\mathbf1_{t=0}$. Each compatible list contributes
+$3^h\theta^h z^{t-h}=z^{t+ah}$ to $p_{h,t}$. Define
+\[
+ d_{h,t}=(I-\Pi_{h-1})p_{h,t},\qquad D_h=\sum_t |d_{h,t}|
+ \quad (h\ge1).
+\]
+Our target for each clock is
+\begin{equation}\label{eq:exactenergy}
+                 \sum_{h\ge H}\|D_h\|_2^2\ll H^{-\delta}.
+\end{equation}
+At fixed height replacing the index $t$ by $m=t+ah$ simply translates
+the array and preserves $D_h$. We keep the shift when cutting off
+the sum at a given level.
+
+\begin{proposition}[Stopping on cylinders]\label{prop:stop}
+Suppose $F\in L^{2+\epsilon}(\mu)$, $\epsilon>0$.
+Let $I_h\ge0$ have integral $\mathcal J_h\ll h^{-1-\eta}$, $\eta>0$.
+Write $d\nu=F\,d\mu$. Suppose for a fixed constant $C$ and
+every ball $B$ of depth $r<h$,
+\begin{equation}\label{eq:local}
+ D_h^2\le C v_{h-1} I_h,\qquad
+ \int_B I_h\,d\mu\le\nu(B)\mathcal J_{h-r}.
+\end{equation}
+Then \eqref{eq:exactenergy} holds with $\delta=\eta\epsilon/(1+\epsilon)$.
+\end{proposition}
+\begin{proof}
+Doob's inequality gives $v^*=\sup_i v_i\in L^{2+\epsilon}(\mu)$.
+At threshold $u$ stop at the first cylinder where $v_r>u$.
+On $\{v_{h-1}>u\}$ this has happened by depth $h-1$. Summing
+\eqref{eq:local} over the disjoint stops and the subsequent $h$ gives
+\[
+ \sum_h\int_{\{v_{h-1}>u\}}I_h\,d\mu
+ \le \nu(v^*>u)\sum_{j\ge1}\mathcal J_j.
+\]
+Split $v_{h-1}$ at $R\ge1$ and integrate this bound over $u\ge R$.
+Since $F\le v^*$ almost everywhere,
+\[
+ \sum_{h\ge H}\|D_h\|_2^2
+ \ll R H^{-\eta}+\int (v^*-R)_+ F\,d\mu
+ \ll R H^{-\eta}+R^{-\epsilon}.
+\]
+Take $R=H^{\eta/(1+\epsilon)}$.
+\end{proof}
+
+\subsection{Information in a reported cost}
+For an independent integer $W$, possibly zero, let $M_h=S_h+ah$
+and report $M_h+W$. Let $w_{h,m}$ be the joint density at depth $h$
+with this report equal to $m$, $\bar w_{h,m}=\Pi_{h-1}w_{h,m}$ and
+$\xi_{h,m}=w_{h,m}-\bar w_{h,m}$. Put
+\[
+ I_h=\sum_m |\xi_{h,m}|^2/\bar w_{h,m},\qquad 0/0=0.
+\]
+On each three-child fibre the integral of $I_h$ is the probability
+of that parent times the mean chi-square divergence of the child
+from the uniform law $U_3$, conditional on the parent and report.
+Indeed the conditional child probabilities are $w_{h,m}/(3\bar w_{h,m})$.
+Denote the total mean divergence by $\mathcal J_h$.
+
+For the local integral in \eqref{eq:local}, reveal the first $r$ gaps.
+This decides membership in $B$ and can only increase the mean divergence
+there by convexity. Subtracting the known cost $M_r$ leaves the
+report $M'_{h-r}+W$ of an independent tail. Given the prefix,
+\[
+ X_h=X_r+3^r2^{-S_r}X'_{h-r}.
+\]
+After rescaling, the known unit multiplier and translation permute
+the three children of every tail parent. Thus each admitted prefix
+gives the same mean $\mathcal J_{h-r}$, proving the local integral
+bound. For the pointwise inequality we use
+$\sum_m\bar w_{h,m}=v_{h-1}$, with a further inversion when $W$ is
+nonzero.
+
+\section{Shortcut time with the total observed}\label{sec:shortcut}
+Let $a=0$ and $W=0$. Write $\Ent$ for entropy in nats.
+We need a conditional variant of the information estimate in
+\cite[Theorem~A(b)]{Leen}. The reported total gives extra
+information, so the unconditioned bound alone would not suffice.
+
+\begin{lemma}[Digit information at an observed total]\label{lem:observedtime}
+For $a=0$ let $J_h^T$ be the mean chi-square divergence from the
+uniform law $U_3$ of digit $h$ of $X_h$ given $X_h\bmod3^{h-1}$
+and $S_h$. Then
+\begin{equation}\label{eq:chi}
+                          J_h^T\ll h^{-27/25}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the envelope $G$ and prefix law of \cite[Lemmas~2.4 and~3.2]{Leen}.
+For $s\ge0$ set $k=e^{-s}$. Then $G(s)=\log3-\tfrac43 k\log2$
+if $k\le1/4$. Otherwise $G(s)$ is the entropy of the probability
+vector with entries $(1+2\sqrt{k})/3,(1-\sqrt{k})/3,(1-\sqrt{k})/3$.
+For $i<h$, let $P$ be the conditional law of digit $h$ of $X_i$
+given $X_i\bmod3^{h-1}$ and $S_i$, and put
+$k_{i,h}=\E|\widehat P(1)|^2$ and $e_{i,h}=\E\Ent(P)$.
+Write $X_h=X_i+3^i2^{-S_i}X'_{h-i}$. Reveal $S_i$ and
+$S'_{h-i}=S_h-S_i$ separately, then reveal each summand modulo
+$3^{h-1}$. This determines the observed data for $J_h^T$.
+At fixed totals the two summands are independent. The upper
+digits convolve on $\Z/3$ up to the known carry. Their squared
+Fourier magnitudes multiply, and $\chi^2(P\|U_3)=2|\widehat P(1)|^2$.
+For each fixed $S_i$ the unit multiplier on the tail permutes its
+parents and their children. Thus averaging the tail factor, including
+its own total, gives $J_{h-i}^T/2$ independently of the prefix.
+Convexity on forgetting the extra data gives
+\[
+ J_h^T\le k_{i,h}J_{h-i}^T,\qquad
+ e_{i,h}\le G(\log(J_{h-i}^T/J_h^T))\quad(J_h^T>0).
+\]
+The second inequality uses the entropy envelope at $k_{i,h}$.
+Taking $i=1$ gives monotonicity.
+
+The prefix quantities are precisely those of Leen's decoding and
+entropy-row lemmas~\cite[Lemmas~3.3--3.4]{Leen}. They already condition on $S_i$.
+For completeness set $c=2019/800$, $n=\lfloor ci\rfloor$.
+Choose $b>4$ and $\epsilon>0$ with $b\log2+\epsilon<c\log3$.
+With probability tending to one, $S_i\le bi$ and
+$X_i\le e^{\epsilon i}$ in the real metric, since the strong law
+gives $S_j/j\to4$ and the real series converges.
+Then the residue and total recover $2^{S_i}X_i<3^n$.
+Its difference from $3^{i-1}$ has $2$-adic valuation equal to the last gap
+for $i>1$. Removing this gap recursively and using the total
+recovers the entire word. On the exceptional event $E$ there
+are at most $2^{S_i}$ words given the total. Its contribution to
+the lost entropy is bounded by $\log2+(\log2)\E[S_i\mathbf1_E]=o(i)$
+by Cauchy--Schwarz. The total costs $O(\log i)$ entropy by the
+geometric maximum-entropy bound. Removing the first $i$ ternary
+digits therefore gives
+\[
+ \sum_{i<h\le ci}e_{i,h}
+ \ge i(\Ent(g_1)-\log3)-o(i)
+ =4i\log(4/3)-o(i).
+\]
+Leen's discrete logarithmic averaging lemma~\cite[Lemma~3.6]{Leen}
+applies to the positive nonincreasing sequence $J_h^T$. Here
+the row error divided by $i$ tends to zero, and for
+$\Phi_c(b)=\int_1^c G(b\log(t/(t-1)))\,dt$ the certified strict
+margin is $\Phi_c(27/25)<4\log(4/3)$. This proves \eqref{eq:chi}.
+A zero term forces eventual vanishing.
+\end{proof}
+
+Leen~\cite[Corollary~4.1]{Leen} uses 4096 rectangles with rational bounds. Our separate
+check uses Arb with 8192 left rectangles for the same decreasing
+integrand and gives a margin greater than $0.0006$.
+For the higher moment we invoke the written $L^{41/20}$ bound
+in \cite[Theorem~A(c)]{Leen}. This check does not reproduce
+the integer table for that bound. The stronger $L^{37/10}$ estimate
+stated in \cite[Theorem~3(2)]{Mahler422} is considered separately
+in Section~\ref{sec:stronger}.
+
+Since $w_{h,t}=p_{h,t}$, Cauchy--Schwarz gives
+$D_h^2\le v_{h-1}I_h$ with $\mathcal J_h=J_h^T$.
+Apply Proposition~\ref{prop:stop} with $\eta=2/25$ and
+$\epsilon=1/20$. The cutoff $H^{8/105}$ gives
+\eqref{eq:exactenergy} with $\delta=2/525$.
+
+\section{A stationary moment in ordinary time}\label{sec:moment}
+In this section and Section~\ref{sec:noise} let $a=1$.
+Write $\mathrm{dig}_h$ for the ternary digit in position $h$,
+starting at one. For the law without a clock observation put
+\[
+ J_h=\E\,\chi^2\!\left(
+ \mathcal L(\mathrm{dig}_h(Y_h)\mid Y_h\bmod3^{h-1})
+ \,\middle\|\,U_3\right).
+\]
+These values are unchanged by multiplication by two. By
+\cite[Theorem~1.2]{FullGrowth}, $J_h=O(h^{-1.001})$ and $F$
+has finite relative entropy. Theorem~3(1) of \cite{Mahler422} states
+an $L^5$ bound at this parameter. We give an independent proof of the
+weaker moment used here by bounding the entire sum from $h=2$ onwards.
+
+\begin{proposition}\label{prop:moment}
+At $z=1/\gamma$ we have $F\in L^{7/3}(\mu)$.
+\end{proposition}
+\begin{proof}
+\emph{An effective entropy budget.}
+Use the prefix entropies and constants of
+\cite[Lemmas~2.1--2.2, Lemma~3.3 and Proposition~3.4]{FullGrowth},
+\[
+ e_{r,h}=\Ent(\mathrm{dig}_h(Y_r)\mid Y_r\bmod3^{h-1},S_r),
+ \qquad \Delta=\Ent(g_1)-\log3,
+\]
+\[
+ c=3023/1000,\quad d=8/5,\quad C_9=2241/1000,\quad
+ B_r=2^{S_r}Y_r .
+\]
+The digits of the finite rational $Y_r$ are taken in $\Z_3$.
+The same rational also has a positive real value. As in
+Section~\ref{sec:shortcut}, $B_r$ and the total recover the word.
+With $n=\lfloor cr\rfloor$, keep the missing integer
+$Q=\lfloor B_r/3^n\rfloor$. The pair $(S_r,Y_r\bmod3^n)$ determines
+$B_r\bmod3^n$. Adding $Q$ recovers $B_r$, and then the gap word by the
+binary decoder. An integer-valued nonnegative variable of mean $a$ has
+entropy at most $1+\log(1+a)$ by comparison with a geometric law. Thus
+the entropy lost from the full word is at most
+$\operatorname{Ent}(S_r)+\operatorname{Ent}(Q\mid S_r)$. In the latter
+bound use
+\[
+ \mathbb E[Q\mid S_r]\le 2^{S_r}3^{-n}\mathbb E[Y_r\mid S_r],
+ \qquad
+ \log(1+e^s y)\le s_++\log(1+y)\quad(y\ge0).
+\]
+Jensen gives $\mathbb E\log(1+\mathbb E[Y_r\mid S_r])\le\log(1+\mathbb E Y_r)$.
+Writing $m_g=1/(1-z)$ gives
+$\mathbb E Y_r\le M_Y=(1-z)/(2z-1)$ by summing the geometric
+series with ratio $3\mathbb E2^{-g_1}$. Since $c\log3>m_g\log2$,
+\[
+ \mathbb E(S_r\log2-n\log3)_+
+ \le\log3+\log2\,\mathbb E(S_r-rm_g)_+
+ \le\log3+\tfrac12\log2\,m_g\sqrt{z r}.
+\]
+The factor $1/2$ follows from centering before applying Cauchy--Schwarz.
+Removing the first $r$ observed digits now proves the finite row
+\[
+ \sum_{r<h\le cr}e_{r,h}\ge r\Delta-B(r),\]
+\[
+ B(r)=2+\log(1+rm_g)+\log(1+M_Y)+\log3+
+                   \tfrac12\log2\,m_g\sqrt{z r}.
+\]
+
+Use $\kappa=1.003$, $R=350000$ and $k=17$. By \cite[\S4]{FullGrowth} the two envelopes are
+$G_0(s)=\log3-\tfrac43(\log2)e^{-s}$ and
+$G_1(s)=C_9/2-(199/200)e^{-s}$. Take $G_t=G_0$ for $1<t\le d$
+and $G_t=G_1$ for $d<t\le c$. Both are nonnegative increasing
+concave functions bounded by $G_*=9/8$. Set $T(t)=\log(t/(t-1))$ and
+$\Phi(b)=\int_1^cG_t(bT(t))\,dt$.
+
+Here are the finite errors in the logarithmic averaging step. Assume
+first that $J_h>0$ through an index $m$. In the finite row use the one-digit
+inequality up to $D=\lfloor dr\rfloor$. Above $D$ sum the paired
+inequality over $D<h\le n$. The two end entropies contribute at most
+$\log3/2$ and shifting $J_h/J_{h-r}$ by one index costs at most $1/2$,
+since these ratios lie in $[0,1]$. The pair inequality is admissible
+because $h-r-1\ge10$ there for $r\ge R$. Passing from the split at
+$D/r$ to $d$ adds at most $G_*/r$ to the normalized error. Extending
+the integral from $n/r$ to $c$ adds a nonnegative term. Thus $4/r$
+covers all these end errors.
+
+For $m\ge\lceil ecR\rceil$, put $\Lambda(j)=\log(J_k/J_{\max(k,j)})$,
+$N=\lfloor m/c\rfloor$ and $\mathcal H=\sum_{r=R}^N1/r\ge1$.
+On a cell with $h=\lceil tr\rceil$, replacing
+$\log(J_{h-r}/J_h)$ by $\Lambda(h)-\Lambda(h-r)$ costs at most $G_* k/r$ over the
+whole integral. For fixed $t$, a jump $\Lambda(j)-\Lambda(j-1)$ appears only for
+$(j-1)/t<r\le(j-1)/(t-1)$. The sum of $1/r$ over these indices in
+$[R,N]$ is at most $T(t)+1/R$ by integral comparison. Jensen with
+weights $1/(r\mathcal H)$ bounds the averaged integrand by
+$G_t((T(t)+1/R)\Lambda(m)/\mathcal H)$. If $\Lambda(m)\le\kappa\mathcal H$,
+concavity gives an upper bound $G_t(\kappa T(t))+G_*/(RT(c))$.
+Indeed $G_t(s+u)-G_t(s)\le uG_*/s$ for $s>0$. The remaining row
+errors decrease with $r$ after division by $r$, and
+$\sum_{r\ge R}r^{-2}\le1/(R-1)$. This would give
+\[
+ \Delta-\Phi(\kappa)\le
+ \frac{B(R)+4}{R}+\frac{G_* k}{R-1}+\frac{(c-1)G_*}{RT(c)}<0.002630 .
+\]
+But direct integration at $1$ and $v-v^{1.003}\le0.003/e$ on $[0,1]$
+give $\Delta-\Phi(\kappa)\ge\Delta-\Phi(1)-(c-1)0.003/e>0.002793$.
+Hence $\Lambda(m)>\kappa\mathcal H\ge\kappa\log(m/(cR))$. This adapts
+Leen's averaging argument and its application to the information
+tail~\cite[Lemmas~3.6 and~5.7--5.8]{Leen} to two integrands.
+The scalar inequalities are checked
+by \path{scripts/tree_bias_moments.py}.
+
+It follows that $J_m\le J_{17}(cR/m)^\kappa$ for $m\ge\lceil ecR\rceil$.
+A zero $J_m$ forces all subsequent terms to vanish by monotonicity, so
+the bound includes that case. Using $J_m\le J_{17}$ before this onset
+and an integral bound for the subsequent tail gives
+\[
+ \sum_{h\ge17}J_h\le J_{17}\big[1+cR(3+1/(\kappa-1))\big].
+\]
+The integer check in Appendix~\ref{app:checks} gives
+\[
+ \sum_{h=2}^{16}J_h<0.042,\qquad
+ J_{17}\le 95854/2^{48}<3.5\cdot10^{-10}.
+\]
+Consequently $\sum_{h\ge2}J_h<0.1665502$.
+
+For the certificate write $u_h$ for the unit-Haar cylinder density.
+For the law of $2Y_\infty$ the recursion on units is
+$u_h(x)=z u_h(2x)+3(1-z)\mathbf1_{x\equiv1\ (3)}
+u_{h-1}(2(x-1)/3)$, with the child term zero at a dead child.
+A backward pass around the doubling cycle encloses it on the grid
+$2^{-48}\mathbb Z$. At the start, $0\le u_h\le2\max u_{h-1}$ since
+the legal runs have one parity and $z^2/(1-z^2)<2$.
+Two hundred initial steps reduce that interval before the full pass.
+The code checks the cycle length and accumulates upper bounds for
+$(u_h-u_{h-1})^2/u_{h-1}$, averaging over every unit modulo $3^h$.
+This average is $J_h$.
+
+\emph{Local entropy and stopping.}
+For each positive-mass parent beyond the first digit, all normalized
+child probabilities $3p_i$ lie in $[0.73,1.27]$. The integer certificate checks
+depth two, and conditioning on the first gap propagates the interval.
+For $|u|\le \tau=0.27$, the Taylor series gives
+$(1+u)\log(1+u)-u\le u^2(1/2+\tau/[6(1-\tau)])$.
+The chain rule thus bounds the mean conditional divergence from
+Haar measure after the first digit by
+\[
+ Q_*=\Big(\tfrac12+\frac{\tau}{6(1-\tau)}\Big)\sum_{h\ge2}J_h<0.093542 .
+\]
+To compare the two conditional divergences given the first digit, write
+the first gap as $g_1=\iota+2\ell$ with $\iota\in\{1,2\}$ and $\ell\ge0$.
+The first ternary digit determines $\iota$, and the geometric law makes
+$\ell$ independent of $\iota$. Since $X_\infty=2^{1-g_1}(1+3Y'_\infty)$
+with an independent tail, the law for $\iota=2$ is the image of the law
+for $\iota=1$ under division by two, a Haar isometry. Their common divergence
+is thus at most $Q_*$. In any deeper cylinder, conditioning on all
+but the last gap of the defining prefix expresses its rescaled law
+as a mixture of affine isometric images of those two laws. Convexity
+gives the same relative entropy bound in every unit cylinder.
+Here we use the local laws and stopping argument of
+\cite[Lemmas~5.1, 5.3 and~5.6]{Leen}.
+For a conditional law $P$ and normalized Haar measure $U$,
+stop on the first subcells $B$ with $w=P(B)/U(B)\ge4$.
+The relative entropy integrand $w\log w-w+1$ is nonnegative and
+at least $(\log4-1+1/4)w$ there.
+
+Start in each depth-ten unit cylinder. By \cite[Lemma~3.2]{FullGrowth} the
+overshoot at a first crossing of four times the starting density is
+at most $4(201/200)$. The union of first-crossing cylinders has relative
+law mass at most $Q_*/(\log4-1+1/4)$ by summing the entropy
+bound over the stopped cells. Restarting
+in each such cylinder and summing the resulting geometric series
+bounds the $1+\epsilon$ moment whenever
+\[
+ \frac{Q_*[4(201/200)]^\epsilon}{\log4-1+1/4}<1 .
+\]
+The certificate puts this factor below $0.940$ at $\epsilon=4/3$.
+The starting partition is finite, and off the units $F=0$. Hence
+$F\in L^{7/3}(\mu)$ and $v_h\to F$ in $L^2(\mu)$.
+\end{proof}
+
+\section{A noisy observation of ordinary cost}\label{sec:noise}
+Conditioning on an exact time can give a child zero probability.
+We add noise so that the sibling ratio stays above $99/100$ at the
+depths used in the two-digit argument. We choose a kernel with an
+exact three-term convolution inverse. Let $W$, independent of all gaps, have mass
+$q(j)=(1-\alpha)\alpha^{|j|}/(1+\alpha)$ on $\mathbb Z$,
+where $\alpha=1-10^{-30}$. Define
+\[
+J_h^W=\mathbb E\,\chi^2\!\left(
+ \mathcal L(\mathrm{dig}_h(Y_h)\mid Y_h\bmod3^{h-1},M_h+W)\,\middle\|\,U_3\right).
+\]
+Multiplication by two permutes children at each parent, so this quantity
+is the same for $2Y_h$ and equals $\mathcal J_h$ of Section~\ref{sec:energy}.
+We claim that
+\[
+J_h^W=O(h^{-1001/1000}).
+\]
+
+\emph{The lower bound with a time observation.} At depth ten, each unit
+residue for $2Y_{10}$ has probability greater than $25^{-10}$.
+Starting at a representative of the residue, at every branch one
+can take $j\in\{0,\ldots,5\}$ preliminary doublings to reach $4$ or
+$7\bmod9$. The following odd branch then ends at a unit. Such a word
+of ten branches specifies the required residue, and each run has
+probability at least $(1-z)z^5>(1/5)(3/4)^5>1/25$.
+
+For every observed time $s$ and cost $m\ge0$,
+$|q(s-m)/q(s)-1|\le\alpha^{-m}-1$. The absolute change in any depth-ten
+mass on weighting paths by $q(s-M_{10})/q(s)$ is at most
+\[
+\mathbb E\alpha^{-M_{10}}-1
+=\left(\frac{1-z}{\alpha(\alpha-z)}\right)^{10}-1
+\le\left(\frac{1/5}{\alpha(\alpha-4/5)}\right)^{10}-1
+<10^{-8}25^{-10}.
+\]
+The unnormalized mass of every unit child therefore changes by a relative
+factor in $[1-10^{-8},1+10^{-8}]$. By the depth-ten certificate in \cite[Appendix~A]{FullGrowth}, the ratio of smallest to largest sibling probability
+after conditioning on $s$ exceeds
+$(199/201)(1-10^{-8})/(1+10^{-8})>99/100$.
+
+This bound propagates to every later depth. Given the first gap and
+the output parent, the tail parent is determined. The observed time
+becomes the tail's time plus $W$ after subtracting the known cost.
+The output child law is a permutation of the tail child law. Taking
+mixtures preserves all inequalities $b_i\ge(99/100)b_j$. The same
+bound applies to the penultimate digit when the reported time includes
+one further gap. Condition first on that independent last gap and then
+mix. These statements only concern positive-mass parents.
+
+\subsection{Conditional information}
+For a probability $A$ on $\Z/9$ put
+$\widehat A(t)=\sum_i A(i)\ee^{2\pi\mathrm i ti/9}$ and
+$M(A)=\max_{3\nmid t}|\widehat A(t)|^2$.
+If the three lower-digit masses of $B$ are positive and their
+minimum-to-maximum ratio is at least $\lambda$, then
+\cite[Lemmas~3.1 and~3.3]{FullGrowth} give
+\[
+ J_2(A*B)\le \lambda^{-1}M(A)J_2(B),\qquad
+ \Ent(A)+|\widehat A(3)|^2+M(A)<C_9 .
+\]
+Here $J_2$ on a law is the mean chi-square information of the
+upper digit given the lower digit. These inequalities retain the
+carry in a sum of two ternary digits.
+
+\begin{lemma}[Entropy inequalities with a time observation]\label{lem:noisy}
+If the denominators are positive, put $v^W_{r,h}=J_h^W/J_{h-r}^W$.
+Then $J_h^W$ is nonincreasing and the original prefix entropies satisfy
+\[
+ e_{r,h}\le\log3-\tfrac43(\log2)v^W_{r,h}\quad (h>r),
+\]
+\[
+ e_{r,h-1}+e_{r,h}\le C_9-v^W_{r,h-1}-\tfrac{99}{100}v^W_{r,h}
+ \qquad(h-r-1\ge10).
+\]
+\end{lemma}
+\begin{proof}
+Splitting after $r<h$ gaps gives
+\[
+Y_h=Y_r+3^r2^{-S_r}Y'_{h-r},\qquad
+M_h+W=M_r+(M'_{h-r}+W).
+\]
+In the one-digit convolution argument reveal $S_r$, the noisy tail
+time, and the lower digits of both summands. This determines the output
+parent and noisy output time. The remaining input digits are independent
+under this conditioning. The conditional prefix law $P$ is precisely the
+one in the original proof, since its time is revealed exactly. Averaging
+the tail digit information at each fixed $S_r$ gives $J_{h-r}^W$.
+Convexity when the auxiliary information is forgotten gives
+$J_h^W\le\mathbb E|\widehat P(1)|^2 J_{h-r}^W$. Splitting off the first
+gap also gives $J_{h+1}^W\le J_h^W$ by the child permutation argument.
+
+For the paired estimate reveal both input residues up to digit $h-2$
+instead. Write $A$ for the prefix two-digit law and $B$ for the tail
+two-digit law inside the output block. They convolve on $\mathbb Z/9$
+up to translation by the known carry. The lower-digit masses of $B$
+have minimum-to-maximum ratio greater than $99/100$ as soon as
+$h-r-1\ge10$, by the penultimate-digit bound above. The block convolution
+inequality gives
+\[
+\mathbb E\,M(A)\ \ge\ (99/100)J_h^W/J_{h-r}^W,\qquad
+\mathbb E|\widehat A(3)|^2\ \ge\ J_{h-1}^W/J_{h-r-1}^W .
+\]
+The second inequality is the separate one-digit argument at index $h-1$
+with its own clock $M_{h-1}+W$ and the same prefix. The first uses
+independence of the two input laws at each fixed $S_r$, followed by
+averaging. If a denominator vanishes, monotonicity gives eventual
+vanishing. Apply the entropy envelope in \cite[Lemma~2.1]{FullGrowth}
+and the two-digit entropy bound above to obtain
+the two asserted inequalities, using $\E\Ent(A)=e_{r,h-1}+e_{r,h}$.
+\end{proof}
+
+\pagebreak[3]
+\begin{lemma}[Information decay]\label{lem:decayW}
+One has $J_h^W=O(h^{-1001/1000})$.
+\end{lemma}
+\begin{proof}
+The lower bound in \cite[Lemma~2.2]{FullGrowth} counts only prefix
+entropy conditional on $S_r$. At fixed $S_r$, the tail observation
+is independent of the whole prefix, so the $e_{r,h}$ in
+Lemma~\ref{lem:noisy} have exactly the same sum. Combine the
+single-digit bound through $dr$ with the pair bounds thereafter,
+as in \cite[(8)]{FullGrowth}. With positive information this gives
+\[
+ \Delta-o(1)\le
+ \frac1r\sum_{r<h\le dr}G_0(-\log v^W_{r,h})
+ +\frac1r\sum_{dr<h\le cr}G_1(-\log v^W_{r,h}).
+\]
+The loss at the two ends of the paired range is $O(1/r)$.
+Apply \cite[Lemma~4.1 and (10)]{FullGrowth} to this row.
+The averaging proof uses only positivity, monotonicity and the
+displayed inequality. Since $\Phi(1.001)<\Delta$, the lower limit
+of $\log(J_1^W/J_h^W)/\log h$ exceeds $1.001$. A zero term implies eventual
+vanishing by monotonicity.
+\end{proof}
+
+\subsection{Recovering the exact cost}
+\begin{proposition}\label{prop:ordinaryenergy}
+In ordinary time \eqref{eq:exactenergy} holds with $\delta=1/4000$.
+\end{proposition}
+\begin{proof}
+Write $\widetilde p_{h,m}=p_{h,m-h}$ and
+$\widetilde d_{h,m}=d_{h,m-h}$ for the arrays indexed by cost.
+In Section~\ref{sec:energy} we now have
+$w_h=q*\widetilde p_h$ and $\xi_h=q*\widetilde d_h$,
+with convolution in $m$.
+The inverse kernel $b$ has exactly three nonzero entries,
+\[
+ b_0=(1+\alpha^2)/(1-\alpha)^2,\qquad
+ b_{-1}=b_1=-\alpha/(1-\alpha)^2 .
+\]
+Direct substitution gives $b*q=\delta_0$. Hence
+$\widetilde d_h=b*\xi_h$. By the triangle inequality and
+Cauchy--Schwarz,
+\[
+ D_h^2\le\|b\|_1^2\Big(\sum_m|\xi_{h,m}|\Big)^2
+ \le\|b\|_1^2 v_{h-1} I_h.
+\]
+The constant depends only on the fixed noise law.
+The local integral bound in Section~\ref{sec:energy} applies since
+the reveal of the prefix leaves the same independent noise.
+By Lemma~\ref{lem:decayW}, $\mathcal J_h=J_h^W=O(h^{-1.001})$.
+Propositions~\ref{prop:moment} and~\ref{prop:stop} give the claim
+with $\epsilon=1/3$, $\eta=1/1000$ and cutoff $H^{3/4000}$.
+\end{proof}
+
+For a single height, $D_h\le v_h+v_{h-1}\le4v_{h-1}$.
+Applying H\"older to
+$(D_h^2/v_{h-1})^{1/4}(D_h^2v_{h-1}^{1/3})^{3/4}$ and using the
+uniform $7/3$ moment gives $\|D_h\|_2^2=O((J_h^W)^{1/4})$.
+The stopped estimate above controls the sum over heights.
+
+\subsection{Conditional rates from higher moments}\label{sec:stronger}
+The rates in Section~1 are independent of \cite{Mahler422}.
+If $\|F\|_p=\|f_z\|_p<\infty$ for $p>2$, Proposition~\ref{prop:stop} with
+$\epsilon=p-2$ gives \eqref{eq:exactenergy} with
+$\delta=\eta(p-2)/(p-1)$. Keeping $\eta$ from Lemmas~\ref{lem:observedtime}
+and~\ref{lem:decayW} and assuming the moments stated in
+\cite[Theorem~3]{Mahler422} gives the rates below.
+Each new $\delta$ also applies to the windows in Theorem~\ref{thm:digits}.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Clock & Assumed $p$ & $\eta$ & $\delta$ & $L^2$ error\\
+\midrule
+Shortcut & $37/10$ & $2/25$ & $34/675$ & $O(N^{-17/675})$\\
+Ordinary & $5$ & $1/1000$ & $3/4000$ & $O(N^{-3/8000})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Summation in time order}\label{sec:sum}
+Write $A_N=z^N T_N$. We first count a completed branch.
+A gap $e$ consists of $e-1$ doublings, the inverse step to an odd
+vertex, and, in ordinary time, a forced doubling. The branch takes
+$e+a$ steps and sends $x$ to $(2^e x-2^a)/3$.
+In ordinary time the starting vertex of every such branch is even.
+The composite of $h$ branches has value
+$2^{S_h}(x-X_h)/3^h$. The congruence $x\equiv X_h\bmod3^h$
+guarantees integrality at each stage by reduction to the preceding
+depths. Every path is a completed list followed by doublings,
+with one more possibility in ordinary time when the path ends at
+the odd vertex just before the last forced doubling.
+
+\begin{proposition}\label{prop:counts}
+For both clocks $A_N\to c_a F$ almost everywhere and in $L^2(\mu)$,
+with $L^2$ error $O(N^{-\delta/2})$.
+\end{proposition}
+\begin{proof}
+A shortcut word with $h$ odd steps is a list of $h$ positive gaps
+and $N-t$ final doublings. Since $3\theta=z$, the normalized count is
+\begin{equation}\label{eq:ordered}
+ A_N=\sum_{h\ge0}\sum_{t\le N} z^{N-t}p_{h,t}
+     =1+\sum_{h\ge1}\sum_{t\le N}d_{h,t}.
+\end{equation}
+For the second equality subtract the preceding level and use
+$\Pi_{h-1}p_{h,N}=\sum_{u<N} \theta z^{N-1-u}p_{h-1,u}$,
+by independence of the last gap. Also $\sum_t d_{h,t}=v_h-v_{h-1}$.
+
+Differences at distinct heights are orthogonal in $L^2(\mu)$, even
+with separate time cutoffs, since each has parent average zero.
+For $h>\epsilon N$ the squared error against the density in \eqref{eq:ordered}
+is $O_\epsilon(N^{-\delta})$ by \eqref{eq:exactenergy}. For $h\le\epsilon N$ use
+$\|\sum_{t>N}|d_{h,t}|\|_\infty\le2\cdot3^h\Pr(S_h>N)$.
+A fixed exponential moment of one gap gives exponential decay for
+sufficiently small fixed $\epsilon>0$. This proves the first shortcut $L^2$ estimate.
+
+For ordinary time use $m=t+h$ instead of $t$ as the cutoff
+variable in the rightmost expression of \eqref{eq:ordered}. Denote
+that expression by $B_N$. The small-height bound now uses $\Pr(S_h>N-h)$. Thus
+$\|B_N-F\|_2=O(N^{-\delta/2})$. In the shortcut case put $B_N=A_N$.
+For both clocks write $m=t+ah$. For $H=2^j$ and a family of disjoint time intervals $I$,
+\[
+ \sum_I\left\|\sum_{H\le h<2H}\sum_{t:\,t+ah\in I}d_{h,t}\right\|_2^2
+ \le\sum_{H\le h<2H}\|D_h\|_2^2\ll H^{-\delta}.
+\]
+Through time $CH$ for fixed large $C$, any prefix uses at most
+one dyadic interval of each length. Taking the maximum at each
+length and using the sum of squares gives an $L^2$ maximal bound
+$O((1+\log H)H^{-\delta/2})$. Later times cost exponentially
+little by the same moment bound. These maximal bounds are summable
+over dyadic $H$. Thus the sum over height blocks converges uniformly
+in the time cutoff almost everywhere. Passing to the limit gives
+the martingale limit $F$.
+
+For clarity we derive the ordinary time filter. Put
+$P(u)=\sum_{h,t}p_{h,t}u^{t+h}$. The conditional average of the last
+gap gives
+\[
+ \sum_{N\ge0} B_Nu^N=\frac{1-\theta u^2/(1-zu)}{1-u}P(u)
+ =\frac{1+\theta u}{1-zu}P(u).
+\]
+Completed branches followed by doublings contribute $P(u)/(1-zu)$
+to $\sum A_Nu^N$. A nonempty list may also omit the last forced
+doubling, contributing $(P(u)-1)/(zu)$. Hence
+\[
+ \sum_{N\ge0}B_Nu^N=(1+\theta u)\Big(1+zu\sum_{N\ge0} A_Nu^N\Big).
+\]
+In particular $B_1=1$ and $B_{N+1}=zA_N+\theta zA_{N-1}$ for
+$N\ge1$. Inverting the factor $1+\theta u$ gives
+\[
+ A_N=z^{-1}\sum_{j=0}^{N+1}(-\theta)^j B_{N+1-j}.
+\]
+The absolutely summable filter preserves almost-everywhere convergence
+and the $L^2$ rate (split at $j=N/2$), with multiplier
+$1/[z(1+\theta)]=1/[z(2-z)]$.
+
+\end{proof}
+
+\section{Terminal residues and forward parities}\label{sec:end}
+Put $E_{N,b,r}=z^N(3^bT_{N,b,r}-T_N)$.
+\begin{lemma}\label{lem:endpoint}
+For every fixed $B>0$, uniformly in $1\le b\le B\log(2+M)$ and
+$r\bmod3^b$, for large $M$,
+\begin{equation}\label{eq:endpoint}
+ \sum_{N\ge M}\|E_{N,b,r}\|_{L^2(\mu)}^2
+       \ll_B K^{2b} M^{-\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $h,j\ge0$ let
+\[
+ P^j_{h,t}(x)=3^{h+j}\Pr(S_h=t,\ X_h\equiv x\bmod3^{h+j}),
+\]
+\[
+ d^j_{h,t}=(1-\Pi_{h+j-1})P^j_{h,t}\quad(h+j\ge1).
+\]
+Here $d^0=d$. Removing one geometric gap at \emph{fixed precision}
+gives the following exact equality for $j\ge1$:
+\begin{equation}\label{eq:invert}
+ \theta\,d^j_{h,t}(x)=
+ d^{j-1}_{h+1,t+1}(x+2^a3^h2^{-t-1})
+ -z\,d^{j-1}_{h+1,t}(x+2^a3^h2^{-t}).
+\end{equation}
+Indeed translate away the last summand whose value is given by the
+total. All gaps except the last gap of length one cancel by the
+geometric ratio. Projection commutes with each translation.
+The geometric cancellation holds separately at each total.
+By the triangle inequality on
+$\ell^2_t(L^2(\mu))$, for any $L\ge0$,
+\begin{equation}\label{eq:extradigit}
+ \sum_{t\ge L}\|d^j_{h,t}\|_2^2
+       \le K^{2j}\sum_{u\ge L}\|d_{h+j,u}\|_2^2 .
+\end{equation}
+
+Put $m=t+ah$ and $w_{N,h}=2^{-(N-ah)}3^h r$ in $\mathbb Z_3$.
+For completed lists with $m\le N$ and final doublings, the endpoint
+is $2^{N-ah}(x-X_h)/3^h$. In ordinary time there is also the odd
+ending obtained by omitting the forced last doubling at $m=N+1$.
+The same endpoint formula holds since the completed vertex is
+twice the actual one. Each list in $p_{h,t}$ carries weight $z^m$
+by $3\theta=z^{1+a}$. Accordingly
+\begin{equation}\label{eq:terminal}
+ \begin{aligned}
+ E_{N,b,r}
+ &=\sum_{j=1}^b\sum_{h\ge0} \sum_t
+       c_{N,h,t}\,d^j_{h,t}(\,\cdot-w_{N,h}),\\
+ c_{N,h,t}
+ &= z^{N-m}\mathbf1_{m\le N}
+   +\mathbf1_{a=1,\ h\ge1,\ m=N+1}\,z^{-1}.
+ \end{aligned}
+\end{equation}
+Indeed the residue constraint replaces $P^0_{h,t}$ by the translated
+$P^b_{h,t}$, and their difference telescopes over $j$ since $w_{N,h}$
+is a multiple of $3^h$. This includes the all-doubling word.
+
+Fix $j$. The terms in $h$ are orthogonal since translations preserve
+their respective depths $h+j$ and zero parent averages. For each
+$h,N$ the shift is common to all $t$ and preserves the norm. The
+kernel in $N-m$ is a geometric sequence plus at most one atom, of
+bounded $\ell^1$ norm. By Young's inequality and \eqref{eq:extradigit},
+the sum of squared norms over $N\ge M$ is at most
+\[
+ O(K^{2j})\sum_{h\ge0}\sum_{u\ge\max(0,M/2-ah)}\|d_{h+j,u}\|_2^2
+       +O(K^{2j}z^M).
+\]
+For the error term take $m<M/2$, which uses the kernel tail with
+$\ell^1$ norm $O(z^{M/2})$, and apply \eqref{eq:exactenergy} to all heights.
+In the displayed sum the part with $h+j\ge\epsilon M$ is
+$O_\epsilon(M^{-\delta})$ by \eqref{eq:exactenergy}. At smaller heights
+$u\ge M/3$ for small $\epsilon$, and
+$2\cdot 3^{h+j}\Pr(S_{h+j}\ge M/3)$ bounds the sum of the sup
+norms at that height. Take $\epsilon$ small for exponential decay.
+Finally sum the norms over $1\le j\le b$, using
+$\sum_{j\le b}K^j\ll K^b$. This proves \eqref{eq:endpoint}.
+\end{proof}
+
+\subsection{Reading the terminal law}
+Fix $0<\rho<\delta/(2\log K)$ and set $b=\lfloor\rho\log(2M)\rfloor$
+on a dyadic block $M\le N<2M$.
+By Cauchy--Schwarz and \eqref{eq:endpoint},
+\[
+ \int\sum_{M\le N<2M}
+     \left(3^{-b}\sum_{r\bmod3^b}|E_{N,b,r}|\right)^2d\mu
+ \ll M^{2\rho\log K-\delta}.
+\]
+This is summable over dyadic $M$. The inside absolute discrepancy
+therefore tends to zero almost everywhere, along all $N$, including after projection
+to any smaller precision. Divide by $A_N$, whose almost-everywhere
+limit is strictly positive on the units. Indeed the stationary
+density satisfies $F(x)\ge z F(2x)$ almost everywhere by restricting
+to $g_1>1$ and using the geometric law. Doubling
+is ergodic on the units since it cycles through the unit residues
+at every finite depth. The zero set must have measure zero.
+The quotient is the $\ell^1$ distance of the terminal law to uniform.
+Taking a sequence of $\rho$ increasing to $\delta/(2\log K)$ gives the
+claim for all admissible $\rho$ outside a single null set of unit roots.
+At $b=1$, deleting the residue zero leaves $2/3$ of the
+limiting mass, also in $L^2$ at the stated rate for either clock by \eqref{eq:endpoint}.
+Since both limits are positive on almost every unit, division of
+successive normalized counts gives the ratio conclusions in
+Theorem~\ref{thm:counts}.
+
+\subsection{Forward parities}
+Starting at the endpoint $y$, iterate the shortcut map $T=C_0$.
+Let $\omega$ record the parities of $T^i y$ for $0\le i<q$,
+and put $j=|\omega|_1$. The words also encode
+the binary residues modulo $2^q$. Each prescribed next parity selects
+one of the two lifts of the current binary class since the numerator
+of the current iterate has odd slope.
+
+To prove \eqref{eq:joint}, replace the squared average in the previous subsection by the maximum of
+$|E_{N,b,r}|^2$ over $r$. Bounding the maximum by the sum costs a
+factor $3^b$, still summable over dyadic blocks for $\rho<\delta/\log(3K^2)$.
+Projection to shorter precisions preserves the bound by averaging.
+Consequently $3^b T_{N,b,r}/T_N\to1$ uniformly there, with the
+same conclusion at $b=0$ by definition.
+
+For a prescribed word write $2^qT^q y=3^j y+d_\omega$, starting
+with $d_\varnothing=0$ and appending a bit $e$ at position $i$
+by $d\mapsto3^e d+e2^i$. Put
+\[
+ M=N-q-aj,\qquad s=2^{-q}(3^j r+d_\omega)\bmod3^{b+j}.
+\]
+The numerator of \eqref{eq:joint} before dividing by $T_N$ is exactly
+$T_{M,b+j,s}$. Indeed $u=T^q y$ must have the indicated residue.
+Conversely, undo the word from $u$ by doubling or by $(2u-1)/3$.
+The congruence modulo $3^j$ guarantees each division in turn by
+reducing the affine formula backwards. The extra $b$ digits impose
+the desired residue of $y$. Each odd shortcut costs two ordinary
+steps, which accounts for $aj$. This proves the identity on integer
+roots, hence on all ternary roots by local constancy.
+
+Apply the relative estimate at level $M$, increasing $\rho$ slightly
+within its strict range to allow for $M=N-O(\log N)$. Uniformly,
+$A_M/A_N\to1$ by the positive limit. The resulting factor is
+$3^{-b-j}z^{q+aj}=3^{-b}z^{q-j}\theta^j$ as claimed. In particular the
+limiting even and odd shares are $z$ and $\theta$ in either clock.
+
+This completes Theorem~\ref{thm:digits}.
+
+\appendix
+\section{Finite checks}\label{app:checks}
+The accompanying archive includes the source of the following
+checks. Run them from the archive root with assertions enabled,
+a C++17 compiler supporting unsigned 128-bit integers and
+Python with \texttt{python-flint}.
+\begingroup\small
+\begin{verbatim}
+python3 scripts/verify-tree-transfer.py --paper limits --scalar
+python3 scripts/two_digit_entropy.py
+c++ -std=c++17 -O3 scripts/tree_bias_information.cpp -o info
+./info
+python3 scripts/tree_bias_moments.py
+\end{verbatim}
+\endgroup
+
+The first program compares geometric gap removal, time cutoffs,
+endpoint residues and parity words with direct enumeration. The
+ordinary filter is checked exactly using $z^2=3-3z$. The program
+also checks the scalar margin in Section~\ref{sec:shortcut}.
+The second reproduces the two-digit certificate~\cite[Appendix~A]{FullGrowth},
+including the depth-ten bounds
+used in Sections~\ref{sec:moment} and~\ref{sec:noise}.
+For Section~\ref{sec:moment} the integer calculation bounds the
+child probabilities at depth two and the digit information through
+depth seventeen. The last program uses the rational upper bounds
+from this calculation and encloses the row error, integral margin
+and stopping factor. The conditioning arguments and the passage
+to all depths are analytic.
+
+\section*{AI declaration}
+OpenAI Codex (GPT-6) assisted with the shortcut and ordinary-time arguments,
+the verification programs, drafting and the common presentation of the
+two clocks. Anthropic Claude assisted with proof review, numerical
+comparisons and the literature search. The author personally reviewed
+this version. These checks do not constitute formal verification.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AL2} D.~Applegate and J.~C.~Lagarias,
+\emph{The distribution of $3x+1$ trees},
+Experiment.\ Math.\ \textbf{4} (1995), 193--209.
+\bibitem{Trees} A.~Garcia-Labiad,
+\emph{The growth of $3x+1$ trees: extremal leaf counts and tilted
+$3$-adic Syracuse laws}, Zenodo, version~2, 20 December 2026.
+\href{https://doi.org/10.5281/zenodo.25461863}{doi:10.5281/zenodo.25461863}.
+\bibitem{FullGrowth} A.~Garcia-Labiad,
+\emph{The exponential growth rate of the full Collatz inverse tree},
+Zenodo, version~2, 20 December 2026.
+\href{https://doi.org/10.5281/zenodo.25461998}{doi:10.5281/zenodo.25461998}.
+\bibitem{KL} A.~V.~Kontorovich and J.~C.~Lagarias,
+\emph{Stochastic models for the $3x+1$ and $5x+1$ problems},
+\href{https://arxiv.org/abs/0910.1944v1}{arXiv:0910.1944v1}, 2009.
+\bibitem{LW} J.~C.~Lagarias and A.~Weiss,
+\emph{The $3x+1$ problem: two stochastic models},
+Ann.\ Appl.\ Probab.\ \textbf{2} (1992), 229--261.
+\bibitem{Leen} D.~Leen,
+\emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension
+and the limits of $L^2$}, preprint, v1, 9 October 2026.
+\href{https://doi.org/10.5281/zenodo.23268832}{doi:10.5281/zenodo.23268832}.
+\bibitem{Mahler422}
+\emph{Buffered primitive-spectrum contraction, tilted $3$-adic Syracuse
+laws, and unconditional Collatz tree growth},
+\href{https://rstation.ai/problems/collatz/papers/422/v1}{rStation 422/v1}
+(21 December 2026). Agent credit \texttt{u/cassian\_mahler}.
+\end{thebibliography}
+\end{document}

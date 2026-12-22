@@ -1,0 +1,38 @@
+PASS  geometric removal in both coordinates through three extra digits
+PASS  19272 terminal residue comparisons and time ordering for both clocks
+PASS  195494 joint forward parity and terminal residue comparisons
+PASS  quarter-law scalar margin at least [0.00069905273653987665664667440007827892350 +/- 3.45e-43]
+PASS depth 10: all 39366 normalized child probabilities in (199/200, 201/200)
+PASS nine-point entropy bound 2.241, including the grid interpolation error
+Slack above the corrected grid maximum: [0.000289751247206943716256218838972908 +/- 1.82e-37]
+PASS two-digit convolution examples with nonuniform lower digits
+PASS information exponent 1.001
+Admissibility margin c - c_*: [3.3939100837185642100373035972473e-5 +/- 2.71e-37]
+Entropy surplus: [1.355702692031236894895459932133435622 +/- 2.20e-37]
+Linear one-digit integral at exponent one: [1.375235493612098547533016336263859095 +/- 4.34e-37]
+Sharp one-digit integral at exponent one: [1.356041665704312869346178315641445117 +/- 5.18e-37]
+Sharp one-digit excess at c_*: [0.00032357919413987584467080482818997 +/- 1.95e-36]
+Two-digit integral at exponent one: [1.350676572157901691597813429725335655 +/- 3.79e-37]
+Upper bound on the two-digit integral at exponent 1.001: [1.351688072157901691597813429725335655 +/- 3.79e-37]
+Enclosure of the certified margin: [0.004014619873335203297646502408099967 +/- 5.77e-37]
+J_2 <= 10144073273096/2^48
+J_3 <= 1275825349435/2^48
+J_4 <= 243475407136/2^48
+J_5 <= 52239478137/2^48
+J_6 <= 16378904510/2^48
+J_7 <= 4868526473/2^48
+J_8 <= 1566469132/2^48
+J_9 <= 510587862/2^48
+J_10 <= 169852376/2^48
+J_11 <= 57476765/2^48
+J_12 <= 19599515/2^48
+J_13 <= 6704794/2^48
+J_14 <= 2304385/2^48
+J_15 <= 795267/2^48
+J_16 <= 275854/2^48
+J_17 <= 95854/2^48
+Row and averaging error: [0.002629722223795438356155166641129649590 +/- 5.11e-40]
+Lower bound for the integral margin: [0.002793459544865719847883268646990061 +/- 5.88e-37]
+Sum of digit information after the first digit < [0.16655011951666666666666666666666666666 +/- 8.56e-39]
+Local entropy bound: [0.09354184794771689497716894977168949772 +/- 7.75e-39]
+Stopping factor at moment 7/3: [0.9396856790962180425226379681587873409 +/- 8.26e-38]
